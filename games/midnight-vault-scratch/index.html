@@ -121,8 +121,14 @@ html,body{height:100%;overflow:hidden;background:#04020f;
   #empty{font-size:16px}
 }
 @media (orientation:portrait){
-  #app{flex-direction:column;overflow-y:auto}
-  #machine{width:100%}
+  #app{flex-direction:column;overflow:hidden;padding:12px}
+  #machine{width:100%;flex:1}
+  #stage{display:none}
+  .slot{padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+  .slot .price{font-size:26px}
+  .slot .top{font-size:12px;max-width:72%}
+  .slot .pack{font-size:11px}
+  .slot .buy{top:auto;bottom:10px;right:10px;font-size:13px;padding:5px 18px}
   #ticketWrap{height:72vh}
 }
 /* ===== full-screen ticket mode (portrait, real scratch feel) ===== */
