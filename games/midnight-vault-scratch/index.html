@@ -294,8 +294,9 @@ function genTicket(t){
     pack.packId=String(1000+Math.floor(Math.random()*9000));pack.next=0;
   }
   const ticketNo=pack.next++;
-  const serial=String(100+Math.floor(Math.random()*900));
-  const code=`MV${t.price}-${pack.packId}-${String(ticketNo).padStart(3,'0')}-${serial}`;
+  const serial=ticketNo+1; // serial runs 1..N inside the pack, then a new pack rolls in
+  // ticket code is unique per brand + amount + pack + serial
+  const code=`MV-${String(t.price).padStart(2,'0')}-${pack.packId}-${String(serial).padStart(3,'0')}`;
   // winning numbers 1..50
   const pool=[...Array(50)].map((_,i)=>i+1);
   const draw=()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0];
@@ -351,7 +352,7 @@ function openTicketMode(){
   document.body.classList.add('ticket-open');
   $('tmAmt').textContent='$'+tk.type.price+' TICKET';
   $('tmWhich').textContent='MIDNIGHT VAULT · TOP PRIZE '+tk.type.top+
-    ' · TICKET '+String(tk.ticketNo).padStart(3,'0')+' · PACK '+tk.packId;
+    ' · CODE '+tk.code;
   $('tmBal').textContent=fmt(state.balance);
   $('tmMsg').textContent=$('msg').textContent;
   // real-ticket feel: fullscreen + portrait lock where the browser allows
@@ -391,7 +392,7 @@ function showTicket(animate){
   $('ticketImg').src=ASSETS[tk.type.key];
   $('fTicket').textContent=String(tk.ticketNo).padStart(3,'0');
   $('fPack').textContent=tk.packId;
-  $('fSerial').textContent=tk.serial;
+  $('fSerial').textContent=String(tk.serial).padStart(3,'0');
   $('checkStamp').style.display='none';
   $('msg').textContent='Scratch each spot one by one — or scratch the barcode to check.';
   revealedSpots=new Set();
