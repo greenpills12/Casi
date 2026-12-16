@@ -1,7 +1,6 @@
 const CACHE = 'casi-casino-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png',
   './games/space-battle-x/index.html',
   './games/ocean-hunt-x/index.html',
   './games/angry-bulls/index.html',
