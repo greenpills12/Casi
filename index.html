@@ -236,21 +236,7 @@ function card(g){
   el.querySelector('.fav').addEventListener('click',e=>{
     e.stopPropagation();
     favs=favs.includes(g.id)?favs.filter(f=>f!==g.id):[...favs,g.id];
-    store.set('casi-favs',favs);document.getElementById('hardRefresh').addEventListener('click',async e=>{
-  e.currentTarget.classList.add('spinning');
-  try{
-    if('serviceWorker' in navigator){
-      const regs=await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r=>r.unregister()));
-    }
-    if(window.caches){
-      const keys=await caches.keys();
-      await Promise.all(keys.map(k=>caches.delete(k)));
-    }
-  }catch(err){}
-  location.replace(location.pathname+'?fresh='+Date.now());
-});
-render();
+    store.set('casi-favs',favs);render();
   });
   el.addEventListener('click',async()=>{
     recent=[g.id,...recent.filter(r=>r!==g.id)].slice(0,8);
@@ -298,6 +284,20 @@ CATS.forEach(cat=>{
 });
 document.getElementById('search').addEventListener('input',e=>{
   query=e.target.value.trim().toLowerCase();render();
+});
+document.getElementById('hardRefresh').addEventListener('click',async e=>{
+  e.currentTarget.classList.add('spinning');
+  try{
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r=>r.unregister()));
+    }
+    if(window.caches){
+      const keys=await caches.keys();
+      await Promise.all(keys.map(k=>caches.delete(k)));
+    }
+  }catch(err){}
+  location.replace(location.pathname+'?fresh='+Date.now());
 });
 render();
 
