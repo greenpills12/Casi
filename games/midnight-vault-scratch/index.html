@@ -50,13 +50,15 @@ html,body{height:100%;overflow:hidden;background:#04020f;
 #ticketWrap{container-type:inline-size;position:relative;height:min(74vh,calc((100vw - 500px)*2.031));aspect-ratio:804/1633;
   max-height:74vh;filter:drop-shadow(0 22px 40px rgba(0,0,0,.65))}
 #ticketWrap.dispense{animation:dispense .65s cubic-bezier(.2,1.4,.4,1)}
+body.ticket-open #ticketWrap.dispense{animation:none}
+body.ticket-open.full-view #ticketWrap{transform:none}
 @keyframes dispense{0%{transform:translate(-46vw,-6vh) rotate(-7deg) scale(.55);opacity:.4}
   100%{transform:none;opacity:1}}
 #ticketImg{width:100%;height:100%;display:block;border-radius:2.2%}
-.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-58%);text-align:center;pointer-events:none;
+.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-50%);text-align:center;pointer-events:none;
   font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);line-height:1.02}
 .spot .num{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:5.0cqw;letter-spacing:-.02em;line-height:1;color:#1a1440}
-.spot .prize{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:3.0cqw;line-height:1.05;color:#8a5a00}
+.spot .prize{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:2.9cqw;margin-top:.4cqw;line-height:1.05;color:#8a5a00}
 .spot.win .num{color:#0a7a2a}
 .spot .icon{font-size:clamp(16px,3.2vh,25px);line-height:0}
 .spot .icon svg{width:2.7vh;height:auto}
@@ -158,7 +160,9 @@ body.ticket-open #app{visibility:hidden}
   text-align:center;padding:6px 8px 2px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 #tmBar{width:100%;max-width:560px;display:flex;gap:10px;padding-top:6px}
 #tmBar .btn{flex:1;font-size:clamp(14px,2.2vh,17px);padding:13px 8px}
-body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%}
+body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
+  transform:scale(1.42);transform-origin:50% 66%}
+#tmStage{overflow:hidden}
 </style></head>
 <body>
 <div id="bg"></div>
@@ -207,6 +211,7 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%}
   <div id="tmStage"></div>
   <div id="tmMsg"></div>
   <div id="tmBar">
+    <button class="btn" id="tmZoom">Full Ticket</button>
     <button class="btn" id="tmCheck">Check Barcode</button>
     <button class="btn" id="tmAgain">Buy Another</button>
   </div>
@@ -372,7 +377,8 @@ function openTicketMode(){
   }catch(e){}
 }
 function closeTicketMode(){
-  document.body.classList.remove('ticket-open');
+  document.body.classList.remove('ticket-open','full-view');
+  $('tmZoom').textContent='Full Ticket';
   const wrap=$('ticketWrap');
   if(ticketHome.parent)ticketHome.parent.insertBefore(wrap,ticketHome.next);
   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
@@ -688,6 +694,10 @@ $('btnAgain').addEventListener('click',()=>{
 });
 addEventListener('resize',()=>{/* fixed-res canvases: nothing to repaint */});
 $('tmBack').addEventListener('click',closeTicketMode);
+$('tmZoom').addEventListener('click',()=>{
+  const full=document.body.classList.toggle('full-view');
+  $('tmZoom').textContent=full?'Zoom In':'Full Ticket';
+});
 $('tmCheck').addEventListener('click',()=>$('btnCheck').click());
 $('tmAgain').addEventListener('click',()=>$('btnAgain').click());
 renderSlots();
