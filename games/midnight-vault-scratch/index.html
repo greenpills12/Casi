@@ -55,8 +55,8 @@ html,body{height:100%;overflow:hidden;background:#04020f;
 #ticketImg{width:100%;height:100%;display:block;border-radius:2.2%}
 .spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-54%);text-align:center;pointer-events:none;
   font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);line-height:1.02}
-.spot .num{font-size:5.2cqw;line-height:1;color:#1a1440;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.spot .prize{font-size:3.1cqw;line-height:1.05;color:#8a5a00;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.spot .num{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:5.4cqw;letter-spacing:-.02em;line-height:1;color:#1a1440}
+.spot .prize{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:3.2cqw;line-height:1.05;color:#8a5a00}
 .spot.win .num{color:#0a7a2a}
 .spot .icon{font-size:clamp(16px,3.2vh,25px);line-height:0}
 .spot .icon svg{width:2.7vh;height:auto}
@@ -363,14 +363,13 @@ function openTicketMode(){
         screen.orientation.lock('portrait').catch(()=>{});
     }).catch(()=>{});
   }catch(e){}
-  requestAnimationFrame(()=>{paintScratch();paintBarcodeScratch();drawBarcode();});
 }
 function closeTicketMode(){
   document.body.classList.remove('ticket-open');
   const wrap=$('ticketWrap');
   if(ticketHome.parent)ticketHome.parent.insertBefore(wrap,ticketHome.next);
   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
-  requestAnimationFrame(()=>{if(state.ticket&&!state.ticket.finished){paintScratch();paintBarcodeScratch();drawBarcode();}});
+
 }
 function syncTicketMode(){
   if(!document.body.classList.contains('ticket-open'))return;
@@ -427,8 +426,7 @@ function buildSpots(){
 /* ===== barcode (dynamic, from ticket code) ===== */
 function drawBarcode(){
   const tk=state.ticket,c=$('barcode');
-  const r=c.getBoundingClientRect();
-  c.width=Math.max(60,r.width*2);c.height=Math.max(24,r.height*2);
+  c.width=560;c.height=90;
   const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   x.fillStyle='#111';
@@ -450,9 +448,10 @@ const coverImgs={};
   const im=new Image();im.src=ASSETS[k];coverImgs[k]=im;
 });
 function paintScratch(){
-  const c=$('scratch'),wrap=$('ticketWrap'),r=wrap.getBoundingClientRect();
-  c.width=r.width*2;c.height=r.height*2;
-  const x=c.getContext('2d');x.scale(2,2);
+  const c=$('scratch');
+  const r={width:804,height:1633};
+  c.width=804;c.height=1633;
+  const x=c.getContext('2d');
   const draw=(img,cx,cy,w)=>{
     if(img.complete&&img.naturalWidth)
       x.drawImage(img,cx-w/2,cy-w/2,w,w);
@@ -490,8 +489,8 @@ function paintScratch(){
   sizeDebris();
 }
 function paintBarcodeScratch(){
-  const c=$('barcodeScratch'),r=c.getBoundingClientRect();
-  c.width=Math.max(60,r.width*2);c.height=Math.max(24,r.height*2);
+  const c=$('barcodeScratch');
+  c.width=560;c.height=90;
   const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,c.width,c.height);
   g.addColorStop(0,'#d8d8e2');g.addColorStop(0.5,'#b8b8c6');g.addColorStop(1,'#d0d0dc');
@@ -542,19 +541,20 @@ function eraseAt(canvas,clientX,clientY,brush){
 const flakes=[];
 let debrisCtx=null,debrisRect=null;
 function sizeDebris(){
-  const c=$('debris'),wrap=$('ticketWrap'),r=wrap.getBoundingClientRect();
-  c.width=r.width*2;c.height=r.height*2;
-  debrisCtx=c.getContext('2d');debrisRect=r;
+  const c=$('debris');
+  c.width=804;c.height=1633;
+  debrisCtx=c.getContext('2d');
 }
 function spawnDebris(clientX,clientY){
-  if(!debrisRect)return;
+  const rect=$('ticketWrap').getBoundingClientRect();
+  const sx=804/rect.width,sy=1633/rect.height;
   for(let i=0;i<3;i++){
     flakes.push({
-      x:(clientX-debrisRect.left)*2+(Math.random()*22-11),
-      y:(clientY-debrisRect.top)*2+(Math.random()*14-7),
+      x:(clientX-rect.left)*sx+(Math.random()*22-11),
+      y:(clientY-rect.top)*sy+(Math.random()*14-7),
       vx:(Math.random()*2-1)*1.4,vy:Math.random()*1.2-0.4,
       rot:Math.random()*7,vr:(Math.random()*2-1)*0.3,
-      size:2+Math.random()*4.5,life:1,
+      size:3+Math.random()*6,life:1,
       shade:165+Math.random()*80|0
     });
   }
@@ -679,9 +679,7 @@ $('btnCheck').addEventListener('click',checkBarcode);
 $('btnAgain').addEventListener('click',()=>{
   if(state.lastType)buy(state.lastType);
 });
-addEventListener('resize',()=>{
-  if(state.ticket&&!state.ticket.finished){paintScratch();paintBarcodeScratch();drawBarcode();}
-});
+addEventListener('resize',()=>{/* fixed-res canvases: nothing to repaint */});
 $('tmBack').addEventListener('click',closeTicketMode);
 $('tmCheck').addEventListener('click',()=>$('btnCheck').click());
 $('tmAgain').addEventListener('click',()=>$('btnAgain').click());
