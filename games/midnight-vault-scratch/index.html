@@ -204,7 +204,7 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
       <canvas id="scratch"></canvas>
       <canvas id="debris"></canvas>
       <div id="footer">
-        <div class="cell"><span class="k">Ticket No</span><span class="v" id="fTicket">000</span></div>
+        <div class="cell"><span class="k">Ticket ID</span><span class="v" id="fTicket">MV00</span></div>
         <div class="cell"><span class="k">Pack ID</span><span class="v" id="fPack">0000</span></div>
         <div class="cell" id="barcodeCell">
           <canvas id="barcode"></canvas>
@@ -433,7 +433,7 @@ function showTicket(animate){
   const wrap=$('ticketWrap');wrap.style.display='block';
   if(animate){wrap.classList.remove('dispense');void wrap.offsetWidth;wrap.classList.add('dispense');}
   $('ticketImg').src=ASSETS[tk.type.key];
-  $('fTicket').textContent=String(tk.serial).padStart(3,'0');
+  $('fTicket').textContent=tk.type.id;
   $('fPack').textContent=tk.packId;
   $('fSerial').textContent=String(tk.serial).padStart(3,'0');
   $('checkStamp').style.display='none';
