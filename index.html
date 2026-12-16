@@ -71,12 +71,59 @@ header{display:flex;align-items:center;gap:14px;padding:12px 20px 6px}
 @keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 #rotate p{font-size:20px;font-weight:800;color:#ffc93c}
 @media (orientation:portrait){#rotate{display:flex}}
+
+/* clean lobby redesign */
+#bg{background:
+  radial-gradient(900px 460px at 50% -18%,rgba(88,44,190,.55) 0%,transparent 62%),
+  radial-gradient(700px 380px at 4% 112%,rgba(18,74,140,.5) 0%,transparent 55%),
+  radial-gradient(700px 380px at 98% 112%,rgba(120,26,110,.42) 0%,transparent 55%),
+  linear-gradient(#0a0530,#04021a 72%)}
+header{padding:16px 26px 4px;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:clamp(40px,7.5vh,56px);height:auto;filter:drop-shadow(0 4px 14px rgba(255,201,60,.35))}
+.logo .word{font-size:clamp(26px,5.2vh,40px);letter-spacing:3px;line-height:.95;
+  background:linear-gradient(#fff2b0,#ffc93c 55%,#d98a00);-webkit-background-clip:text;
+  background-clip:text;color:transparent;text-shadow:none}
+.logo small{display:block;font-size:10px;letter-spacing:5.5px;color:#bfe9ff;
+  -webkit-text-fill-color:#bfe9ff;margin-top:3px}
+#search{max-width:340px;background:rgba(255,255,255,.06);border:1.5px solid rgba(191,233,255,.28);
+  backdrop-filter:blur(8px);padding:10px 20px}
+#search:focus{border-color:#ffc93c}
+#chips{padding:12px 26px 2px;gap:8px}
+.chip{background:rgba(255,255,255,.05);border:1.5px solid rgba(191,233,255,.22);
+  color:#d9f2ff;padding:7px 20px;font-size:13.5px}
+.chip.on{box-shadow:0 6px 18px rgba(255,201,60,.35)}
+#scroll{padding:16px 26px 28px}
+.section{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:4px;
+  color:#ffe9a8;margin:14px 2px 12px}
+.section::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(217,164,65,.55),transparent)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px}
+.card{border-radius:22px;padding:20px 14px 18px;border:1.5px solid rgba(255,233,168,.35);
+  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22);
+  overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(220px 130px at 50% -6%,rgba(255,255,255,.22),transparent 65%);
+  pointer-events:none}
+.card .art{height:76px}.card .art svg{max-height:100%;width:auto;max-width:100%}.card .art{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.card h2{font-size:19px;margin-top:6px}
+.card p{font-size:13px;color:rgba(255,243,214,.8);min-height:32px}
+.play{padding:8px 38px;font-size:15px}
+.tag{background:rgba(4,2,26,.55);border-color:rgba(191,233,255,.3)}
+@media (max-height:500px){
+  header{padding-top:10px}.logo .mark{width:42px}
+  #scroll{padding-top:8px}.card{padding:14px 12px 14px}.card .art{height:60px}
+}
 </style></head>
 <body>
 <div id="bg"></div>
 <div id="app">
   <header>
-    <div class="logo">CASI CASINO<small>LOBBY</small></div>
+    <div class="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="#150838" stroke="#ffc93c" stroke-width="3"/>
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#ffc93c" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M32 16l4.6 10.2L48 27.6l-8.4 7.7 2.3 11.1L32 40.9l-9.9 5.5 2.3-11.1L16 27.6l11.4-1.4Z" fill="#ffc93c"/>
+    </svg><span class="word">CASI<small>CASINO LOBBY</small></span></div>
     <input id="search" type="search" placeholder="Search games...">
     <button id="install">Install App</button>
   </header>
