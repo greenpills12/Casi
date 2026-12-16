@@ -160,6 +160,12 @@ header{padding:14px 26px 2px}
 .card .gamelogo{max-width:100%;max-height:92px;object-fit:contain;
   filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 @media (max-height:500px){.card{flex-basis:196px}.card .art{height:70px}.card .gamelogo{max-height:70px}}
+
+#hardRefresh{display:flex;align-items:center;justify-content:center;width:42px;height:42px;
+  border-radius:50%;background:rgba(255,255,255,.07);border:1.5px solid rgba(191,233,255,.35);
+  color:#ffe9a8;cursor:pointer;flex:none}
+#hardRefresh:active{transform:scale(.92)}
+#hardRefresh.spinning svg{animation:chipSpin .7s linear infinite}
 </style></head>
 <body>
 <div id="bg"></div>
@@ -171,6 +177,9 @@ header{padding:14px 26px 2px}
       <path d="M32 16l4.6 10.2L48 27.6l-8.4 7.7 2.3 11.1L32 40.9l-9.9 5.5 2.3-11.1L16 27.6l11.4-1.4Z" fill="#ffc93c"/>
     </svg><span class="word">CASI<small>CASINO LOBBY</small></span></div>
     <input id="search" type="search" placeholder="Search games...">
+    <button id="hardRefresh" title="Hard refresh" aria-label="Hard refresh">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
+    </button>
     <button id="install">Install App</button>
   </header>
   <section id="hero"><h1>Welcome to <span>CASI CASINO</span></h1>
@@ -227,7 +236,21 @@ function card(g){
   el.querySelector('.fav').addEventListener('click',e=>{
     e.stopPropagation();
     favs=favs.includes(g.id)?favs.filter(f=>f!==g.id):[...favs,g.id];
-    store.set('casi-favs',favs);render();
+    store.set('casi-favs',favs);document.getElementById('hardRefresh').addEventListener('click',async e=>{
+  e.currentTarget.classList.add('spinning');
+  try{
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r=>r.unregister()));
+    }
+    if(window.caches){
+      const keys=await caches.keys();
+      await Promise.all(keys.map(k=>caches.delete(k)));
+    }
+  }catch(err){}
+  location.replace(location.pathname+'?fresh='+Date.now());
+});
+render();
   });
   el.addEventListener('click',async()=>{
     recent=[g.id,...recent.filter(r=>r!==g.id)].slice(0,8);
