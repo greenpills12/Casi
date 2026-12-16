@@ -47,20 +47,20 @@ html,body{height:100%;overflow:hidden;background:#04020f;
   font-size:11px;letter-spacing:3px;color:rgba(191,233,255,.75)}
 /* ===== ticket stage ===== */
 #stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0}
-#ticketWrap{position:relative;height:min(74vh,calc((100vw - 500px)*2.031));aspect-ratio:804/1633;
+#ticketWrap{container-type:inline-size;position:relative;height:min(74vh,calc((100vw - 500px)*2.031));aspect-ratio:804/1633;
   max-height:74vh;filter:drop-shadow(0 22px 40px rgba(0,0,0,.65))}
 #ticketWrap.dispense{animation:dispense .65s cubic-bezier(.2,1.4,.4,1)}
 @keyframes dispense{0%{transform:translate(-46vw,-6vh) rotate(-7deg) scale(.55);opacity:.4}
   100%{transform:none;opacity:1}}
 #ticketImg{width:100%;height:100%;display:block;border-radius:2.2%}
-.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-50%);text-align:center;pointer-events:none;
+.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-54%);text-align:center;pointer-events:none;
   font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);line-height:1.02}
-.spot .num{font-size:clamp(13px,2.7vh,21px);color:#1a1440;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.spot .prize{font-size:clamp(7px,1.35vh,11px);color:#8a5a00;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.spot .num{font-size:5.2cqw;line-height:1;color:#1a1440;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.spot .prize{font-size:3.1cqw;line-height:1.05;color:#8a5a00;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .spot.win .num{color:#0a7a2a}
 .spot .icon{font-size:clamp(16px,3.2vh,25px);line-height:0}
 .spot .icon svg{width:2.7vh;height:auto}
-.spot .icon img{width:3.4vh;height:auto}
+.spot .icon img{width:6.4cqw;height:auto}
 .spot .reveal{position:absolute;left:50%;top:50%;width:9.8%;min-width:34px;
   transform:translate(-50%,-50%);pointer-events:none;z-index:0}
 .spot .num,.spot .prize,.spot .icon{position:relative;z-index:1}
@@ -315,19 +315,23 @@ function genTicket(t){
   const winCount=roll<0.62?0:roll<0.86?1:roll<0.95?2:3;
   const winIdx=new Set();
   while(winIdx.size<winCount)winIdx.add(Math.floor(Math.random()*25));
+  const usedNums=new Set(winning);
+  const winNumsUsed=new Set();
+  const uniqueLoser=()=>{let n;do{n=1+Math.floor(Math.random()*50);}while(usedNums.has(n));usedNums.add(n);return n;};
+  const uniqueWinner=()=>{
+    const opts=winning.filter(w=>!winNumsUsed.has(w));
+    const n=opts[Math.floor(Math.random()*opts.length)];winNumsUsed.add(n);return n;
+  };
   for(let i=0;i<25;i++){
     let spot;
     if(i===crownAt)spot={kind:'crown',prize:pickPrize()};
     else if(i===vaultAt)spot={kind:'vault',prize:pickPrize()};
-    else if(winIdx.has(i))spot={kind:'num',num:winning[Math.floor(Math.random()*5)],prize:pickPrize()};
-    else{
-      let n;do{n=1+Math.floor(Math.random()*50);}while(winning.includes(n));
-      spot={kind:'num',num:n,prize:pickPrize()};
-    }
+    else if(winIdx.has(i))spot={kind:'num',num:uniqueWinner(),prize:pickPrize()};
+    else spot={kind:'num',num:uniqueLoser(),prize:pickPrize()};
     spots.push(spot);
   }
   const bonusStar=Math.random()<0.12;
-  const bonusPrize=t.price*10;
+  const bonusPrize=200;
   if(crownAt>=0)totalWin=spots.reduce((a,s)=>a+s.prize,0);
   else spots.forEach((s,i)=>{
     if(s.kind==='vault')totalWin+=s.prize*5;
