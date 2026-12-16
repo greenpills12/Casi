@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Casi Casino Lobby</title>
+<meta name="theme-color" content="#0a0430">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05031c;
+  font-family:"Baloo 2","Segoe UI",Arial,sans-serif;color:#fff3d6}
+#bg{position:fixed;inset:0;background:
+  radial-gradient(1100px 520px at 50% -12%,#3a1a8a 0%,transparent 60%),
+  radial-gradient(800px 420px at 8% 108%,#123a7a 0%,transparent 55%),
+  radial-gradient(800px 420px at 94% 108%,#5a1060 0%,transparent 55%),
+  linear-gradient(#070233,#05031c 70%)}
+.star{position:absolute;background:#fff;border-radius:50%;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+#wrap{position:relative;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2.2vh;padding:2vh 3vw}
+h1{font-size:clamp(30px,6.2vh,54px);font-weight:800;letter-spacing:2px;color:#ffc93c;
+  text-shadow:0 3px 0 #8a5a00,0 6px 22px rgba(255,201,60,.35);line-height:1}
+.sub{font-size:clamp(13px,2.2vh,18px);color:#bfe9ff;margin-top:-1.2vh;letter-spacing:1px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;width:min(1180px,96vw)}
+.card{position:relative;border-radius:20px;padding:2.4vh 1vw 2vh;text-align:center;
+  border:2px solid rgba(217,164,65,.75);cursor:pointer;text-decoration:none;color:#fff3d6;
+  box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease}
+.card:active{transform:scale(.96)}
+.card .art{height:15vh;display:flex;align-items:center;justify-content:center}
+.card h2{font-size:clamp(17px,3vh,26px);font-weight:800;letter-spacing:.5px;line-height:1.05}
+.card p{font-size:clamp(11px,1.9vh,15px);color:rgba(255,243,214,.85);min-height:4.6vh;margin:.6vh 0 1.2vh}
+.play{display:inline-block;background:linear-gradient(#ffe9a8,#ffc93c 45%,#d98a00);
+  color:#2a1800;font-weight:800;font-size:clamp(14px,2.4vh,19px);letter-spacing:1px;
+  padding:.9vh 2.2vw;border-radius:999px;border:2px solid #fff2b0;
+  box-shadow:0 5px 16px rgba(255,201,60,.4),inset 0 1px 0 #fff}
+.c-space{background:linear-gradient(165deg,#122a6a,#070d33 70%)}
+.c-ocean{background:linear-gradient(165deg,#0a4a6a,#04263d 70%)}
+.c-bulls{background:linear-gradient(165deg,#14532d,#062b16 70%)}
+.c-plinko{background:linear-gradient(165deg,#3a1a8a,#150838 70%)}
+#install{display:none;background:linear-gradient(#ffe9a8,#ffc93c 45%,#d98a00);color:#2a1800;
+  border:2px solid #fff2b0;border-radius:999px;font-family:inherit;font-weight:800;
+  font-size:16px;padding:10px 26px;cursor:pointer;box-shadow:0 5px 16px rgba(255,201,60,.4)}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:#05031c;
+  flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#rotate .phone{width:54px;height:96px;border:3px solid #ffc93c;border-radius:12px;
+  animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#rotate p{font-size:20px;font-weight:800;color:#ffc93c}
+@media (orientation:portrait){#rotate{display:flex}}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="wrap">
+  <h1>CASI CASINO</h1>
+  <div class="sub">Pick your game</div>
+  <div id="cards">
+    <a class="card c-space" href="games/space-battle-x/">
+      <div class="art"><svg width="86" height="86" viewBox="0 0 100 100"><path d="M50 6 L66 58 L88 82 L60 72 L50 88 L40 72 L12 82 L34 58 Z" fill="#ffc93c" stroke="#fff2b0" stroke-width="3"/><circle cx="50" cy="42" r="9" fill="#122a6a" stroke="#bfe9ff" stroke-width="3"/></svg></div>
+      <h2>Space Battle X</h2><p>Shoot waves, pick your risk, cash out</p>
+      <span class="play">PLAY</span></a>
+    <a class="card c-ocean" href="games/ocean-hunt-x/">
+      <div class="art"><svg width="96" height="86" viewBox="0 0 110 100"><path d="M8 52 Q38 18 72 34 L102 14 Q96 52 102 90 L72 70 Q38 86 8 52Z" fill="#2fe6c8" stroke="#bfffee" stroke-width="3"/><circle cx="34" cy="46" r="6" fill="#04263d"/></svg></div>
+      <h2>Ocean Hunt X</h2><p>Hunt fish with the golden cannon</p>
+      <span class="play">PLAY</span></a>
+    <a class="card c-bulls" href="games/angry-bulls/">
+      <div class="art"><svg width="96" height="86" viewBox="0 0 110 100"><path d="M14 22 Q4 58 30 66 L38 50 Q24 44 28 26Z" fill="#ffe9a8"/><path d="M96 22 Q106 58 80 66 L72 50 Q86 44 82 26Z" fill="#ffe9a8"/><ellipse cx="55" cy="56" rx="27" ry="30" fill="#c0392b" stroke="#ffb0a0" stroke-width="3"/><circle cx="45" cy="50" r="4.5" fill="#fff"/><circle cx="65" cy="50" r="4.5" fill="#fff"/><ellipse cx="55" cy="72" rx="13" ry="9" fill="#e88a7a"/><circle cx="50" cy="72" r="2.6" fill="#7a1f14"/><circle cx="60" cy="72" r="2.6" fill="#7a1f14"/></svg></div>
+      <h2>Angry Bulls</h2><p>5x3 jungle slot, 243 ways to win</p>
+      <span class="play">PLAY</span></a>
+    <a class="card c-plinko" href="games/cosmic-plinko/">
+      <div class="art"><svg width="96" height="86" viewBox="0 0 110 100"><path d="M10 88 A46 46 0 0 1 100 88" fill="none" stroke="#ffc93c" stroke-width="6"/><circle cx="55" cy="34" r="11" fill="#ffc93c" stroke="#fff2b0" stroke-width="3"/><circle cx="36" cy="58" r="4" fill="#eaf6ff"/><circle cx="55" cy="64" r="4" fill="#eaf6ff"/><circle cx="74" cy="58" r="4" fill="#eaf6ff"/><circle cx="45" cy="78" r="4" fill="#eaf6ff"/><circle cx="65" cy="78" r="4" fill="#eaf6ff"/></svg></div>
+      <h2>Cosmic Plinko</h2><p>Drop the ball, chase the 100x</p>
+      <span class="play">PLAY</span></a>
+  </div>
+  <button id="install">Install App</button>
+</div>
+<div id="rotate"><div class="phone"></div><p>Rotate your phone<br>Games play in landscape</p></div>
+<script>
+const bg=document.getElementById('bg');
+for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';
+  const r=Math.random()<0.12?3:1.6;
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${r}px;height:${r}px;animation-delay:${Math.random()*2.6}s`;
+  bg.appendChild(s);}
+// landscape lock when opening a game
+document.querySelectorAll('.card').forEach(a=>a.addEventListener('click',async e=>{
+  e.preventDefault();
+  try{await document.documentElement.requestFullscreen();
+    if(screen.orientation&&screen.orientation.lock)
+      await screen.orientation.lock('landscape');}catch(err){}
+  location.href=a.href;
+}));
+// PWA install
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+  document.getElementById('install').style.display='block';});
+document.getElementById('install').addEventListener('click',async()=>{
+  if(!deferred)return;deferred.prompt();await deferred.userChoice;
+  deferred=null;document.getElementById('install').style.display='none';});
+if('serviceWorker' in navigator)
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
