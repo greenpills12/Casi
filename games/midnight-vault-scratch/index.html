@@ -53,10 +53,10 @@ html,body{height:100%;overflow:hidden;background:#04020f;
 @keyframes dispense{0%{transform:translate(-46vw,-6vh) rotate(-7deg) scale(.55);opacity:.4}
   100%{transform:none;opacity:1}}
 #ticketImg{width:100%;height:100%;display:block;border-radius:2.2%}
-.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-54%);text-align:center;pointer-events:none;
+.spot{position:absolute;width:13%;margin-left:-6.5%;transform:translateY(-58%);text-align:center;pointer-events:none;
   font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);line-height:1.02}
-.spot .num{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:5.4cqw;letter-spacing:-.02em;line-height:1;color:#1a1440}
-.spot .prize{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:3.2cqw;line-height:1.05;color:#8a5a00}
+.spot .num{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:5.0cqw;letter-spacing:-.02em;line-height:1;color:#1a1440}
+.spot .prize{font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:3.0cqw;line-height:1.05;color:#8a5a00}
 .spot.win .num{color:#0a7a2a}
 .spot .icon{font-size:clamp(16px,3.2vh,25px);line-height:0}
 .spot .icon svg{width:2.7vh;height:auto}
@@ -65,8 +65,8 @@ html,body{height:100%;overflow:hidden;background:#04020f;
   transform:translate(-50%,-50%);pointer-events:none;z-index:0}
 .spot .num,.spot .prize,.spot .icon{position:relative;z-index:1}
 .spot{width:13%}
-.spot .reveal{width:76%}
-.spot .reveal.big{width:92%}
+.spot .reveal{width:70%}
+.spot .reveal.big{width:84%}
 #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #debris{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* dynamic footer strip over printed one */
@@ -77,8 +77,8 @@ html,body{height:100%;overflow:hidden;background:#04020f;
 #footer .cell{flex:0 0 21%;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:0 2px;border-right:1.5px solid #999;overflow:hidden}
 #footer .cell:last-child{border-right:none}
-#footer .k{font-size:clamp(5px,1vh,8px);font-weight:700;letter-spacing:0;color:#333;white-space:nowrap}
-#footer .v{font-size:clamp(10px,2vh,16px);font-weight:800;line-height:1}
+#footer .k{font-size:2.2cqw;font-weight:700;letter-spacing:0;color:#333;white-space:nowrap}
+#footer .v{font-size:4.6cqw;font-weight:800;line-height:1.05}
 #barcodeCell{flex:1 1 auto;min-width:0;position:relative;padding:2px 4px}
 #barcode{width:100%;height:100%}
 #barcodeScratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -390,7 +390,7 @@ function showTicket(animate){
   const wrap=$('ticketWrap');wrap.style.display='block';
   if(animate){wrap.classList.remove('dispense');void wrap.offsetWidth;wrap.classList.add('dispense');}
   $('ticketImg').src=ASSETS[tk.type.key];
-  $('fTicket').textContent=String(tk.ticketNo).padStart(3,'0');
+  $('fTicket').textContent=String(tk.serial).padStart(3,'0');
   $('fPack').textContent=tk.packId;
   $('fSerial').textContent=String(tk.serial).padStart(3,'0');
   $('checkStamp').style.display='none';
