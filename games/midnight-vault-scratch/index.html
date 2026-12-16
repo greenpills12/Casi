@@ -164,6 +164,27 @@ body.ticket-open #app{visibility:hidden}
 body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
   transform:scale(1.28);transform-origin:50% 64%}
 #tmStage{overflow:hidden}
+
+.infoBtn{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;
+  border:2px solid rgba(255,243,214,.85);background:rgba(5,3,28,.55);color:#fff3d6;
+  font-family:Georgia,serif;font-style:italic;font-weight:800;font-size:15px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+#infoModal{display:none;position:fixed;inset:0;z-index:40;background:rgba(3,1,18,.78);
+  align-items:center;justify-content:center;padding:18px}
+#infoModal.open{display:flex}
+#infoCard{width:min(420px,94vw);max-height:88vh;overflow-y:auto;border-radius:20px;
+  background:linear-gradient(165deg,#1c0f52,#0a0430);border:2.5px solid #d9a441;
+  padding:20px 22px;color:#fff3d6;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+#infoCard h2{font-size:22px;color:#ffc93c;margin-bottom:2px}
+#infoCard .sub{font-size:12px;letter-spacing:1.2px;color:#bfe9ff;font-weight:700;margin-bottom:14px}
+#infoCard .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;
+  border-bottom:1px solid rgba(217,164,65,.25);font-size:14px}
+#infoCard .row b{color:#ffc93c;text-align:right}
+#infoCard h3{font-size:14px;letter-spacing:1px;color:#bfe9ff;margin:16px 0 6px}
+#infoCard p{font-size:13.5px;line-height:1.5;color:rgba(255,243,214,.92)}
+#infoClose{width:100%;margin-top:18px;height:48px;border-radius:24px;border:2px solid #d9a441;
+  background:linear-gradient(#2a1a6a,#150838);color:#fff3d6;font-family:inherit;
+  font-weight:800;font-size:15px;cursor:pointer}
 </style></head>
 <body>
 <div id="bg"></div>
@@ -202,6 +223,13 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
     </div>
   </section>
 </div>
+<div id="infoModal"><div id="infoCard">
+  <h2 id="infoTitle"></h2><div class="sub" id="infoSub"></div>
+  <div id="infoRows"></div>
+  <h3>GUARANTEED PRIZES</h3><p id="infoGuaranteed"></p>
+  <h3>HOW TO WIN</h3><p id="infoHow"></p>
+  <button id="infoClose">Close</button>
+</div></div>
 <div id="ticketMode">
   <div id="tmHeader">
     <button id="tmBack">&#8249; Dispenser</button>
@@ -292,8 +320,11 @@ function renderSlots(){
     b.innerHTML=`<div class="price">$${t.price}</div>
       <div class="top">TOP PRIZE ${t.top}</div>
       <div class="pack">ID ${t.id} · PACK ${p.packId} · ${p.size-p.next} LEFT</div>
-      <span class="buy">BUY</span>`;
-    b.addEventListener('click',()=>buy(t));
+      <span class="buy">BUY</span><span class="infoBtn" data-info="${t.price}">i</span>`;
+    b.addEventListener('click',e=>{
+      if(e.target.closest('.infoBtn')){e.stopPropagation();openInfo(t);return;}
+      buy(t);
+    });
     box.appendChild(b);
   });
   $('balAmt').textContent=fmt(state.balance);
@@ -394,7 +425,7 @@ function buy(t){
   state.balance-=t.price;state.lastType=t;
   state.ticket=genTicket(t);
   sfx.vend();
-  renderSlots();showTicket(true);openTicketMode();
+renderSlots();showTicket(true);openTicketMode();
 }
 function showTicket(animate){
   const tk=state.ticket;
@@ -700,5 +731,29 @@ $('tmZoom').addEventListener('click',()=>{
 });
 $('tmCheck').addEventListener('click',()=>$('btnCheck').click());
 $('tmAgain').addEventListener('click',()=>$('btnAgain').click());
+function openInfo(t){
+  const p=state.packs[t.price];
+  const tiers=[1,2,3,5,10,20,50,100,250,1000].map(m=>fmtPrize(m*t.price)).join(' · ');
+  $('infoTitle').textContent='Midnight Vault $'+t.price;
+  $('infoSub').textContent='TICKET ID '+t.id+' · PACK '+p.packId+' · '+(p.size-p.next)+' OF '+p.size+' LEFT';
+  $('infoRows').innerHTML=
+    '<div class="row"><span>Ticket price</span><b>$'+t.price+'.00</b></div>'+
+    '<div class="row"><span>Top prize</span><b>'+t.top+'</b></div>'+
+    '<div class="row"><span>Bonus star prize</span><b>$200 guaranteed</b></div>'+
+    '<div class="row"><span>Vault icon</span><b>5× prize shown</b></div>'+
+    '<div class="row"><span>Crown icon</span><b>All 25 prizes</b></div>'+
+    '<div class="row"><span>Pack size</span><b>'+p.size+' tickets</b></div>';
+  $('infoGuaranteed').textContent='Reveal a star in the BONUS spot and $200 is guaranteed, '+
+    'no matching needed. A vault icon guarantees 5× the prize printed under it. '+
+    'A crown guarantees every one of the 25 prizes on the ticket.';
+  $('infoHow').textContent='Match any of YOUR NUMBERS to a WINNING NUMBER to win the prize '+
+    'under it. Prize amounts on this ticket: '+tiers+'. '+
+    'Scratch the barcode strip, or tap Check Barcode, to check the ticket instantly.';
+  $('infoModal').classList.add('open');
+}
+$('infoClose').addEventListener('click',()=>$('infoModal').classList.remove('open'));
+$('infoModal').addEventListener('click',e=>{
+  if(e.target.id==='infoModal')$('infoModal').classList.remove('open');
+});
 renderSlots();
 </script></body></html>
