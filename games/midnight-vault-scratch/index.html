@@ -194,7 +194,7 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
 .amtBtn.on{background:linear-gradient(#ffe9a8,#ffc93c 50%,#d98a00);color:#2a1800;border-color:#fff2b0}
 .amtBtn:active{transform:scale(.95)}
 #slots{grid-template-columns:1fr;align-content:start}
-.slot .tname{font-size:19px;font-weight:800;color:#fff;letter-spacing:.5px;line-height:1.1}
+.slot .tname{font-size:17px;padding-right:34px;font-weight:800;color:#fff;letter-spacing:.5px;line-height:1.1}
 .slot .price{font-size:26px}
 .slot .top{font-size:12px}
 .slot .pack{font-size:11px}
@@ -673,7 +673,7 @@ function buildSpots(){
       const d=document.createElement('div');d.className='dspot';
       d.style.left=(sp[0]/8)+'%';d.style.top=(sp[1]/17.6)+'%';
       d.style.width=(sp[2]/8)+'%';d.style.height=(sp[3]/17.6)+'%';
-      d.style.fontSize=(sp[2]/8*0.42)+'cqw';
+      d.style.fontSize=(sp[2]/8*Math.min(0.42,2.6/Math.max(1,String(tk.distinct[i]).length)))+'cqw';
       d.textContent=tk.distinct[i];box.appendChild(d);
     });
     return;
