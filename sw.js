@@ -1,4 +1,4 @@
-const CACHE = 'casi-casino-v16';
+const CACHE = 'casi-casino-v17';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './games/space-battle-x/index.html',
