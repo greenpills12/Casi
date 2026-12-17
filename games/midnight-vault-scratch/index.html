@@ -768,7 +768,7 @@ function buildSpots(){
       const d=document.createElement('div');d.className='dspot';
       d.style.left=(sp[0]/8)+'%';d.style.top=(sp[1]/17.6)+'%';
       d.style.width=(sp[2]/8)+'%';d.style.height=(sp[3]/17.6)+'%';
-      d.style.fontSize=(sp[2]/8*Math.min(0.42,2.6/Math.max(1,String(tk.distinct[i]).length)))+'cqw';
+      d.style.fontSize=(sp[2]/8*Math.min(0.42,1.85/Math.max(1,String(tk.distinct[i]).length)))+'cqw';
       d.textContent=tk.distinct[i];box.appendChild(d);
     });
     if(tk.type.brand==='VX'){
