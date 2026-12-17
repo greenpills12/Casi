@@ -603,7 +603,7 @@ function genTicket(t){
     else if(s.kind==='num'&&winning.includes(s.num))totalWin+=s.prize;
   });
   if(bonusStar)totalWin+=bonusPrize;
-  if(t.brand==='VR'){
+  if(t.brand==='VR'||t.brand==='VX'){
     const d=genDistinct(t);
     return {type:t,ticketNo,packId:pack.packId,serial,code,winning,spots,
       bonusStar:false,bonusPrize:0,totalWin:d.totalWin,distinct:d.values,
@@ -683,7 +683,7 @@ function showTicket(animate){
 }
 function buildSpots(){
   const tk=state.ticket,box=$('spots');box.innerHTML='';
-  $('ticketWrap').style.aspectRatio=tk.type.brand==='VR'?'800/1760':'804/1633';
+  $('ticketWrap').style.aspectRatio=tk.type.brand!=='MV'?'800/1760':'804/1633';
   if(tk.distinct){
     distinctSpots(tk.type).forEach((sp,i)=>{
       const d=document.createElement('div');d.className='dspot';
