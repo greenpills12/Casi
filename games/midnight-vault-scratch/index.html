@@ -246,6 +246,18 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
 #slotGlass{border-radius:14px;border:2px solid transparent;color:var(--gold-light);
   background:linear-gradient(180deg,#302012,#100b05 42%,#000 48%,#0b0703 68%,#6e4a20) padding-box,var(--metal) border-box;
   letter-spacing:.25em}
+
+#exitModal,#receiptModal{display:none;position:fixed;inset:0;z-index:60;background:rgba(3,1,18,.82);
+  align-items:center;justify-content:center;padding:18px}
+#exitModal.open,#receiptModal.open{display:flex}
+#exitCard{width:min(380px,94vw);border-radius:20px;padding:22px;text-align:center;
+  background:linear-gradient(165deg,#2a0a4a,#0a0430);border:2.5px solid #d9a441;color:#fff3d6}
+#exitCard h2{color:#ffc93c;margin-bottom:8px}
+#exitCard p{font-size:14.5px;line-height:1.55;margin-bottom:16px}
+#exitCard button{display:block;width:100%;height:50px;border-radius:25px;margin-top:10px;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:15px;border:2px solid #d9a441;
+  background:linear-gradient(#ffe9a8,#ffc93c 50%,#d98a00);color:#2a1800}
+#exitTrash{background:linear-gradient(#e02030,#8a0a18)!important;color:#ffe9a8!important;border-color:#ffb3b3!important}
 </style></head>
 <body>
 <div id="bg"></div>
@@ -289,6 +301,17 @@ body.ticket-open #ticketWrap{height:min(100%,calc(96vw*2.031));max-height:100%;
     </div>
   </section>
 </div>
+<div id="exitModal"><div id="exitCard">
+  <h2>Scratch before going!</h2>
+  <p id="exitText">This ticket is not finished. Scratch it now, or trash it and lose any prize on it.</p>
+  <button id="exitKeep">Keep Scratching</button>
+  <button id="exitTrash">Trash Ticket</button>
+</div></div>
+<div id="receiptModal"><div id="exitCard">
+  <h2>Ticket Receipt</h2>
+  <p id="receiptText"></p>
+  <button id="receiptOk">OK</button>
+</div></div>
 <div id="infoModal"><div id="infoCard">
   <h2 id="infoTitle"></h2><div class="sub" id="infoSub"></div>
   <div id="infoRows"></div>
@@ -496,12 +519,22 @@ function syncTicketMode(){
   $('tmBal').textContent=fmt(state.balance);
   $('tmMsg').textContent=$('msg').textContent;
 }
+const store={
+  get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+function savePending(){
+  const tk=state.ticket;if(!tk)return;
+  store.set('casi-pending-ticket',{code:tk.code,id:tk.type.id,price:tk.type.price,
+    totalWin:tk.totalWin,balance:state.balance});
+}
 function buy(t){
   if(state.balance<t.price){$('msg').textContent='Not enough balance for a $'+t.price+' ticket.';return;}
   state.balance-=t.price;state.lastType=t;
   state.ticket=genTicket(t);
   sfx.vend();
-renderSlots();showTicket(true);openTicketMode();
+savePending();renderSlots();showTicket(true);openTicketMode();
 }
 function showTicket(animate){
   const tk=state.ticket;
@@ -767,7 +800,7 @@ bindScratch($('barcodeScratch'),20,final=>{
 /* ===== results ===== */
 function payOut(){
   const tk=state.ticket;
-  if(tk.paid)return;tk.paid=true;
+  if(tk.paid)return;tk.paid=true;store.del('casi-pending-ticket');
   state.balance+=tk.totalWin;renderSlots();syncTicketMode();
 }
 function resultMsg(prefix){
@@ -797,10 +830,27 @@ function checkBarcode(){
 }
 $('btnCheck').addEventListener('click',checkBarcode);
 $('btnAgain').addEventListener('click',()=>{
-  if(state.lastType)buy(state.lastType);
+  if(state.lastType)guardExit(()=>buy(state.lastType));
 });
 addEventListener('resize',()=>{/* fixed-res canvases: nothing to repaint */});
-$('tmBack').addEventListener('click',closeTicketMode);
+let pendingExit=null;
+function ticketUnfinished(){const tk=state.ticket;return tk&&!tk.paid;}
+function guardExit(action){
+  if(ticketUnfinished()){pendingExit=action;$('exitModal').classList.add('open');}
+  else action();
+}
+$('exitKeep').addEventListener('click',()=>{
+  $('exitModal').classList.remove('open');pendingExit=null;
+});
+$('exitTrash').addEventListener('click',()=>{
+  $('exitModal').classList.remove('open');
+  store.del('casi-pending-ticket');
+  if(state.ticket)state.ticket.paid=true;
+  const a=pendingExit;pendingExit=null;
+  $('msg').textContent='Ticket trashed.';
+  if(a)a();
+});
+$('tmBack').addEventListener('click',()=>guardExit(closeTicketMode));
 $('tmZoom').addEventListener('click',()=>{
   const full=document.body.classList.toggle('full-view');
   $('tmZoom').textContent=full?'Zoom In':'Full Ticket';
@@ -828,6 +878,23 @@ function openInfo(t){
   $('infoModal').classList.add('open');
 }
 $('infoClose').addEventListener('click',()=>$('infoModal').classList.remove('open'));
+/* closed app mid-scratch: credit the ticket and show receipt on reopen */
+(function(){
+  const p=store.get('casi-pending-ticket');
+  if(!p)return;
+  store.del('casi-pending-ticket');
+  state.balance=(typeof p.balance==='number'?p.balance:state.balance)+p.totalWin;
+  renderSlots();
+  $('receiptText').innerHTML=
+    'Your last ticket was not finished before you left.<br><br>'+
+    'Ticket <b>'+p.id+'</b> · $'+p.price+'<br>Code '+p.code+'<br><br>'+
+    (p.totalWin>0
+      ? 'Prize credited: <b style="color:#8dff6a">'+fmt(p.totalWin)+'</b>'
+      : 'No prize on that ticket. Credited: <b>$0.00</b>')+
+    '<br>Balance: <b style="color:#ffc93c">'+fmt(state.balance)+'</b>';
+  $('receiptModal').classList.add('open');
+})();
+$('receiptOk').addEventListener('click',()=>$('receiptModal').classList.remove('open'));
 $('infoModal').addEventListener('click',e=>{
   if(e.target.id==='infoModal')$('infoModal').classList.remove('open');
 });
