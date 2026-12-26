@@ -1,0 +1,11 @@
+{
+  "id": "angry-bulls-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "notes": "Paytable is displayed in-game; reel outcome and payout are computed locally in index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}

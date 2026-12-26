@@ -1,0 +1,10 @@
+{
+  "id": "supergold-bingo",
+  "orientation": "landscape",
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "startingBalance": 10.0,
+  "mode": "local-demo",
+  "note": "Descriptor of defaults already hard-coded in index.html; the game does not read this file yet."
+}

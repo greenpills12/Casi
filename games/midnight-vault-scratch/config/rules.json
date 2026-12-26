@@ -1,0 +1,12 @@
+{
+  "id": "midnight-vault-scratch",
+  "title": "Midnight Vault Scratch",
+  "rules": [
+    "Pick amount first, then a ticket of that amount.",
+    "Scratch all spots; finish only when every spot is revealed.",
+    "Check Barcode reveals win/no-win directly.",
+    "Packs are finite (max 75); serial runs 1..N per pack.",
+    "Local demo dollars only; no server balance."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}

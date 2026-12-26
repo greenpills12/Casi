@@ -1,0 +1,10 @@
+{
+  "id": "ocean-hunt-x",
+  "title": "Ocean Hunt X",
+  "rules": [
+    "Hold on the water to fire toward your finger; drag to aim.",
+    "Prize table (i button) lists each creature multiplier.",
+    "Local demo coins only; no server balance."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}

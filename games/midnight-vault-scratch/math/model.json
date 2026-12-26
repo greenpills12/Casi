@@ -1,0 +1,11 @@
+{
+  "id": "midnight-vault-scratch-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "notes": "Prize amounts are printed on each ticket and credited as printed; ticket generation and payout are local to index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}

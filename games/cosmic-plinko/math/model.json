@@ -1,0 +1,11 @@
+{
+  "id": "cosmic-plinko-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "DC"
+  ],
+  "notes": "Slot multipliers 100/10/2/0/0/0/2/10/100; ball physics and payout are computed locally in index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}

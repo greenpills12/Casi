@@ -1,0 +1,11 @@
+{
+  "id": "space-battle-x-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "notes": "Risk tiers pay 1.20x-15.00x as displayed; outcome and payout are computed locally in index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}
