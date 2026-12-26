@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "id": "craps-pass-line",
+  "name": "Craps Pass Line",
+  "version": "1.0.0",
+  "category": "Table",
+  "entry": "index.html",
+  "orientation": "landscape",
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  },
+  "lobby": {
+    "tile": "lobby/tile.png",
+    "icon": "lobby/icon.png"
+  },
+  "testMode": true
+}
