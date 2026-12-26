@@ -1,0 +1,11 @@
+{
+  "id": "supergold-bingo-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "notes": "Pattern paytable is displayed in-game; ball calls and payout are computed locally in index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}

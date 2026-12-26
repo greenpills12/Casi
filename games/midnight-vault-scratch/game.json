@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "id": "midnight-vault-scratch",
+  "name": "Midnight Vault Scratch",
+  "version": "1.0.0",
+  "category": "Scratch",
+  "entry": "index.html",
+  "orientation": "portrait",
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  },
+  "lobby": {
+    "tile": "lobby/tile.png",
+    "icon": "lobby/icon.png"
+  },
+  "testMode": true
+}

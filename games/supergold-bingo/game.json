@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "id": "supergold-bingo",
+  "name": "Supergold Bingo",
+  "version": "1.0.0",
+  "category": "Bingo",
+  "entry": "index.html",
+  "orientation": "landscape",
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  },
+  "lobby": {
+    "tile": "lobby/tile.png",
+    "icon": "lobby/icon.png"
+  },
+  "testMode": true
+}

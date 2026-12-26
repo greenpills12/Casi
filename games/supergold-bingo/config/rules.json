@@ -1,0 +1,11 @@
+{
+  "id": "supergold-bingo",
+  "title": "Supergold Bingo",
+  "rules": [
+    "4 cards; SWAP CARD / TURN CARD ON-OFF per card.",
+    "$0.05 per active card; $10 starting credit.",
+    "Patterns: Picture Frame, Letter X, 4 Corners, Overall in 50 = Jackpot.",
+    "Local demo dollars only; no server balance."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}

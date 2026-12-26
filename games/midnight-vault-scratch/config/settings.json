@@ -1,0 +1,10 @@
+{
+  "id": "midnight-vault-scratch",
+  "orientation": "portrait",
+  "currencies": [
+    "LOCAL_USD"
+  ],
+  "startingBalance": 500,
+  "mode": "local-demo",
+  "note": "Descriptor of defaults already hard-coded in index.html; the game does not read this file yet."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "cosmic-plinko",
+  "orientation": "landscape",
+  "currencies": [
+    "DC"
+  ],
+  "startingBalance": 80.74,
+  "mode": "local-demo",
+  "note": "Descriptor of defaults already hard-coded in index.html; the game does not read this file yet."
+}

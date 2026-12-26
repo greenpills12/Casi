@@ -1,0 +1,10 @@
+{
+  "id": "ocean-hunt-x",
+  "orientation": "landscape",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "startingBalance": 258680,
+  "mode": "local-demo",
+  "note": "Descriptor of defaults already hard-coded in index.html; the game does not read this file yet."
+}

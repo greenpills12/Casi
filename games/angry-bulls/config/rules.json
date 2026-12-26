@@ -1,0 +1,11 @@
+{
+  "id": "angry-bulls",
+  "title": "Angry Bulls",
+  "rules": [
+    "5x3 slot, 243 ways to win.",
+    "WILD substitutes for other symbols.",
+    "Paytable is shown before start and behind the i button.",
+    "Local demo coins only; no server balance."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}

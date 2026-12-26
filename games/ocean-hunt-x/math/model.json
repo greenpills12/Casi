@@ -1,0 +1,11 @@
+{
+  "id": "ocean-hunt-x-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "index.html (client-side, this package)",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "notes": "Per-creature multipliers are shown in the in-game prize table; catch outcome and payout are computed locally in index.html. No RTP target is claimed.",
+  "rtpTarget": null
+}

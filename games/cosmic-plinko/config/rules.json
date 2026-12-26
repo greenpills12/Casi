@@ -1,0 +1,10 @@
+{
+  "id": "cosmic-plinko",
+  "title": "Cosmic Plinko",
+  "rules": [
+    "Set bet, press DROP.",
+    "Slots pay 100x/10x/2x/0x/0x/0x/2x/10x/100x.",
+    "DC here is a local demo balance, not a server wallet."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}

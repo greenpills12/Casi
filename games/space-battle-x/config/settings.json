@@ -1,0 +1,10 @@
+{
+  "id": "space-battle-x",
+  "orientation": "landscape",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "startingBalance": 2430,
+  "mode": "local-demo",
+  "note": "Descriptor of defaults already hard-coded in index.html; the game does not read this file yet."
+}

@@ -1,0 +1,9 @@
+/* Package-layer style contract (Zoya7 Package Standard v1.0).
+ * The game's live styles are inline in ../index.html; this file is not
+ * loaded by the game and changing it does not change gameplay. */
+:root {
+  --game-safe-top: env(safe-area-inset-top, 0px);
+  --game-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --game-safe-left: env(safe-area-inset-left, 0px);
+  --game-safe-right: env(safe-area-inset-right, 0px);
+}

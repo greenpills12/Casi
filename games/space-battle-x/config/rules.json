@@ -1,0 +1,11 @@
+{
+  "id": "space-battle-x",
+  "title": "Space Battle X",
+  "rules": [
+    "Set bet and risk tier, then BET & PLAY.",
+    "Survive waves to raise the payout multiplier.",
+    "Auto Play repeats rounds.",
+    "Local demo coins only; no real-money or server balance."
+  ],
+  "note": "Player-facing summary; the in-game help/paytable in index.html is authoritative."
+}
