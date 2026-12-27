@@ -3,67 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#063d22">
+<meta name="theme-color" content="#04331c">
 <title>Craps Pass Line — Casi</title>
 <link rel="stylesheet" href="ui/style.css">
 </head>
 <body>
-<div id="rail"></div>
 <div id="app">
   <header>
-    <button class="bar-btn" id="backBtn" aria-label="Back to lobby">&#8592;</button>
-    <h1>CRAPS <span>PASS LINE</span></h1>
+    <button class="round-btn" id="backBtn" aria-label="Back to lobby">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="title">
+      <div class="t1">CRAPS</div>
+      <div class="t2">PASS LINE</div>
+      <div class="title-dice" aria-hidden="true"><span class="mini-die"><i></i><i></i><i></i></span><span class="mini-die b"><i></i><i></i><i></i><i></i></span></div>
+    </div>
     <div class="spacer"></div>
-    <div class="pill">BALANCE <b id="balVal">1,000</b></div>
-    <div class="pill win">WIN <b id="winVal">0</b></div>
-    <button class="bar-btn" id="soundBtn" aria-label="Sound on or off">♪</button>
-    <button class="bar-btn" id="infoBtn" aria-label="How to play">i</button>
+    <div id="balPill" role="button" aria-label="Balance. Tap to refill when empty">
+      <span class="coin-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b id="balVal">1,000</b>
+      <span class="plus" aria-hidden="true">+</span>
+    </div>
+    <button class="round-btn" id="soundBtn" aria-label="Sound on or off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="currentColor"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="round-btn info" id="infoBtn" aria-label="How to play">i</button>
   </header>
-  <main>
-    <section id="table" aria-label="Craps table">
-      <svg id="arc" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
-        <defs><path id="arcPath" d="M 40 290 A 380 250 0 0 1 760 290"/></defs>
-        <path d="M 40 290 A 380 250 0 0 1 760 290" fill="none" stroke="#fff8e7" stroke-width="4"/>
-        <path d="M 95 290 A 330 205 0 0 1 705 290" fill="none" stroke="#ffd75e" stroke-width="2.5"/>
-        <text font-size="34" font-weight="900" letter-spacing="14" fill="#fff8e7"
-              font-family="Trebuchet MS, Verdana, sans-serif">
-          <textPath href="#arcPath" startOffset="50%" text-anchor="middle">PASS LINE</textPath>
-        </text>
-      </svg>
-      <div id="banner">COME-OUT ROLL</div>
-      <div id="numbers">
-        <div class="num" data-n="4">4</div><div class="num" data-n="5">5</div>
-        <div class="num" data-n="6">6</div><div class="num" data-n="8">8</div>
-        <div class="num" data-n="9">9</div><div class="num" data-n="10">10</div>
-      </div>
-      <div id="puckRow">
-        <div id="puck">OFF</div>
-        <div id="diceRow">
-          <div class="die" id="die1"></div>
-          <div class="die red b" id="die2"></div>
-        </div>
-      </div>
-      <div id="result">Place your bet, then roll.</div>
-      <div id="history" aria-label="Roll history"></div>
-    </section>
-    <aside id="panel">
-      <div class="label">YOUR BET</div>
-      <div id="betBox">
-        <button class="step" id="betMinus" aria-label="Lower bet">−</button>
-        <div id="betValue">25</div>
-        <button class="step" id="betPlus" aria-label="Raise bet">+</button>
-      </div>
-      <div id="chips">
-        <button class="chip" data-v="5">5</button>
-        <button class="chip" data-v="10">10</button>
-        <button class="chip" data-v="25">25</button>
-        <button class="chip" data-v="50">50</button>
-        <button class="chip" data-v="100">100</button>
-      </div>
-      <div id="hint">7 or 11 wins. 2, 3 or 12 loses.<br>Any other total sets the point.</div>
-      <button id="rollBtn">ROLL DICE</button>
-    </aside>
+
+  <main id="table" aria-label="Craps table">
+    <div id="pointRow">
+      <div id="pointLabel">POINT <span aria-hidden="true">&#9670;</span></div>
+      <div class="num" data-n="4">4</div><div class="num" data-n="5">5</div>
+      <div class="num" data-n="6">6</div><div class="num" data-n="8">8</div>
+      <div class="num" data-n="9">9</div><div class="num" data-n="10">10</div>
+      <div id="puck">OFF</div>
+    </div>
+    <div id="banner">COME-OUT ROLL</div>
+    <div id="diceRow">
+      <div class="die" id="die1"></div>
+      <div class="die b" id="die2"></div>
+    </div>
+    <svg id="arc" viewBox="0 0 900 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <path id="arcPath" d="M 95 80 Q 450 228 805 80"/>
+        <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f6c453"/>
+          <stop offset=".75" stop-color="#c98a1b"/><stop offset="1" stop-color="#ffe9a8"/>
+        </linearGradient>
+      </defs>
+      <path d="M 58 30 Q 450 185 842 30" fill="none" stroke="#d9a83f" stroke-width="2.5"/><path d="M 78 96 Q 450 245 822 96" fill="none" stroke="#d9a83f" stroke-width="2.5"/>
+      <text font-size="64" font-weight="700" letter-spacing="16" fill="url(#goldText)"
+            font-family="Georgia,'Times New Roman',serif">
+        <textPath href="#arcPath" startOffset="50%" text-anchor="middle">PASS LINE</textPath>
+      </text>
+    </svg>
+    <div id="result">Come-out roll — place your bet, then roll.</div>
+    <div id="history" aria-label="Roll history"></div>
   </main>
+
+  <footer id="controls">
+    <div id="chips">
+      <button class="chip" data-v="5">5</button>
+      <button class="chip" data-v="10">10</button>
+      <button class="chip" data-v="25">25</button>
+      <button class="chip" data-v="50">50</button>
+      <button class="chip" data-v="100">100</button>
+    </div>
+    <div class="stat-pill" id="betPill">
+      <span class="stat-tag">BET</span>
+      <button class="step" id="betMinus" aria-label="Lower bet">−</button>
+      <span class="coin" aria-hidden="true">$</span><b id="betValue">25</b>
+      <button class="step" id="betPlus" aria-label="Raise bet">+</button>
+    </div>
+    <div class="stat-pill" id="winPill">
+      <span class="stat-tag">WIN</span>
+      <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M4 16l-1-9 6 4 3-7 3 7 6-4-1 9z" fill="#f6c453" stroke="#a8741a" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <b id="winVal">0</b>
+    </div>
+    <button id="rollBtn">
+      <span class="roll-dice" aria-hidden="true"><span class="mini-die"><i></i><i></i><i></i></span><span class="mini-die b"><i></i><i></i><i></i><i></i></span></span>
+      <span id="rollLabel">ROLL</span>
+    </button>
+  </footer>
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="How to play">
   <div class="card">
