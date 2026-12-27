@@ -143,7 +143,7 @@
             name: 'casi-red', foreground: '#ffffff', background: '#e0161e',
             outline: '#7a0a0e', texture: 'none', material: 'plastic'
           },
-          baseScale: 54,
+          baseScale: 50,
           strength: 1.1,
           light_intensity: 1.6,
           color_spotlight: 0xfff2d8

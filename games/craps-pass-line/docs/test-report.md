@@ -1,4 +1,4 @@
-# Test report — Craps Pass Line 1.3.0
+# Test report — Craps Pass Line 1.3.1
 
 | Field | Evidence |
 |---|---|
@@ -70,3 +70,16 @@ errors. Screenshots read: landscape 852x393 @3x and portrait
 baked numbers, no overlap/cutoff. Validator PASS (7 packages apart
 from BLOCKED lobby PNGs); node suites 14/14 PASS. Assets embedded
 in ui/assets.css (~463 KB WebP data URIs), precached SW v24.
+
+1.3.1 (visual fixes from user screenshot): browser suite 14/14 PASS —
+engine ready; forced natural 3+4 (1000→1025), craps 1+1 (→1000),
+point 4+4 set (→975, ON puck centered over 8), neutral 2+4
+("6 — no decision. Roll again." centered in ribbon band, white text,
+balance unchanged), point-win 3+5 (→1025), point 3+3, seven-out
+3+4; library landed values == forced faces; geometry asserted
+(point boxes 38px, dice zone ends above PASS LINE ribbon, result
+ribbon above dice zone); zero console errors; portrait 393x852 no
+horizontal overflow, result one line. Screenshots landscape
+852x393 @3x + portrait read visually vs design. Validator PASS
+(7 packages apart from BLOCKED lobby PNGs); node suites 14/14 PASS.
+SW v25.

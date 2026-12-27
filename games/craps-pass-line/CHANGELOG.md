@@ -1,5 +1,15 @@
 # Changelog — Craps Pass Line
 
+## 1.3.1 — 2026-12-26
+
+- Visual fixes from user screenshot review: result text centered in
+  the ribbon band with readable white/gold contrast (was sitting low
+  over the ribbon flourish, pink on losses); point number boxes
+  shrunk and tightened to design proportions with a styled POINT
+  label; dice zone reshaped so the library camera keeps cubes square
+  and glossy kept clear of the PASS LINE ribbon lettering. Logic and dice
+  library unchanged. Lobby SW cache v25.
+
 ## 1.3.0 — 2026-12-26
 
 - UI rebuilt from transparent cutout assets: generated art cut out
