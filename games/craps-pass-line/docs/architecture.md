@@ -1,7 +1,10 @@
 # Architecture — Craps Pass Line
 
 Unlike the older Casi monoliths, this game was built package-first:
-`index.html` is a shell that loads `ui/style.css` and the JS modules.
+`index.html` is a shell that loads `ui/assets.css` (transparent
+cutout UI art as WebP data URIs), `ui/style.css`, `ui/bg.css` and
+the JS modules. Cutout art is the actual controls; live amounts are
+overlaid text.
 
 - `src/state.js` — pure pass-line logic (createGame/setBet/roll).
   The SAME module runs in the page (`window.CrapsPassLine`) and in

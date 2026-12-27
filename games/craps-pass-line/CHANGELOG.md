@@ -1,5 +1,15 @@
 # Changelog — Craps Pass Line
 
+## 1.3.0 — 2026-12-26
+
+- UI rebuilt from transparent cutout assets: generated art cut out
+  with alpha (buttons, balance/bet/win pills, chips, ON/OFF pucks,
+  point boxes, title, PASS LINE ribbon, ROLL button) embedded
+  compressed in ui/assets.css (~463 KB CSS, WebP data URIs) over the
+  felt BG. Live amounts overlaid on pill art; selected chip glows,
+  active point glows, puck swaps ON/OFF over the point. Logic and
+  dice library unchanged. Lobby SW cache v24.
+
 ## 1.2.0 — 2026-12-26
 
 - Dice swapped to open-source @3d-dice/dice-box-threejs 0.0.12 (MIT),

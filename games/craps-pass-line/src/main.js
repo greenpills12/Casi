@@ -196,13 +196,13 @@
     if (state.phase === 'point') {
       banner.textContent = 'POINT IS ' + state.point;
       banner.classList.add('point');
-      $('puck').textContent = 'ON';
+      $('puck').setAttribute('aria-label','Puck on, point is '+state.point);
       $('puck').classList.add('on');
       $('rollLabel').textContent = 'ROLL';
     } else {
       banner.textContent = 'COME-OUT ROLL';
       banner.classList.remove('point');
-      $('puck').textContent = 'OFF';
+      $('puck').setAttribute('aria-label','Puck off');
       $('puck').classList.remove('on');
       $('rollLabel').textContent = 'ROLL';
     }
@@ -375,6 +375,8 @@
   window.addEventListener('resize', function () { layout(); placePuck(); });
   layout();
   render();
+  setTimeout(placePuck, 650);
+  window.addEventListener('load', placePuck);
 
   /* Test hook (documented in docs/test-report.md): lets the browser
    * self-test force exact dice faces and read state. Not a cheat UI. */

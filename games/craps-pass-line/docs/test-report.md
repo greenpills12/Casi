@@ -1,4 +1,4 @@
-# Test report — Craps Pass Line 1.2.0
+# Test report — Craps Pass Line 1.3.0
 
 | Field | Evidence |
 |---|---|
@@ -56,3 +56,17 @@ errors, WebGL renders in test WebKit. Screenshots read: landscape
 fake/baked controls, PASS LINE arc live), portrait 393x852 readable.
 Validator PASS (7 packages apart from BLOCKED lobby PNGs); node
 suites 14/14 PASS.
+
+1.3.0 (transparent cutout asset UI): browser suite 16/16 PASS —
+cutout assets load as actual controls (computed background-image
+data URIs on buttons/title/pills/chips/point boxes/puck/ribbon/ROLL),
+engine ready, forced rolls natural 3+4 (1000→1025), craps 1+1
+(→1000), point 4+4 set (→975, chips locked, ON puck centered over
+point 8, dx=0), neutral 2+3 free, point-win 3+5 (→1025), point
+3+3 set (→1000), seven-out 3+4 (→1000); library landed values ==
+forced faces every roll; info modal, chip select, zero console
+errors. Screenshots read: landscape 852x393 @3x and portrait
+393x852 — cutout art throughout, live amounts on pill art, no fake
+baked numbers, no overlap/cutoff. Validator PASS (7 packages apart
+from BLOCKED lobby PNGs); node suites 14/14 PASS. Assets embedded
+in ui/assets.css (~463 KB WebP data URIs), precached SW v24.
