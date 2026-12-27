@@ -16,8 +16,7 @@
 - Failure handling: insufficient balance refuses the roll with the
   balance untouched; duplicate rolls during animation are refused;
   audio failure is swallowed (sound is decorative).
-- Extensions: `custom/dice/` — @3d-dice/dice-box-threejs 0.0.12
-  (MIT), vendored, predetermined-face notation `2dpip@d1,d2` only.
-  Logic decides faces; library animates. Load/WebGL failure, roll
-  rejection or 7s hang falls back to canvas cubes and settles the
-  same faces (see `custom/README.md`).
+- Extensions: none. Dice are pure 2D (v1.4.0); the vendored 3D
+  dice library was removed. Logic decides faces; the Ludo-style
+  hop animation in `src/main.js` only shows them, settling exactly
+  on the rolled faces (see `custom/README.md`).

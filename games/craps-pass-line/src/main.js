@@ -13,150 +13,91 @@
   var forced = [];           // test hook queue of [d1,d2]
   var audioCtx = null;
 
+  /* Pure 2D dice (v1.4.0): big glossy red rounded squares with
+   * white pips — readable at phone size, no WebGL, no library.
+   * Game logic (src/state.js) decides the faces; this only shows
+   * them with a Ludo-style hop: faces cycle fast then slow, dice
+   * bounce with a wobble, shadow squashes, settle bounce lands
+   * exactly on the rolled faces. */
   var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8],
                5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-  /* Real 3D cube dice, rendered on canvas (CSS preserve-3d does not
-   * paint in every WebKit build; canvas projection is exact and
-   * verifiable). Six pip faces, opposites sum to 7:
-   * front 1 / back 6 / right 3 / left 4 / top 2 / bottom 5.
-   * FACE_ROT brings the rolled value to the front; a fixed tilt then
-   * shows top+side faces like the design dice. */
-  var FACE_ROT = { 1: [0, 0], 2: [-90, 0], 3: [0, -90],
-                   4: [0, 90], 5: [90, 0], 6: [0, 180] };
-  var FACES = [
-    { v: 1, n: [0, 0, 1],  u: [1, 0, 0],  w: [0, -1, 0] },
-    { v: 6, n: [0, 0, -1], u: [-1, 0, 0], w: [0, -1, 0] },
-    { v: 3, n: [1, 0, 0],  u: [0, 0, -1], w: [0, -1, 0] },
-    { v: 4, n: [-1, 0, 0], u: [0, 0, 1],  w: [0, -1, 0] },
-    { v: 2, n: [0, -1, 0], u: [1, 0, 0],  w: [0, 0, -1] },
-    { v: 5, n: [0, 1, 0],  u: [1, 0, 0],  w: [0, 0, 1] }
-  ];
-  var PIP_XY = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]],
-    3: [[-1, -1], [0, 0], [1, 1]],
-    4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
-    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
-    6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
-  function rotX(a) { var c = Math.cos(a), s = Math.sin(a);
-    return [1, 0, 0, 0, c, -s, 0, s, c]; }
-  function rotY(a) { var c = Math.cos(a), s = Math.sin(a);
-    return [c, 0, s, 0, 1, 0, -s, 0, c]; }
-  function mul(A, B) { var o = [];
-    for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++)
-      o.push(A[r * 3] * B[c] + A[r * 3 + 1] * B[3 + c] + A[r * 3 + 2] * B[6 + c]);
-    return o; }
-  function apply(M, v) {
-    return [M[0] * v[0] + M[1] * v[1] + M[2] * v[2],
-            M[3] * v[0] + M[4] * v[1] + M[5] * v[2],
-            M[6] * v[0] + M[7] * v[1] + M[8] * v[2]];
-  }
-  var DEG = Math.PI / 180;
-  var cubes = {};
-  [$('die1'), $('die2')].forEach(function (scene, idx) {
-    var canvas = document.createElement('canvas');
-    canvas.className = 'die-canvas';
-    scene.appendChild(canvas);
-    var shadow = document.createElement('div'); shadow.className = 'die-shadow';
-    scene.appendChild(shadow);
-    cubes[scene.id] = { canvas: canvas, ctx: canvas.getContext('2d'),
-      tiltY: (idx === 0 ? -24 : 21) * DEG, ax: 0, ay: 0, spins: 0 };
-  });
-  function drawCube(el) {
-    var c = cubes[el.id], canvas = c.canvas, ctx = c.ctx;
-    var size = el.clientWidth || 64;
-    var dpr = Math.min(window.devicePixelRatio || 1, 3);
-    var px = Math.round(size * 1.9 * dpr);
-    if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
-    ctx.clearRect(0, 0, px, px);
-    var R = mul(mul(rotX(-19 * DEG), rotY(c.tiltY)),
-                mul(rotX(c.ax * DEG), rotY(c.ay * DEG)));
-    var half = px * 0.235, cx = px / 2, cy = px / 2, persp = px * 2.6;
-    function proj(v) {
-      var p = apply(R, v), s = persp / (persp - p[2] * half);
-      return [cx + p[0] * half * s, cy + p[1] * half * s, p[2]];
+  var diceEls = [$('die1'), $('die2')];
+  diceEls.forEach(function (el) {
+    var face = document.createElement('div'); face.className = 'die-face';
+    for (var i = 0; i < 9; i++) {
+      var pip = document.createElement('span'); pip.className = 'pip';
+      face.appendChild(pip);
     }
-    var drawn = FACES.map(function (f) {
-      var n = apply(R, f.n);
-      return { f: f, nz: n[2], shade: 0.62 + 0.38 * Math.max(0, n[2]) };
-    }).filter(function (d) { return d.nz > 0.02; })
-      .sort(function (a, b) { return a.nz - b.nz; });
-    drawn.forEach(function (d) {
-      var f = d.f, pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (q) {
-        return proj([f.n[0] + f.u[0] * q[0] + f.w[0] * q[1],
-                     f.n[1] + f.u[1] * q[0] + f.w[1] * q[1],
-                     f.n[2] + f.u[2] * q[0] + f.w[2] * q[1]]);
-      });
-      var grad = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
-      var base = [224, 20, 28];
-      function col(k) { return 'rgb(' + base.map(function (x) {
-        return Math.min(255, Math.round(x * d.shade * k)); }).join(',') + ')'; }
-      grad.addColorStop(0, col(1.45)); grad.addColorStop(0.5, col(1)); grad.addColorStop(1, col(0.62));
-      ctx.beginPath();
-      pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
-      ctx.closePath();
-      ctx.fillStyle = grad; ctx.fill();
-      ctx.lineJoin = 'round'; ctx.lineWidth = px * 0.045;
-      ctx.strokeStyle = col(0.92); ctx.stroke();
-      var edge = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
-      PIP_XY[f.v].forEach(function (q) {
-        var p = proj([f.n[0] + (f.u[0] * q[0] + f.w[0] * q[1]) * 0.52,
-                      f.n[1] + (f.u[1] * q[0] + f.w[1] * q[1]) * 0.52,
-                      f.n[2] + (f.u[2] * q[0] + f.w[2] * q[1]) * 0.52]);
-        var r = Math.max(2, edge * 0.085);
-        var g2 = ctx.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.35, r * 0.15, p[0], p[1], r);
-        g2.addColorStop(0, '#ffffff'); g2.addColorStop(1, '#ddd5c2');
-        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
-        ctx.fillStyle = g2; ctx.fill();
-      });
-    });
-  }
-  function showDie(el, face) {
-    var c = cubes[el.id];
-    c.ax = FACE_ROT[face][0] + c.spins * 720;
-    c.ay = FACE_ROT[face][1] + c.spins * 720;
-    el.dataset.face = face;
-    drawCube(el);
-  }
-  showDie($('die1'), 3); showDie($('die2'), 4);
-  window.addEventListener('resize', function () {
-    drawCube($('die1')); drawCube($('die2'));
+    el.appendChild(face);
+    var shadow = document.createElement('div'); shadow.className = 'die-shadow';
+    el.appendChild(shadow);
+    el.setAttribute('role', 'img');
   });
+  function showDie(el, face) {
+    el.dataset.face = face;
+    el.setAttribute('aria-label', 'Die showing ' + face);
+    var pips = el.querySelectorAll('.pip');
+    for (var i = 0; i < 9; i++)
+      pips[i].classList.toggle('on', PIPS[face].indexOf(i) !== -1);
+  }
+  showDie(diceEls[0], 3); showDie(diceEls[1], 4);
 
-  /* Open-source 3D dice: @3d-dice/dice-box-threejs 0.0.12 (MIT),
-   * vendored in custom/dice/ — see custom/README.md. Game logic
-   * decides the roll; the library is given predetermined faces via
-   * notation "2dpip@d1,d2" (pip faces) and only animates landing on them. Payout
-   * never comes from physics readback. Any load/WebGL failure keeps
-   * the canvas cubes above as the fallback. */
-  var diceBox = null, diceLibState = 'loading', lastLibResult = null;
-  (function initDiceLib() {
-    try {
-      var url = new URL('custom/dice/dice-box-threejs.es.js', document.baseURI).href;
-      import(url).then(function (mod) {
-        var DiceBox = mod.default;
-        diceBox = new DiceBox('#diceBox', {
-          assetPath: './custom/dice/',
-          sounds: false,
-          shadows: true,
-          theme_surface: 'green-felt',
-          theme_material: 'plastic',
-          theme_customColorset: {
-            name: 'casi-red', foreground: '#ffffff', background: '#e0161e',
-            outline: '#7a0a0e', texture: 'none', material: 'plastic'
-          },
-          baseScale: 50,
-          strength: 1.1,
-          light_intensity: 1.6,
-          color_spotlight: 0xfff2d8
-        });
-        return diceBox.initialize();
-      }).then(function () {
-        diceLibState = 'ready';
-      }).catch(function () {
-        diceLibState = 'fallback';
-        diceBox = null;
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateDice(faces, done) {
+    if (reducedMotion) {
+      diceEls.forEach(function (el, idx) {
+        el.style.transition = 'opacity .12s'; el.style.opacity = '0.25';
+        setTimeout(function () {
+          showDie(el, faces[idx]); el.style.opacity = '1';
+        }, 120);
       });
-    } catch (e) { diceLibState = 'fallback'; }
-  })();
+      setTimeout(done, 260);
+      return;
+    }
+    var t0 = Date.now();
+    var dice = diceEls.map(function (el, idx) {
+      return { el: el, shadow: el.querySelector('.die-shadow'),
+               start: idx * 130, dur: 720, nextFace: 0, gap: 55,
+               shown: +el.dataset.face || 1 };
+    });
+    function frame() {
+      var now = Date.now() - t0, allDone = true;
+      dice.forEach(function (d, idx) {
+        var t = (now - d.start) / d.dur;
+        if (t < 0) { allDone = false; return; }
+        if (t >= 1) {
+          showDie(d.el, faces[idx]);
+          d.el.style.transform = '';
+          d.shadow.style.transform = ''; d.shadow.style.opacity = '';
+          return;
+        }
+        allDone = false;
+        /* face cycling: fast, then slowing (Ludo tumble) */
+        if (now >= d.nextFace) {
+          var f = d.shown;
+          while (f === d.shown) f = 1 + Math.floor(Math.random() * 6);
+          d.shown = f; showDie(d.el, f);
+          d.gap *= 1.38; d.nextFace = now + d.gap;
+        }
+        /* hop: three decaying bounces, wobble, squash on settle */
+        var hop = Math.abs(Math.sin(t * Math.PI * 3)) * (1 - t);
+        var y = -hop * 40;
+        var rot = Math.sin(t * Math.PI * 4 + idx * 1.7) * (1 - t) * 20;
+        var scale = 1 + hop * 0.10;
+        var squash = t > 0.86 ? 1 - Math.sin((t - 0.86) / 0.14 * Math.PI) * 0.10 : 1;
+        d.el.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' +
+          rot.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ',' +
+          (scale * squash).toFixed(3) + ')';
+        var sh = 1 - hop * 0.45;
+        d.shadow.style.transform = 'scaleX(' + sh.toFixed(3) + ')';
+        d.shadow.style.opacity = (1 - hop * 0.55).toFixed(3);
+      });
+      if (!allDone) setTimeout(frame, 16);
+      else done();
+    }
+    frame();
+  }
   function fmt(n) { return n.toLocaleString('en-US'); }
   function persist() {
     try { localStorage.setItem('casi-craps-pass-line', JSON.stringify({ balance: state.balance })); } catch (e) { /* ignore */ }
@@ -272,68 +213,9 @@
   function doRoll() {
     try { coord.begin(); } catch (e) { return; }   // duplicate-roll guard
     var faces = forced.length ? forced.shift() : L.rollDice();
-    var d1 = $('die1'), d2 = $('die2');
-    d1.dataset.face = faces[0]; d2.dataset.face = faces[1];
     $('rollBtn').disabled = true;
     beep(220, 0.08, 'triangle');
-    if (diceLibState === 'ready' && diceBox) {
-      /* Open-source physics dice with predetermined faces: logic
-       * already decided faces; notation forces the landing. */
-      $('table').classList.add('lib-dice');
-      var settled = false;
-      var finish = function () { if (!settled) { settled = true; settleRoll(faces); } };
-      var guard = setTimeout(function () {
-        /* Library hung: fall back to canvas faces, settle anyway. */
-        $('table').classList.remove('lib-dice');
-        showDie(d1, faces[0]); showDie(d2, faces[1]);
-        finish();
-      }, 7000);
-      try {
-        diceBox.roll('2dpip@' + faces[0] + ',' + faces[1]).then(function (res) {
-          lastLibResult = res;
-          clearTimeout(guard);
-          finish();
-        }).catch(function () {
-          clearTimeout(guard);
-          $('table').classList.remove('lib-dice');
-          showDie(d1, faces[0]); showDie(d2, faces[1]);
-          finish();
-        });
-      } catch (e) {
-        clearTimeout(guard);
-        $('table').classList.remove('lib-dice');
-        showDie(d1, faces[0]); showDie(d2, faces[1]);
-        finish();
-      }
-      return;
-    }
-    /* Fallback: canvas 3D cubes tumble two full turns and land
-     * exactly on the rolled faces. */
-    var t0 = null;
-    var anims = [d1, d2].map(function (el, idx) {
-      var c = cubes[el.id];
-      var fromX = c.ax, fromY = c.ay;
-      c.spins += 1;
-      return { el: el, c: c, fromX: fromX, fromY: fromY,
-               toX: FACE_ROT[faces[idx]][0] + c.spins * 720,
-               toY: FACE_ROT[faces[idx]][1] + c.spins * 720 };
-    });
-    function frame() {
-      if (!t0) t0 = Date.now();
-      var t = Math.min(1, (Date.now() - t0) / 720);
-      var e = 1 - Math.pow(1 - t, 3);
-      anims.forEach(function (a) {
-        a.c.ax = a.fromX + (a.toX - a.fromX) * e;
-        a.c.ay = a.fromY + (a.toY - a.fromY) * e;
-        drawCube(a.el);
-        var bounce = Math.abs(Math.sin(t * Math.PI * 2.2)) * (1 - t) * 26;
-        a.el.style.transform = 'translateY(' + (-bounce) + 'px)';
-      });
-      if (t < 1) setTimeout(frame, 16);
-      else anims.forEach(function (a) { a.el.style.transform = ''; drawCube(a.el); });
-    }
-    frame();
-    setTimeout(function () { settleRoll(faces); }, 740);
+    animateDice(faces, function () { settleRoll(faces); });
   }
 
   $('rollBtn').addEventListener('click', doRoll);
@@ -386,7 +268,6 @@
     roll: doRoll,
     isRolling: function () { return coord.isRolling(); },
     diceFaces: function () { return [+$('die1').dataset.face, +$('die2').dataset.face]; },
-    diceEngine: function () { return diceLibState; },
-    lastLibResult: function () { return lastLibResult; },
+    diceEngine: function () { return '2d'; },
   };
 })();

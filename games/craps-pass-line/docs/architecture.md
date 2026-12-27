@@ -21,9 +21,8 @@ overlaid text.
   navigates to the lobby. `integration/events.js` validates payloads.
 
 One round end to end: ROLL tap → coordinator locks → logic picks
-faces → open-source physics dice (custom/dice, predetermined
-notation) tumble and land on those faces (canvas cubes if the
-library/WebGL is unavailable) → `state.roll()` deducts (come-out
+faces → pure 2D dice (glossy red pip faces in ui/style.css) hop
+Ludo-style in src/main.js and land on those faces → `state.roll()` deducts (come-out
 only), evaluates natural/craps/point/point-win/seven-out/neutral,
 settles 1:1 exactly once (settled-round guard) → main.js re-renders
 banner, puck, numbers, history, balance → coordinator unlocks.

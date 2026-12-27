@@ -1,4 +1,4 @@
-const CACHE = 'casi-casino-v25';
+const CACHE = 'casi-casino-v26';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './games/space-battle-x/index.html',
@@ -11,7 +11,6 @@ const ASSETS = [
   './games/craps-pass-line/ui/style.css',
   './games/craps-pass-line/ui/bg.css',
   './games/craps-pass-line/ui/assets.css',
-  './games/craps-pass-line/custom/dice/dice-box-threejs.es.js',
   './games/craps-pass-line/src/state.js',
   './games/craps-pass-line/src/game.js',
   './games/craps-pass-line/src/main.js',
