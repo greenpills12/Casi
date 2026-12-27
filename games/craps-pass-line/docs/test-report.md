@@ -1,4 +1,4 @@
-# Test report — Craps Pass Line 1.1.0
+# Test report — Craps Pass Line 1.2.0
 
 | Field | Evidence |
 |---|---|
@@ -45,3 +45,14 @@ screenshots show front faces 6+5 and 4+4 matching forced rolls.
 
 Test hook: `window.CrapsGame.forceNextRoll(d1,d2)` queues exact faces
 for the browser self-test; documented here, no cheat UI in the game.
+
+1.2.0 (open-source dice + generated BG): browser suite 20/20 PASS —
+engine reports ready (library, not fallback); forced rolls natural
+6+5, craps 1+1, point 4+4, point-win 3+5, point 3+3, seven-out 3+4
+each assert library landed values == forced faces, balances
+reconciled (1000→1025→1000→975→1025→1000→1000), zero console
+errors, WebGL renders in test WebKit. Screenshots read: landscape
+852x393 @3x landed/mid-roll (red pip dice on generated felt BG, no
+fake/baked controls, PASS LINE arc live), portrait 393x852 readable.
+Validator PASS (7 packages apart from BLOCKED lobby PNGs); node
+suites 14/14 PASS.

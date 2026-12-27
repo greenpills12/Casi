@@ -16,4 +16,8 @@
 - Failure handling: insufficient balance refuses the roll with the
   balance untouched; duplicate rolls during animation are refused;
   audio failure is swallowed (sound is decorative).
-- Extensions: none (`custom/README.md`).
+- Extensions: `custom/dice/` — @3d-dice/dice-box-threejs 0.0.12
+  (MIT), vendored, predetermined-face notation `2dpip@d1,d2` only.
+  Logic decides faces; library animates. Load/WebGL failure, roll
+  rejection or 7s hang falls back to canvas cubes and settles the
+  same faces (see `custom/README.md`).

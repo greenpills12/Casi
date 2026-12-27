@@ -2,13 +2,15 @@
   "schemaVersion": "1.0",
   "id": "craps-pass-line",
   "name": "Craps Pass Line",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "category": "Table",
   "entry": "index.html",
   "orientation": "landscape",
   "integration": {
     "adapter": "integration/adapter.js",
-    "extensions": []
+    "extensions": [
+      "custom/dice/dice-box-threejs.es.js"
+    ]
   },
   "currencies": [
     "LOCAL_COINS"
