@@ -349,3 +349,43 @@ html.portrait #result{top:88px}
 #diceBox{z-index:7}
 .num.on{box-shadow:none}
 #diceBox{z-index:4}
+
+/* ---------- v1.3.1 visual fixes (user screenshot review) ----------
+   Result text centered in ribbon band, point row shrunk/tightened to
+   design proportions, dice zone enlarged and kept clear of the
+   PASS LINE ribbon lettering. */
+#pointRow{top:28px;width:min(620px,84%);gap:6px}
+.num{height:38px}
+#pointLabel{padding:0 14px;border:2px solid #d9a83f;border-radius:10px;
+  background:linear-gradient(180deg,rgba(14,107,60,.95),rgba(3,40,22,.97));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 12px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.45);
+  color:#ffe9b0;font-size:14px}
+#puck{width:42px;height:42px;top:-23px}
+#result{top:70px;width:min(420px,90%);min-height:36px;padding:3px 54px 9px;
+  font-size:13.5px;line-height:1.15;color:#fff8e7;
+  text-shadow:0 1px 3px rgba(0,0,0,.75)}
+#result.good{color:#c9ffd2}
+#result.bad{color:#ffe3d6}
+#diceBox{left:18%;right:18%;top:98px;bottom:76px}
+#diceRow{top:56%}
+.die{--d:clamp(58px,16vh,82px)}
+#arc{width:min(500px,66%);height:64px;bottom:4px}
+html.portrait #pointRow{top:34px;width:94%}
+html.portrait .num{height:36px}
+html.portrait #puck{width:40px;height:40px;top:-21px}
+html.portrait #result{top:80px;width:94%;padding:3px 44px 9px;font-size:12.5px}
+html.portrait #diceBox{left:8%;right:8%;top:21%;bottom:27%}
+html.portrait #arc{width:92%;height:70px;bottom:8px}
+/* v1.3.1 iteration 2 from screenshot: dice unclipped, puck clear of number */
+#pointRow{width:min(560px,80%)}
+#puck{top:-31px}
+#result{padding:2px 54px 12px;min-height:38px}
+#diceBox{left:10%;right:10%;top:104px;bottom:84px}
+#arc,html.short #arc{height:64px;bottom:4px}
+html.portrait #puck{top:-29px}
+/* v1.3.1 iteration 3: dice canvas aspect (library stretches in wide-short box) */
+#diceBox{left:29%;right:29%;top:100px;bottom:78px}
+html.portrait #result{white-space:nowrap;font-size:11px;padding:2px 36px 12px}
+html.portrait #diceBox{left:8%;right:8%}
+/* v1.3.1 iteration 4: restore library-friendly dice geometry, arc now lower */
+#diceBox{left:16%;right:16%;top:102px;bottom:74px}
