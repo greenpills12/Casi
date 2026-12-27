@@ -208,3 +208,144 @@ html.short #arc{height:88px;bottom:2px}
 @keyframes rollPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
 #rollBtn:not(:disabled){animation:rollPulse 1.8s ease-in-out infinite}
 #title{background:radial-gradient(ellipse at center,rgba(2,34,18,.72),transparent 72%);padding:2px 14px;border-radius:14px}
+
+/* ---------- cutout asset UI (v1.3.0) ----------
+   Transparent generated-art cutouts embedded in ui/assets.css are the
+   actual controls; live amounts are overlaid text. Aspect preserved
+   (background-size:contain, fixed aspect boxes) — never stretched. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.asset-btn{background-color:transparent;background-repeat:no-repeat;
+  background-position:center;background-size:contain;border:none;box-shadow:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+#backBtn{background-image:var(--asset-back-button)}
+#soundBtn{background-image:var(--asset-sound-button)}
+#soundBtn.muted{filter:grayscale(.85) brightness(.75) drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+#infoBtn{background-image:var(--asset-info-button)}
+#title{width:196px;height:56px;flex:0 0 auto;padding:0;border-radius:0;background:none;
+  background-image:var(--asset-title-craps-pass-line);background-repeat:no-repeat;
+  background-position:center;background-size:contain;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+#balPill{position:relative;width:196px;height:52px;padding:0;border:none;border-radius:0;
+  background:none;background-image:var(--asset-balance-pill);background-repeat:no-repeat;
+  background-position:center;background-size:contain;box-shadow:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+#balPill b{position:absolute;left:23%;right:24%;top:50%;transform:translateY(-52%);
+  text-align:center;font-size:21px;color:#fff8e7;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#balPill:active{transform:translateY(1px)}
+#pointLabel{border:none;background:rgba(2,34,18,.55);box-shadow:none}
+.num{height:46px;border:none;border-radius:0;background-color:transparent;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  box-shadow:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.num[data-n="4"]{background-image:var(--asset-point-4)}
+.num[data-n="5"]{background-image:var(--asset-point-5)}
+.num[data-n="6"]{background-image:var(--asset-point-6)}
+.num[data-n="8"]{background-image:var(--asset-point-8)}
+.num[data-n="9"]{background-image:var(--asset-point-9)}
+.num[data-n="10"]{background-image:var(--asset-point-10)}
+.num.on{background-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(150,255,110,.95)) drop-shadow(0 0 22px rgba(120,255,90,.65)) brightness(1.28) saturate(1.25)}
+.num[data-n="8"].on{background-image:var(--asset-point-8-active)}
+#puck{width:52px;height:52px;top:-38px;border:none;border-radius:0;background:none;
+  background-image:var(--asset-off-puck);background-repeat:no-repeat;
+  background-position:center;background-size:contain;box-shadow:none;color:transparent;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.6))}
+#puck.on{background-image:var(--asset-on-puck)}
+#arc{width:min(620px,78%);height:96px;bottom:16px;
+  background-image:var(--asset-pass-line-ribbon);background-repeat:no-repeat;
+  background-position:center bottom;background-size:contain;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.55))}
+#result{background:none;border:none;border-radius:0;box-shadow:none;
+  width:min(480px,94%);min-height:44px;display:flex;align-items:center;justify-content:center;
+  padding:6px 64px;background-image:var(--asset-blank-ribbon);background-repeat:no-repeat;
+  background-position:center;background-size:100% 100%;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.5))}
+#result.good{box-shadow:none;filter:drop-shadow(0 0 14px rgba(120,255,150,.65))}
+.chip{width:56px;height:56px;border:none;background-color:transparent;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  box-shadow:none;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.55));transition:transform .15s,filter .15s}
+.chip[data-v="5"]{background-image:var(--asset-chip-5)}
+.chip[data-v="10"]{background-image:var(--asset-chip-10)}
+.chip[data-v="25"]{background-image:var(--asset-chip-25)}
+.chip[data-v="50"]{background-image:var(--asset-chip-50)}
+.chip[data-v="100"]{background-image:var(--asset-chip-100)}
+.chip.sel{outline:none;transform:translateY(-6px) scale(1.07);
+  filter:drop-shadow(0 0 11px rgba(255,215,94,.95)) drop-shadow(0 7px 8px rgba(0,0,0,.55))}
+.chip:disabled{opacity:.62}
+.chip.sel:disabled{opacity:1}
+.stat-pill{width:158px;height:60px;padding:0;border:none;border-radius:0;background:none;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  box-shadow:none;filter:drop-shadow(0 4px 7px rgba(0,0,0,.5))}
+#betPill{background-image:var(--asset-bet-pill)}
+#winPill{background-image:var(--asset-win-pill)}
+.stat-pill b{position:absolute;top:58%;transform:translateY(-50%);min-width:0;
+  font-size:22px;color:#fff8e7;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#betValue{left:34%;right:24%;text-align:center}
+#winVal{left:36%;right:8%;text-align:center}
+.stat-pill .step{position:absolute;top:58%;transform:translateY(-50%);z-index:2;
+  width:24px;height:24px;background:rgba(2,34,18,.55)}
+#betMinus{left:9px}#betPlus{right:9px}
+#rollBtn{height:66px;min-width:196px;border:none;border-radius:0;background:none;
+  background-image:var(--asset-roll-button);background-repeat:no-repeat;
+  background-position:center;background-size:contain;box-shadow:none;
+  filter:drop-shadow(0 6px 9px rgba(0,0,0,.55))}
+#rollBtn:active{transform:translateY(3px) scale(.985);box-shadow:none}
+#rollBtn:disabled{opacity:.55}
+.card::before{content:"";display:block;height:34px;margin:-6px auto 6px;
+  background-image:var(--asset-flourish-1);background-repeat:no-repeat;
+  background-position:center;background-size:contain}
+html.portrait #title{width:128px;height:48px}
+html.portrait #balPill{width:150px;height:44px}
+html.portrait #balPill b{font-size:16px}
+html.portrait .num{height:40px}
+html.portrait #puck{width:44px;height:44px;top:-30px}
+html.portrait #arc{width:94%;height:78px;bottom:10px}
+html.portrait #result{width:96%;padding:6px 44px;font-size:12px}
+html.portrait .chip{width:52px;height:52px}
+html.portrait .stat-pill{width:146px;height:56px}
+html.portrait #rollBtn{min-width:180px;height:62px}
+
+.num[data-n="8"]:not(.on){filter:brightness(.68) saturate(.5) drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+
+/* cutout fixes from screenshot review */
+.chip{border-radius:0}
+#title{width:172px;height:58px}
+#pointRow{top:34px;width:min(720px,90%)}
+.num{height:50px}
+#puck{width:47px;height:47px;top:-24px;z-index:7}
+#result{width:min(430px,92%);min-height:40px;padding:5px 56px;top:92px;font-size:13.5px}
+#arc{height:86px;bottom:8px;width:min(560px,72%)}
+#diceBox{z-index:4;top:96px;bottom:74px}
+#diceRow{z-index:4}
+.stat-pill .step{background:rgba(2,34,18,.78);border:1.5px solid #d9a83f;color:#ffe9b0}
+html.portrait #pointRow{top:36px}
+html.portrait .num{height:42px}
+html.portrait #puck{width:42px;height:42px;top:-20px}
+html.portrait #result{top:92px}
+html.portrait #diceBox{top:24%;bottom:24%}
+html.portrait #arc{height:72px}
+/* shorthand backgrounds above reset size; re-assert contain on asset selectors */
+.chip[data-v],.num[data-n],#puck,#puck.on,.num.on,#rollBtn,#balPill,.stat-pill,#arc,#title{
+  background-size:contain;background-position:center;background-repeat:no-repeat}
+#result{background-size:100% 100%}
+#puck{top:-32px}
+#result{top:88px}
+#diceBox{top:122px;bottom:82px}
+#betMinus{left:15px}#betPlus{right:15px}
+.stat-pill .step{background:#04331c}
+html.portrait #title{width:104px}
+html.portrait #balPill{width:138px}
+html.portrait #puck{top:-28px}
+html.portrait #result{top:88px}
+.num[data-n="8"]:not(.on){filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.num.on{background-color:transparent}
+.num[data-n="4"].on{background-image:var(--asset-point-4)}
+.num[data-n="5"].on{background-image:var(--asset-point-5)}
+.num[data-n="6"].on{background-image:var(--asset-point-6)}
+.num[data-n="8"].on{background-image:var(--asset-point-8-active)}
+.num[data-n="9"].on{background-image:var(--asset-point-9)}
+.num[data-n="10"].on{background-image:var(--asset-point-10)}
+#diceBox{top:84px;bottom:62px}
+#diceBox{z-index:7}
+.num.on{box-shadow:none}
+#diceBox{z-index:4}
