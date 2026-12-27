@@ -69,7 +69,7 @@ header{display:flex;align-items:center;gap:10px;height:56px;flex:0 0 auto}
     radial-gradient(75% 95% at 50% 30%,rgba(46,160,90,.5),transparent 65%),
     repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 26px),
     repeating-linear-gradient(-45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 26px),
-    radial-gradient(120% 120% at 50% 0%,#0e6b3c 0%,#07522c 55%,#04331c 100%)}
+    radial-gradient(120% 120% at 50% 0%,rgba(14,107,60,.55) 0%,rgba(7,82,44,.62) 55%,rgba(4,51,28,.78) 100%)}
 #pointRow{position:absolute;top:26px;left:50%;transform:translateX(-50%);
   width:min(690px,88%);display:flex;gap:7px;align-items:stretch;z-index:4}
 #pointLabel{display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:11px;
@@ -94,6 +94,10 @@ header{display:flex;align-items:center;gap:10px;height:56px;flex:0 0 auto}
   background:rgba(2,34,18,.72);border:1.5px solid rgba(217,168,63,.8);
   border-radius:999px;padding:4px 16px}
 #banner.point{color:#2c1c02;background:linear-gradient(180deg,#ffe9a8,#f0b93c);border-color:#ffe9a8}
+#diceBox{position:absolute;left:16%;right:16%;top:64px;bottom:56px;z-index:3;pointer-events:none;visibility:hidden}
+#diceBox canvas{width:100%;height:100%;display:block}
+#table.lib-dice #diceBox{visibility:visible}
+#table.lib-dice #diceRow{visibility:hidden}
 #diceRow{position:absolute;top:57%;left:50%;transform:translate(-50%,-50%);z-index:3;
   display:flex;gap:30px;align-items:center}
 /* 3D dice cubes (canvas-rendered, see src/main.js) */
@@ -182,7 +186,11 @@ html.portrait .num{height:38px;font-size:18px}
 html.portrait #puck{width:42px;height:42px;font-size:12px;top:-22px}
 html.portrait #result{top:82px;font-size:12.5px;white-space:normal;width:92%}
 html.portrait #arc{width:96%;height:92px;bottom:8px}
-html.portrait #diceRow{top:42%}
+html.portrait #diceBox{position:absolute;left:16%;right:16%;top:64px;bottom:56px;z-index:3;pointer-events:none;visibility:hidden}
+#diceBox canvas{width:100%;height:100%;display:block}
+#table.lib-dice #diceBox{visibility:visible}
+#table.lib-dice #diceRow{visibility:hidden}
+#diceRow{top:42%}
 html.portrait #controls{flex-wrap:wrap;height:auto;row-gap:12px;justify-content:center;padding-top:4px}
 html.portrait .chip{width:52px;height:52px}
 html.portrait #rollBtn{min-width:170px;margin-left:0}
@@ -193,3 +201,10 @@ html.portrait #title .t2{font-size:18px}
 html.short header{height:50px}
 html.short .die{--d:56px}
 html.short #arc{height:88px;bottom:2px}
+
+/* win celebration + roll pulse */
+@keyframes winPop{0%{transform:translateX(-50%) scale(.85)}55%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+#result.good{animation:winPop .55s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 24px rgba(120,255,150,.55)}
+@keyframes rollPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
+#rollBtn:not(:disabled){animation:rollPulse 1.8s ease-in-out infinite}
+#title{background:radial-gradient(ellipse at center,rgba(2,34,18,.72),transparent 72%);padding:2px 14px;border-radius:14px}

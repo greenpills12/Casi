@@ -1,5 +1,16 @@
 # Changelog — Craps Pass Line
 
+## 1.2.0 — 2026-12-26
+
+- Dice swapped to open-source @3d-dice/dice-box-threejs 0.0.12 (MIT),
+  vendored in custom/dice/ (697 KB bundle + LICENSE, no CDN, offline
+  precached). Predetermined pip notation: logic decides faces,
+  physics only animates landing on them. Canvas cubes remain as
+  fallback on load/WebGL failure or hang.
+- Generated felt-table background art embedded in ui/bg.css
+  (~36 KB WebP data URI, cropped to exclude baked lettering);
+  win-pop + ROLL pulse polish. Lobby SW cache v23.
+
 ## 1.1.0 — 2026-12-26
 
 - UI rebuilt to the approved design: emerald felt table with gold trim,

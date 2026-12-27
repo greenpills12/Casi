@@ -120,6 +120,43 @@
   window.addEventListener('resize', function () {
     drawCube($('die1')); drawCube($('die2'));
   });
+
+  /* Open-source 3D dice: @3d-dice/dice-box-threejs 0.0.12 (MIT),
+   * vendored in custom/dice/ — see custom/README.md. Game logic
+   * decides the roll; the library is given predetermined faces via
+   * notation "2dpip@d1,d2" (pip faces) and only animates landing on them. Payout
+   * never comes from physics readback. Any load/WebGL failure keeps
+   * the canvas cubes above as the fallback. */
+  var diceBox = null, diceLibState = 'loading', lastLibResult = null;
+  (function initDiceLib() {
+    try {
+      var url = new URL('custom/dice/dice-box-threejs.es.js', document.baseURI).href;
+      import(url).then(function (mod) {
+        var DiceBox = mod.default;
+        diceBox = new DiceBox('#diceBox', {
+          assetPath: './custom/dice/',
+          sounds: false,
+          shadows: true,
+          theme_surface: 'green-felt',
+          theme_material: 'plastic',
+          theme_customColorset: {
+            name: 'casi-red', foreground: '#ffffff', background: '#e0161e',
+            outline: '#7a0a0e', texture: 'none', material: 'plastic'
+          },
+          baseScale: 54,
+          strength: 1.1,
+          light_intensity: 1.6,
+          color_spotlight: 0xfff2d8
+        });
+        return diceBox.initialize();
+      }).then(function () {
+        diceLibState = 'ready';
+      }).catch(function () {
+        diceLibState = 'fallback';
+        diceBox = null;
+      });
+    } catch (e) { diceLibState = 'fallback'; }
+  })();
   function fmt(n) { return n.toLocaleString('en-US'); }
   function persist() {
     try { localStorage.setItem('casi-craps-pass-line', JSON.stringify({ balance: state.balance })); } catch (e) { /* ignore */ }
@@ -211,21 +248,72 @@
     placePuck();
   }
 
+  function settleRoll(faces) {
+    var result;
+    try {
+      result = L.roll(state, faces[0], faces[1]);
+    } catch (e) {
+      coord.finish();
+      $('result').textContent = 'Not enough coins for that bet.';
+      $('result').className = 'bad';
+      render();
+      return;
+    }
+    window.GamePackageEvents.validateEvent('roll', result);
+    if (result.outcome === 'point-set') window.GamePackageEvents.validateEvent('point-set', result);
+    if (result.settled) window.GamePackageEvents.validateEvent('settled', result);
+    if (result.outcome === 'natural' || result.outcome === 'point-win') { beep(880, 0.25); setTimeout(function () { beep(1320, 0.3); }, 130); }
+    else if (result.settled) beep(160, 0.3, 'sawtooth');
+    else beep(520, 0.12);
+    coord.finish();
+    render(result);
+  }
+
   function doRoll() {
     try { coord.begin(); } catch (e) { return; }   // duplicate-roll guard
     var faces = forced.length ? forced.shift() : L.rollDice();
     var d1 = $('die1'), d2 = $('die2');
+    d1.dataset.face = faces[0]; d2.dataset.face = faces[1];
     $('rollBtn').disabled = true;
     beep(220, 0.08, 'triangle');
-    /* 3D tumble: each cube spins two full turns on both axes and
-     * lands exactly on the rolled face (angles only ever grow, so
-     * the cube never snaps backwards between rolls). */
+    if (diceLibState === 'ready' && diceBox) {
+      /* Open-source physics dice with predetermined faces: logic
+       * already decided faces; notation forces the landing. */
+      $('table').classList.add('lib-dice');
+      var settled = false;
+      var finish = function () { if (!settled) { settled = true; settleRoll(faces); } };
+      var guard = setTimeout(function () {
+        /* Library hung: fall back to canvas faces, settle anyway. */
+        $('table').classList.remove('lib-dice');
+        showDie(d1, faces[0]); showDie(d2, faces[1]);
+        finish();
+      }, 7000);
+      try {
+        diceBox.roll('2dpip@' + faces[0] + ',' + faces[1]).then(function (res) {
+          lastLibResult = res;
+          clearTimeout(guard);
+          finish();
+        }).catch(function () {
+          clearTimeout(guard);
+          $('table').classList.remove('lib-dice');
+          showDie(d1, faces[0]); showDie(d2, faces[1]);
+          finish();
+        });
+      } catch (e) {
+        clearTimeout(guard);
+        $('table').classList.remove('lib-dice');
+        showDie(d1, faces[0]); showDie(d2, faces[1]);
+        finish();
+      }
+      return;
+    }
+    /* Fallback: canvas 3D cubes tumble two full turns and land
+     * exactly on the rolled faces. */
     var t0 = null;
     var anims = [d1, d2].map(function (el, idx) {
       var c = cubes[el.id];
       var fromX = c.ax, fromY = c.ay;
       c.spins += 1;
-      el.dataset.face = faces[idx];
       return { el: el, c: c, fromX: fromX, fromY: fromY,
                toX: FACE_ROT[faces[idx]][0] + c.spins * 720,
                toY: FACE_ROT[faces[idx]][1] + c.spins * 720 };
@@ -245,26 +333,7 @@
       else anims.forEach(function (a) { a.el.style.transform = ''; drawCube(a.el); });
     }
     frame();
-    setTimeout(function () {
-      var result;
-      try {
-        result = L.roll(state, faces[0], faces[1]);
-      } catch (e) {
-        coord.finish();
-        $('result').textContent = 'Not enough coins for that bet.';
-        $('result').className = 'bad';
-        render();
-        return;
-      }
-      window.GamePackageEvents.validateEvent('roll', result);
-      if (result.outcome === 'point-set') window.GamePackageEvents.validateEvent('point-set', result);
-      if (result.settled) window.GamePackageEvents.validateEvent('settled', result);
-      if (result.outcome === 'natural' || result.outcome === 'point-win') { beep(880, 0.25); setTimeout(function () { beep(1320, 0.3); }, 130); }
-      else if (result.settled) beep(160, 0.3, 'sawtooth');
-      else beep(520, 0.12);
-      coord.finish();
-      render(result);
-    }, 740);
+    setTimeout(function () { settleRoll(faces); }, 740);
   }
 
   $('rollBtn').addEventListener('click', doRoll);
@@ -315,5 +384,7 @@
     roll: doRoll,
     isRolling: function () { return coord.isRolling(); },
     diceFaces: function () { return [+$('die1').dataset.face, +$('die2').dataset.face]; },
+    diceEngine: function () { return diceLibState; },
+    lastLibResult: function () { return lastLibResult; },
   };
 })();
