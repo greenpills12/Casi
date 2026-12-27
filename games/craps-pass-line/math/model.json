@@ -1,0 +1,13 @@
+{
+  "id": "craps-pass-line-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "src/state.js (client-side, this package)",
+  "currencies": ["LOCAL_COINS"],
+  "bet": "Pass Line, pays 1:1",
+  "winProbability": "244/495",
+  "winProbabilityDecimal": 0.4929,
+  "houseEdge": "7/495",
+  "houseEdgeDecimal": 0.0141,
+  "notes": "Exact standard pass-line mathematics. Dice are two independent uniform 1-6 rolls generated client-side; no weighting, no RTP target beyond the true odds above."
+}

@@ -1,0 +1,38 @@
+# Test report — Craps Pass Line 1.0.0
+
+| Field | Evidence |
+|---|---|
+| Build | craps-pass-line 1.0.0, 2026-12-26, tester: Mint (automated) |
+| Environment | Node tests; Playwright WebKit, audio stubbed, 852x393 @3x + portrait 393x852, local HTTP server |
+| Coverage | Forced-face browser rounds: natural win, craps loss, point set → neutral → point win, seven-out; node logic suite covers all points/outcomes |
+| Economics | Forced rounds only — observed RTP not meaningful; exact math 244/495 win, 1.41% house edge (math/model.json) |
+| Variation | NOT RUN (no long-run simulation claimed) |
+| Charts | NOT RUN |
+| Reliability | Balance reconciled after every forced round; duplicate-roll and duplicate-settlement guards unit-tested |
+| Performance | No external requests; page + modules precached by lobby SW |
+| Decision | Release. Open defect: lobby PNGs BLOCKED (below). Rollback: revert adding merge. |
+
+## Release checklist (standard §6)
+
+- PASS — Manifest paths/case verified by `tools/validate-packages.py`
+  (apart from BLOCKED lobby PNGs); assets are code-drawn, nothing to load.
+- PASS — Controls exercised in browser: roll, chips, +/-, back, info,
+  sound toggle. Recovery after interruption: NOT RUN (local game;
+  balance persists, a live point does not survive reload — by design).
+- PASS — Small landscape 852x393 and portrait screenshots read; no
+  overlap/cutoff. Notch/safe-area on a physical device: NOT RUN.
+- PASS — Duplicate rolls refused while animating; insufficient balance
+  refused with balance untouched. Missing-response/disabled-currency
+  cases do not apply (no server, one local currency): NOT RUN.
+- PASS — Stakes/payouts/balance reconciled per forced round in browser.
+- PASS — Test mode is the only mode (local-demo); no production reports exist.
+- NOT RUN — Repeated entry/exit memory/audio release (single-page local
+  game; timers are one interval per roll, cleared on land).
+- PASS — Package is additive; disabling = removing registry entry,
+  other games and lobby unaffected.
+- NOT RUN — Prior-release restore (first release; rollback is revert).
+- BLOCKED — `lobby/tile.png` + `lobby/icon.png`: binary artwork cannot
+  travel the UTF-8 snapshot push route. Lobby card uses inline SVG.
+
+Test hook: `window.CrapsGame.forceNextRoll(d1,d2)` queues exact faces
+for the browser self-test; documented here, no cheat UI in the game.

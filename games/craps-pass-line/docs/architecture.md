@@ -1,0 +1,24 @@
+# Architecture — Craps Pass Line
+
+Unlike the older Casi monoliths, this game was built package-first:
+`index.html` is a shell that loads `ui/style.css` and the JS modules.
+
+- `src/state.js` — pure pass-line logic (createGame/setBet/roll).
+  The SAME module runs in the page (`window.CrapsPassLine`) and in
+  node tests (`module.exports`). This is the math authority, and it
+  is local/demo: dice are client-side `Math.random`, balance is local
+  coins persisted in localStorage.
+- `src/game.js` — roll coordinator; refuses duplicate rolls while the
+  dice animate.
+- `src/main.js` — DOM wiring and rendering only; no rules live here.
+- `ui/style.css`, `ui/layout.js` — felt-table theme, portrait/short
+  flags for restacking.
+- `integration/adapter.js` — only platform entry point. No server,
+  no bridge: `requestRound()` rejects `unsupported`, `exitToLobby()`
+  navigates to the lobby. `integration/events.js` validates payloads.
+
+One round end to end: ROLL tap → coordinator locks → dice tumble
+~0.6s → land on the real faces → `state.roll()` deducts (come-out
+only), evaluates natural/craps/point/point-win/seven-out/neutral,
+settles 1:1 exactly once (settled-round guard) → main.js re-renders
+banner, puck, numbers, history, balance → coordinator unlocks.

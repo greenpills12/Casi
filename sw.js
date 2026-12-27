@@ -1,11 +1,20 @@
-const CACHE = 'casi-casino-v20';
+const CACHE = 'casi-casino-v21';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './games/space-battle-x/index.html',
   './games/ocean-hunt-x/index.html',
   './games/angry-bulls/index.html',
   './games/cosmic-plinko/index.html',
-  './games/midnight-vault-scratch/index.html'
+  './games/midnight-vault-scratch/index.html',
+  './games/supergold-bingo/index.html',
+  './games/craps-pass-line/index.html',
+  './games/craps-pass-line/ui/style.css',
+  './games/craps-pass-line/src/state.js',
+  './games/craps-pass-line/src/game.js',
+  './games/craps-pass-line/src/main.js',
+  './games/craps-pass-line/integration/events.js',
+  './games/craps-pass-line/integration/adapter.js',
+  './games/craps-pass-line/ui/layout.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

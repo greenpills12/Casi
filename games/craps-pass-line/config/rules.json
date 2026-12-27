@@ -1,0 +1,16 @@
+{
+  "id": "craps-pass-line",
+  "bet": "Pass Line",
+  "payout": "1:1",
+  "comeOut": {
+    "naturalWin": [7, 11],
+    "crapsLose": [2, 3, 12],
+    "point": [4, 5, 6, 8, 9, 10]
+  },
+  "pointPhase": {
+    "win": "roll the point again",
+    "lose": "roll 7 (seven-out)",
+    "neutral": "any other total rolls again at no extra charge"
+  },
+  "help": "7 or 11 wins on the come-out. 2, 3 or 12 loses. Any other total sets the point: roll it again to win, roll 7 to lose."
+}
