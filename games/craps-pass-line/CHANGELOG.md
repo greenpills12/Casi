@@ -1,5 +1,16 @@
 # Changelog — Craps Pass Line
 
+## 1.1.0 — 2026-12-26
+
+- UI rebuilt to the approved design: emerald felt table with gold trim,
+  gold serif title, balance pill, POINT row with ON/OFF puck riding the
+  active point, glossy red dice, gold PASS LINE arc, colored chip row,
+  BET/WIN pills and gold ROLL button. Dice are real 3D cubes
+  (canvas-projected, six pip faces, opposites sum to 7) that tumble
+  two full turns and land on the rolled faces. Logic unchanged
+  (src/state.js).
+- Lobby service worker cache bumped to v22.
+
 ## 1.0.0 — 2026-12-26
 
 - First release. Pass-line craps: come-out naturals/craps/point,

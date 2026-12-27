@@ -1,8 +1,8 @@
-# Test report — Craps Pass Line 1.0.0
+# Test report — Craps Pass Line 1.1.0
 
 | Field | Evidence |
 |---|---|
-| Build | craps-pass-line 1.0.0, 2026-12-26, tester: Mint (automated) |
+| Build | craps-pass-line 1.1.0, 2026-12-26, tester: Mint (automated) |
 | Environment | Node tests; Playwright WebKit, audio stubbed, 852x393 @3x + portrait 393x852, local HTTP server |
 | Coverage | Forced-face browser rounds: natural win, craps loss, point set → neutral → point win, seven-out; node logic suite covers all points/outcomes |
 | Economics | Forced rounds only — observed RTP not meaningful; exact math 244/495 win, 1.41% house edge (math/model.json) |
@@ -33,6 +33,15 @@
 - NOT RUN — Prior-release restore (first release; rollback is revert).
 - BLOCKED — `lobby/tile.png` + `lobby/icon.png`: binary artwork cannot
   travel the UTF-8 snapshot push route. Lobby card uses inline SVG.
+
+UI 1.1.0 (design rebuild + 3D dice): browser suite 18/18 PASS —
+forced rounds natural/craps/point-set (puck centered over point)/
+neutral/point-win/seven-out with balance reconciliation, chips, info
+modal, sound toggle, landscape 852x393 + portrait 393x852 screenshots
+read against the approved design, zero console errors. Dice are
+canvas-rendered 3D cubes (CSS preserve-3d does not paint in the test
+WebKit build): mid-roll screenshot shows tumbling cubes, landed
+screenshots show front faces 6+5 and 4+4 matching forced rolls.
 
 Test hook: `window.CrapsGame.forceNextRoll(d1,d2)` queues exact faces
 for the browser self-test; documented here, no cheat UI in the game.
