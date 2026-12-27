@@ -1,0 +1,9 @@
+{
+  "quadrants": ["TL", "TR", "BL", "BR"],
+  "maxHeatCheckStreak": 5,
+  "heatStepPerLevel": 0.05,
+  "cashOut": "any time after a goal; automatic at 5 consecutive goals",
+  "miss": "round ends, amount riding is lost",
+  "autoplay": { "maxRounds": 50, "maxShotsPerRound": 5, "stopOnProfitLoss": true },
+  "aim": "press and hold ball, release inside goal to shoot, release outside to cancel; or click quadrant + SHOOT, double-click deselects"
+}

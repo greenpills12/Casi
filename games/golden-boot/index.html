@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Golden Boot — Casi</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <img id="logo" alt="Golden Boot">
+  <button id="backBtn" class="iconBtn" aria-label="Back">&#8249;</button>
+  <button id="menuBtn" class="iconBtn" aria-label="Menu">&#9776;</button>
+  <div id="banner">Press &amp; Hold Ball to Aim. Release to Shoot &amp; Bet.</div>
+
+  <div id="goal">
+    <div class="quad gold" data-q="TL"><span class="qval"></span></div>
+    <div class="quad purple" data-q="TR"><span class="qval"></span></div>
+    <div class="quad purple" data-q="BL"><span class="qval"></span></div>
+    <div class="quad gold" data-q="BR"><span class="qval"></span></div>
+    <div id="net"></div>
+    <img id="goalie" alt="Goalkeeper">
+  </div>
+
+  <div id="streakBar" aria-label="Heat Check streak">
+    <div class="flame"></div><div class="streakLabel">HEAT<br>CHECK</div>
+    <div class="pips"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="prizeBox">PRIZE<b id="prizeVal">0.00</b></div>
+  </div>
+
+  <img id="ball" alt="Ball" draggable="false">
+  <div id="aimDot"></div>
+  <div id="resultPop"></div>
+
+  <div id="controls">
+    <button id="autoBtn" class="ctlBtn round" aria-label="Autoplay">&#8635;</button>
+    <div class="betRow">
+      <button id="minBtn" class="ctlBtn">MIN</button>
+      <button id="maxBtn" class="ctlBtn">MAX</button>
+    </div>
+    <div class="betRow">
+      <button id="betDown" class="ctlBtn arrow" aria-label="Bet down">&#9664;</button>
+      <button id="betUp" class="ctlBtn arrow" aria-label="Bet up">&#9654;</button>
+    </div>
+    <div id="betBox">$1.00</div>
+    <button id="shootBtn" class="ctlBtn shoot hidden">SHOOT</button>
+    <button id="cashBtn" class="ctlBtn cash hidden">CASH OUT</button>
+  </div>
+
+  <div id="infoBar">
+    <span>Balance:&nbsp;<b id="balanceVal">$1,000.00</b></span>
+    <span id="winVal"></span>
+    <span>Total Bet:&nbsp;<b id="totalBetVal">$1.00</b></span>
+  </div>
+
+  <div id="intro" class="overlay hidden">
+    <div class="panel">
+      <img class="panelLogo" alt="Golden Boot">
+      <button class="closeX" data-close="intro">X</button>
+      <ul>
+        <li>Click &amp; hold to aim at a quadrant with different payouts and chances. Gold offers higher payouts with lower chances to score, while purple offers lower payouts with higher chances.</li>
+        <li>Release to shoot and place your bet.</li>
+        <li>Continue with Heat Check to increase expected returns, or cash out any time.</li>
+        <li>Choosing a quadrant sets the payout and probability, involves no element of skill, and outcomes are determined by a random number generator; the aim/release action is for bet selection only.</li>
+      </ul>
+      <div class="goooal">Goooooal!</div>
+      <label class="dontShow"><input type="checkbox" id="dontShow"> Do not show again</label>
+      <button id="playGameBtn" class="bigBtn">PLAY GAME</button>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay hidden">
+    <div class="panel small">
+      <button class="closeX" data-close="menu">X</button>
+      <h2>Options</h2>
+      <label class="opt">Mute <input type="checkbox" id="optMute"></label>
+      <label class="opt">Sounds <input type="checkbox" id="optSound" checked></label>
+      <label class="opt">Music <input type="checkbox" id="optMusic" checked></label>
+      <label class="opt">Shoot Button <input type="checkbox" id="optShootBtn" checked></label>
+      <div class="opt">Goalie
+        <span class="goaliePick"><button id="goaliePrev">&#9664;</button><b id="goalieName">Afro</b><button id="goalieNext">&#9654;</button></span>
+      </div>
+      <button id="rulesBtn" class="bigBtn">RULES</button>
+    </div>
+  </div>
+
+  <div id="rules" class="overlay hidden">
+    <div class="panel">
+      <button class="closeX" data-close="rules">X</button>
+      <h2>Golden Boot — Rules</h2>
+      <div class="rulesBody">
+        <p>Aim at one of four goal quadrants, each with different odds and payouts, and take your shot. If you score, Heat Check and shoot again to multiply your winnings, or cash out. Consecutive wins increase expected returns (+5% multiplier per Heat Check level). Maximum Heat Check level is 5 consecutive wins, then you cash out automatically. One miss ends the round and the amount riding is lost.</p>
+        <p>Press &amp; hold the ball to aim; release inside the goal to shoot, release outside to cancel. Or click a quadrant to select it, then SHOOT; double-click to deselect.</p>
+        <table id="payTable"></table>
+        <p>Auto Play: up to 50 rounds, choose shots per round and a quadrant for each shot (or Random), with stop-on-profit and stop-on-loss limits.</p>
+        <p>Local demo coins only. Malfunction voids all pays and plays.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="autoPanel" class="overlay hidden">
+    <div class="panel small">
+      <button class="closeX" data-close="autoPanel">X</button>
+      <h2>Auto Play</h2>
+      <label class="opt">Rounds <input type="number" id="autoRounds" min="1" max="50" value="10"></label>
+      <label class="opt">Shots / round <input type="number" id="autoShots" min="1" max="5" value="2"></label>
+      <div class="opt">Quadrants <span id="autoQuads"></span></div>
+      <button id="autoRandom" class="bigBtn alt">Random Selection</button>
+      <label class="opt">Stop on profit <input type="number" id="autoStopProfit" min="0" value="0"></label>
+      <label class="opt">Stop on loss <input type="number" id="autoStopLoss" min="0" value="0"></label>
+      <button id="autoStart" class="bigBtn">START AUTO</button>
+      <button id="autoStop" class="bigBtn alt hidden">STOP</button>
+      <div id="autoStatus"></div>
+    </div>
+  </div>
+</div>
+<script src="src/game.js"></script>
+<script src="src/state.js"></script>
+<script src="ui/layout.js"></script>
+<script src="integration/events.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

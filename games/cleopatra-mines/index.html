@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c0f3a">
+<title>Cleopatra Mines — Casi</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/bg.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="round-btn" id="backBtn" aria-label="Back to lobby"></button>
+    <div id="titleWrap" role="img" aria-label="Cleopatra Mines">
+      <div id="title"></div><div id="minesRibbon"></div>
+    </div>
+    <div class="spacer"></div>
+    <div id="balPill" role="button" aria-label="Balance. Tap to refill when empty"><span class="coin"></span><b id="balVal">1,000</b></div>
+    <button class="round-btn" id="soundBtn" aria-label="Sound on or off"></button>
+    <button class="round-btn" id="infoBtn" aria-label="How to play"></button>
+  </header>
+
+  <main id="stage">
+    <section id="leftPanel" class="stone">
+      <button id="playBtn"><span id="playLabel">PLAY!</span></button>
+      <div class="ctlLabel">SELECT BET</div>
+      <div class="stepper">
+        <button class="step-btn minus" id="betMinus" aria-label="Decrease bet"></button>
+        <b id="betVal">10.00</b>
+        <button class="step-btn plus" id="betPlus" aria-label="Increase bet"></button>
+      </div>
+      <div class="ctlLabel">SCARAB MINES</div>
+      <div class="stepper">
+        <button class="step-btn minus" id="minesMinus" aria-label="Fewer mines"></button>
+        <b id="minesVal">3</b>
+        <button class="step-btn plus" id="minesPlus" aria-label="More mines"></button>
+      </div>
+      <div id="leftStats">
+        <div>REMAINING PICKS:<b id="remainVal">22</b></div>
+        <div>MAXIMUM WIN:<b id="maxVal">0</b></div>
+      </div>
+    </section>
+
+    <section id="boardWrap">
+      <div id="board" aria-label="5 by 5 mines grid"></div>
+      <div id="banner" aria-live="polite"></div>
+    </section>
+
+    <section id="rightPanel">
+      <div class="stone stat"><div class="statLabel">NEXT WIN</div><b id="nextVal">—</b></div>
+      <div class="stone stat"><div class="statLabel">FOUND</div><b id="foundVal">0 / 22</b></div>
+      <div class="stone stat"><div class="statLabel">MULTIPLIER</div><b id="multVal">x1.00</b></div>
+    </section>
+  </main>
+  <footer id="infoBar">
+    <span>BET <b id="infoBet">10</b></span>
+    <span>BALANCE <b id="infoBal">1,000</b></span>
+    <span>WIN <b id="infoWin">0</b></span>
+  </footer>
+
+  <div id="modal" hidden>
+    <div id="modalCard" class="stone">
+      <h2>HOW TO PLAY</h2>
+      <div id="modalBody">
+        <p>Cleopatra: Mines is played on a 5 x 5 grid, consisting of 25 squares. Behind each square is either a Sphinx Multiplier or a Scarab Mine.</p>
+        <p>Choose your bet and the number of Scarab Mines: 1, 2, 3, 5, 7, 10 or 15. The more mines, the bigger the multipliers.</p>
+        <p>Press PLAY, then uncover squares. Each Sphinx you find increases your prize. You can cash out after any successful pick — the PLAY button becomes CASH OUT with your current prize.</p>
+        <p>If you find a Scarab Mine, you lose your accumulated prize and the game round is over.</p>
+        <p><b>CASH OUT:</b> during a round the PLAY button turns red and shows your current prize. Tap it to collect and end the round.</p>
+        <p><b>REMAINING PICKS:</b> the number of safe Sphinx squares left to find. It counts down with every Sphinx found. When it reaches zero you have the maximum win and it is collected automatically.</p>
+        <p><b>MAXIMUM WIN:</b> the prize for finding every Sphinx on the board.</p>
+        <p><b>NEXT WIN:</b> what your prize becomes if your next pick finds a Sphinx. <b>FOUND:</b> Sphinx found so far, out of the total safe squares.</p>
+        <p><b>PAYOUTS (RTP 94.00%):</b> multiplier × your bet, by mines and pick number. Max picks: 1 mine→24, 2→23, 3→20, 5→15, 7→12, 10→8, 15→5.</p>
+        <div id="payTable"></div>
+      </div>
+      <button id="modalClose">CLOSE</button>
+    </div>
+  </div>
+  <div id="coinLayer" aria-hidden="true"></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/events.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

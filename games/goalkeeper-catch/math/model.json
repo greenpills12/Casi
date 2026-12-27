@@ -1,0 +1,8 @@
+{
+  "authority": "local-demo",
+  "model": "casual catch game, no wagering, no payouts",
+  "cornerSelection": "uniform over 4 corners (0.25 each)",
+  "saveProbability": 0.72,
+  "goalProbability": 0.28,
+  "notes": "Keeper dives the correct side on a save, wrong side on a goal. Score is a session counter only; nothing is staked or paid. currencies is [] in game.json."
+}

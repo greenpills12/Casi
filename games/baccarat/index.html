@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06281c">
+<title>Baccarat — Casi</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/bg.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="round-btn art-back-btn" id="backBtn" aria-label="Back to lobby"></button>
+    <div id="title" class="art-title" role="img" aria-label="Baccarat"></div>
+    <div class="spacer"></div>
+    <div id="balPill" role="button" aria-label="Balance. Tap to refill when empty"><span class="coin"></span><b id="balVal">1,000</b></div>
+    <button class="round-btn art-sound-btn" id="soundBtn" aria-label="Sound on or off"></button>
+    <button class="round-btn art-info-btn" id="infoBtn" aria-label="How to play"></button>
+  </header>
+
+  <main id="stage">
+    <aside id="roads">
+      <div class="roadBox">
+        <div class="roadTitle">BIG ROAD</div>
+        <div id="bigRoad" aria-label="Big Road history"></div>
+      </div>
+      <div class="roadBox">
+        <div class="roadTitle">BEAD PLATE</div>
+        <div id="beadPlate" aria-label="Bead Plate history"></div>
+      </div>
+      <div id="roadStats"></div>
+    </aside>
+
+    <section id="table">
+      <div id="hands">
+        <div class="hand" id="playerHand">
+          <div class="handLabel player">PLAYER <span class="total" id="playerTotal">–</span></div>
+          <div class="cards" id="playerCards"></div>
+        </div>
+        <div id="vsBadge">VS</div>
+        <div class="hand" id="bankerHand">
+          <div class="handLabel banker">BANKER <span class="total" id="bankerTotal">–</span></div>
+          <div class="cards" id="bankerCards"></div>
+        </div>
+      </div>
+      <div id="banner" aria-live="polite"></div>
+      <div id="spots">
+        <button class="spot pair" data-spot="playerPair"><span class="spotName">P PAIR</span><span class="spotPay">11 : 1</span><span class="spotAmt"></span></button>
+        <button class="spot main player" data-spot="player"><span class="spotName">PLAYER</span><span class="spotPay">1 : 1</span><span class="spotAmt"></span></button>
+        <button class="spot main tie" data-spot="tie"><span class="spotName">TIE</span><span class="spotPay">8 : 1</span><span class="spotAmt"></span></button>
+        <button class="spot main banker" data-spot="banker"><span class="spotName">BANKER</span><span class="spotPay">1 : 1 · 5%</span><span class="spotAmt"></span></button>
+        <button class="spot pair" data-spot="bankerPair"><span class="spotName">B PAIR</span><span class="spotPay">11 : 1</span><span class="spotAmt"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <div id="chips" role="group" aria-label="Chip value"></div>
+    <div id="betInfo">BET <b id="betVal">0</b> · WIN <b id="winVal">0</b></div>
+    <button class="ctlBtn" id="clearBtn">CLEAR</button>
+    <button class="ctlBtn" id="rebetBtn">REBET</button>
+    <button id="dealBtn" class="art-deal-btn" aria-label="Deal"></button>
+  </footer>
+
+  <div id="modal" hidden>
+    <div id="modalCard">
+      <h2>BACCARAT — HOW TO PLAY</h2>
+      <div id="modalBody">
+        <p>Bet on <b>PLAYER</b>, <b>BANKER</b> or <b>TIE</b>. Two cards each; closest to 9 wins. Aces = 1, 2–9 face value, 10/J/Q/K = 0. Totals count modulo 10 (7+8 = 5).</p>
+        <p><b>Payouts:</b> Player 1:1 · Banker 1:1 minus 5% commission · Tie 8:1 · Player/Banker Pair (first two cards same rank) 11:1. On a tie, Player and Banker bets push.</p>
+        <p><b>Naturals:</b> a two-card 8 or 9 stands immediately — no third cards.</p>
+        <p><b>Third card — Player:</b> draws on 0–5, stands on 6–7.</p>
+        <p><b>Third card — Banker</b> (by Banker total and Player's third card value):</p>
+        <div id="tableau"></div>
+        <p>If Player stands, Banker draws on 0–5 and stands on 6–7.</p>
+        <p><b>House edge:</b> Banker ≈1.06% · Player ≈1.24% · Tie ≈14.36% · Pairs ≈10.36%. Eight-deck shoe, local/demo coins.</p>
+        <p><b>Roads:</b> Big Road tracks streaks (ties marked on the last circle); Bead Plate records every hand in order. Blue = Player, red = Banker, green = Tie.</p>
+      </div>
+      <button id="modalClose">CLOSE</button>
+    </div>
+  </div>
+  <div id="coinLayer" aria-hidden="true"></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/events.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

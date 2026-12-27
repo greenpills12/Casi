@@ -1,0 +1,11 @@
+{
+  "id": "cleopatra-mines",
+  "orientation": "landscape",
+  "currencies": ["LOCAL_COINS"],
+  "startingBalance": 1000,
+  "defaultBet": 10,
+  "betSteps": [1, 2, 5, 10, 25, 50, 100, 250, 500],
+  "minesOptions": [1, 2, 3, 5, 7, 10, 15],
+  "mode": "local-demo",
+  "note": "Defaults implemented in src/state.js + src/main.js; balance persists in localStorage (casi-cleopatra-mines-balance)."
+}

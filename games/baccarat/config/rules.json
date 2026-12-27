@@ -1,0 +1,8 @@
+{
+  "variant": "Punto Banco",
+  "spots": ["player", "banker", "tie", "playerPair", "bankerPair"],
+  "payouts": { "player": "1:1", "banker": "1:1 minus 5% commission", "tie": "8:1", "pairs": "11:1" },
+  "naturals": [8, 9],
+  "playerDrawsOn": [0, 1, 2, 3, 4, 5],
+  "bankerTableau": "standard: 0-2 always draw; 3 draws unless player third is 8; 4 draws vs 2-7; 5 draws vs 4-7; 6 draws vs 6-7; 7 stands; player stands -> banker draws 0-5"
+}

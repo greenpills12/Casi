@@ -1,0 +1,9 @@
+{
+  "grid": "5x5 (25 tiles)",
+  "minesOptions": [1, 2, 3, 5, 7, 10, 15],
+  "cashOut": "any time after a safe pick; PLAY button becomes CASH OUT with current prize",
+  "mine": "lose accumulated prize, round over, board revealed",
+  "remainingPicks": "safe tiles left; counts down per sphinx; zero = maximum win auto-collected",
+  "nextWin": "prize if the next pick succeeds",
+  "found": "sphinx found / total safe tiles"
+}

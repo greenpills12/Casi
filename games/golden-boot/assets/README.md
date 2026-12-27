@@ -1,0 +1,2 @@
+# Assets
+All art generated for this game (2026-12-26) and embedded compressed as WebP data URIs in `ui/assets.css` (~448 KB total): stadium background (no baked controls), GOLDEN BOOT logo, three goalkeeper cutouts, soccer ball, golden boot trophy. Cutouts were generated on a magenta keying background and alpha-keyed with despill; source sheets kept at `~/workspace/your_files/golden-boot-assets/`. No third-party art.

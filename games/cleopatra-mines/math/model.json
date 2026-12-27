@@ -1,0 +1,21 @@
+{
+  "id": "cleopatra-mines-local",
+  "revision": 1,
+  "authority": "local-demo",
+  "provider": "src/state.js (client-side, this package)",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "formula": "Exact user-supplied official paytable in src/state.js PAYTABLE (multiplier by mines 1/2/3/5/7/10/15 and pick number); prize = floor(bet * multiplier)",
+  "notes": "RTP 94.00% per supplied rules. Max picks = table rows per mines column; reaching it auto-collects. Next-win/max-win/cash-out all read the same table.",
+  "rtp": 0.94,
+  "maxPicks": {
+    "1": 24,
+    "2": 23,
+    "3": 20,
+    "5": 15,
+    "7": 12,
+    "10": 8,
+    "15": 5
+  }
+}

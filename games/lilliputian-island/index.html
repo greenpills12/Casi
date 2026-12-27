@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lilliputian Island — Casi</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/bg.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <header>
+    <button id="backBtn" class="round" aria-label="Back to lobby"></button>
+    <div id="title"></div>
+    <div id="fsBanner" hidden>FREE SPINS <span id="fsLeft">0</span> · ROPES ×<span id="fsMult">1</span></div>
+    <button id="soundBtn" class="round" aria-label="Sound on or off"></button>
+    <button id="infoBtn" class="round" aria-label="Paytable and rules"></button>
+  </header>
+  <main>
+    <section id="reelFrame" aria-label="Slot reels">
+      <div id="reels"></div>
+      <div id="winPop" hidden></div>
+    </section>
+    <aside id="side">
+      <div id="message">The tiny islanders await, Giant. Spin!</div>
+      <button id="spinBtn" aria-label="Spin"></button>
+      <div id="spinLabel">SPIN</div>
+      <div class="betRow">
+        <button id="betMinus" class="round small" aria-label="Decrease bet"></button>
+        <div class="pill"><span>BET</span><strong id="betVal">20</strong></div>
+        <button id="betPlus" class="round small" aria-label="Increase bet"></button>
+      </div>
+      <div class="toggles">
+        <button id="autoBtn" class="toggle">AUTO</button>
+        <button id="turboBtn" class="toggle">TURBO</button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div class="pill wide"><span>BALANCE</span><strong id="balVal">1,000</strong></div>
+    <div class="pill wide"><span>WIN</span><strong id="winVal">0</strong></div>
+    <button id="refillBtn" hidden>REFILL 1,000</button>
+  </footer>
+  <div id="modal" hidden>
+    <div id="modalCard">
+      <h2>Lilliputian Island</h2>
+      <div id="paytable"></div>
+      <p>20 paylines, left to right. <b>Gulliver</b> is WILD and substitutes for all except the treasure chest.
+      3+ <b>treasure chests</b> anywhere award <b>10 free spins</b>. During free spins Gulliver expands to fill
+      reel 3 whenever he lands there, and every winning free spin ties another rope: the win multiplier
+      climbs +1× and stays for the rest of the round. Scatter pays 3 = 2×, 4 = 10×, 5 = 50× total bet.
+      Line pays shown × total bet. RTP ≈ 94.4% (simulated). Local demo coins, no real money.</p>
+      <button id="modalClose">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/events.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

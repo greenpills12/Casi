@@ -1,0 +1,2 @@
+# Architecture
+`index.html` entry loads `ui/assets.css` (embedded art), `ui/style.css`, `src/state.js` (pure logic, shared with node tests), `integration/events.js`, `integration/adapter.js` (local-demo; requestRound rejects unsupported), `src/main.js` (UI, aim pointer handling, animation, autoplay loop, synth audio, localStorage session/options). Logic decides outcomes via RNG; animation (ball flight, goalie dive, net ripple) only displays the decided result.

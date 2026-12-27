@@ -1,0 +1,8 @@
+{
+  "authority": "local-demo",
+  "variant": "Punto Banco, 8-deck shoe, reshuffled under 15 cards",
+  "payouts": { "player": 1, "banker": 0.95, "bankerCommission": 0.05, "tie": 8, "playerPair": 11, "bankerPair": 11 },
+  "houseEdge": { "banker": 0.0106, "player": 0.0124, "tie": 0.1436, "pairs": 0.1036 },
+  "outcomeProbabilities8Deck": { "banker": 0.4586, "player": 0.4462, "tie": 0.0952 },
+  "notes": "Standard published 8-deck figures. Tie pushes Player/Banker bets. Local coins only; no server authority."
+}

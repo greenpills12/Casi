@@ -1,0 +1,16 @@
+{
+  "game": "casual catch, no wagering",
+  "corners": [
+    "top left",
+    "top right",
+    "bottom left",
+    "bottom right"
+  ],
+  "saveProbability": 0.72,
+  "outcomes": [
+    "saved",
+    "goal"
+  ],
+  "scoring": "session SAVES vs GOALS counter, not persisted",
+  "controls": "SHOOT button; drag to orbit; scroll to zoom; LOBBY returns to ../../"
+}

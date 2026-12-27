@@ -1,0 +1,10 @@
+{
+  "id": "golden-boot",
+  "orientation": "landscape",
+  "currencies": ["LOCAL_COINS"],
+  "startingBalance": 1000,
+  "defaultBet": 1,
+  "betSteps": [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100],
+  "mode": "local-demo",
+  "note": "Defaults implemented in src/state.js + src/main.js; balance/session persist in localStorage (gb-session, gb-opts)."
+}

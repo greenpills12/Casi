@@ -1,0 +1,8 @@
+units("m")
+pitch = cyl(6.2,0.12,segs=72) | move(0,0,-0.06) | mat("grass",color=(0.05,0.40,0.16),roughness=0.9)
+ring = torus(6.2,0.07,segs=72,rings=12) | move(0,0,0.0) | mat("ring",color=(1.0,0.80,0.10),roughness=0.45,metallic=0.4)
+goal_line = box(5.6,0.09,0.02) | move(0,0,0.012) | mat("line",color=(0.97,0.97,0.98),roughness=0.8)
+box_l = box(0.09,2.6,0.02) | move(-2.8,-1.3,0.012) | mat("line",color=(0.97,0.97,0.98),roughness=0.8)
+box_r = box(0.09,2.6,0.02) | move(2.8,-1.3,0.012) | mat("line",color=(0.97,0.97,0.98),roughness=0.8)
+box_front = box(5.69,0.09,0.02) | move(0,-2.6,0.012) | mat("line",color=(0.97,0.97,0.98),roughness=0.8)
+spot = cyl(0.09,0.025,segs=24) | move(0,-3.4,0.012) | mat("line",color=(0.97,0.97,0.98),roughness=0.8)

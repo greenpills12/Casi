@@ -1,0 +1,17 @@
+{
+  "authority": "local-demo",
+  "currency": "LOCAL_COINS",
+  "grid": "5x3, 20 fixed paylines, left to right, pays are multiples of total bet",
+  "weightsPerReel": { "wild":3, "scatter":3, "king":5, "queen":6, "soldier":8,
+    "ship":9, "castle":9, "rope":11, "coin":13, "egg":13 },
+  "paytableXTotalBet": {
+    "king":[0.9,4.5,25], "queen":[0.7,3.6,20], "soldier":[0.4,2.4,10],
+    "ship":[0.32,2,8], "castle":[0.32,2,8], "rope":[0.2,1.2,5],
+    "coin":[0.16,1,4], "egg":[0.16,1,4] },
+  "scatterPayXTotalBet": { "3":2, "4":10, "5":50 },
+  "freeSpins": { "count": 10, "expandingWildOnReel3": true,
+    "multiplierLadder": "+1x after each winning free spin, persists for the round, retrigger adds 10" },
+  "simulatedRTP": "94.4% over 500,000 base spins incl. free spins (seeded LCG sim of src/state.js, 2026-12-26)",
+  "hitFrequency": "~38% of base spins return > 0",
+  "freeSpinFrequency": "~226 free spins per 1000 base spins (incl. retriggers)"
+}
