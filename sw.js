@@ -1,4 +1,4 @@
-const CACHE = 'casi-casino-v29';
+const CACHE = 'casi-casino-v30';
 const ASSETS = [
   './',
   './index.html',
