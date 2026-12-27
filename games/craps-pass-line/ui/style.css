@@ -94,15 +94,10 @@ header{display:flex;align-items:center;gap:10px;height:56px;flex:0 0 auto}
   background:rgba(2,34,18,.72);border:1.5px solid rgba(217,168,63,.8);
   border-radius:999px;padding:4px 16px}
 #banner.point{color:#2c1c02;background:linear-gradient(180deg,#ffe9a8,#f0b93c);border-color:#ffe9a8}
-#diceBox{position:absolute;left:16%;right:16%;top:64px;bottom:56px;z-index:3;pointer-events:none;visibility:hidden}
-#diceBox canvas{width:100%;height:100%;display:block}
-#table.lib-dice #diceBox{visibility:visible}
-#table.lib-dice #diceRow{visibility:hidden}
 #diceRow{position:absolute;top:57%;left:50%;transform:translate(-50%,-50%);z-index:3;
   display:flex;gap:30px;align-items:center}
 /* 3D dice cubes (canvas-rendered, see src/main.js) */
 .die{--d:clamp(54px,14.5vh,76px);width:var(--d);height:var(--d);position:relative}
-.die-canvas{position:absolute;left:50%;top:50%;width:175%;height:175%;
   transform:translate(-50%,-50%);pointer-events:none}
 .die-shadow{position:absolute;left:4%;right:4%;bottom:-16%;height:16%;border-radius:50%;
   background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.5),transparent 70%)}
@@ -186,10 +181,6 @@ html.portrait .num{height:38px;font-size:18px}
 html.portrait #puck{width:42px;height:42px;font-size:12px;top:-22px}
 html.portrait #result{top:82px;font-size:12.5px;white-space:normal;width:92%}
 html.portrait #arc{width:96%;height:92px;bottom:8px}
-html.portrait #diceBox{position:absolute;left:16%;right:16%;top:64px;bottom:56px;z-index:3;pointer-events:none;visibility:hidden}
-#diceBox canvas{width:100%;height:100%;display:block}
-#table.lib-dice #diceBox{visibility:visible}
-#table.lib-dice #diceRow{visibility:hidden}
 #diceRow{top:42%}
 html.portrait #controls{flex-wrap:wrap;height:auto;row-gap:12px;justify-content:center;padding-top:4px}
 html.portrait .chip{width:52px;height:52px}
@@ -315,14 +306,12 @@ html.portrait #rollBtn{min-width:180px;height:62px}
 #puck{width:47px;height:47px;top:-24px;z-index:7}
 #result{width:min(430px,92%);min-height:40px;padding:5px 56px;top:92px;font-size:13.5px}
 #arc{height:86px;bottom:8px;width:min(560px,72%)}
-#diceBox{z-index:4;top:96px;bottom:74px}
 #diceRow{z-index:4}
 .stat-pill .step{background:rgba(2,34,18,.78);border:1.5px solid #d9a83f;color:#ffe9b0}
 html.portrait #pointRow{top:36px}
 html.portrait .num{height:42px}
 html.portrait #puck{width:42px;height:42px;top:-20px}
 html.portrait #result{top:92px}
-html.portrait #diceBox{top:24%;bottom:24%}
 html.portrait #arc{height:72px}
 /* shorthand backgrounds above reset size; re-assert contain on asset selectors */
 .chip[data-v],.num[data-n],#puck,#puck.on,.num.on,#rollBtn,#balPill,.stat-pill,#arc,#title{
@@ -330,7 +319,6 @@ html.portrait #arc{height:72px}
 #result{background-size:100% 100%}
 #puck{top:-32px}
 #result{top:88px}
-#diceBox{top:122px;bottom:82px}
 #betMinus{left:15px}#betPlus{right:15px}
 .stat-pill .step{background:#04331c}
 html.portrait #title{width:104px}
@@ -345,10 +333,7 @@ html.portrait #result{top:88px}
 .num[data-n="8"].on{background-image:var(--asset-point-8-active)}
 .num[data-n="9"].on{background-image:var(--asset-point-9)}
 .num[data-n="10"].on{background-image:var(--asset-point-10)}
-#diceBox{top:84px;bottom:62px}
-#diceBox{z-index:7}
 .num.on{box-shadow:none}
-#diceBox{z-index:4}
 
 /* ---------- v1.3.1 visual fixes (user screenshot review) ----------
    Result text centered in ribbon band, point row shrunk/tightened to
@@ -366,7 +351,6 @@ html.portrait #result{top:88px}
   text-shadow:0 1px 3px rgba(0,0,0,.75)}
 #result.good{color:#c9ffd2}
 #result.bad{color:#ffe3d6}
-#diceBox{left:18%;right:18%;top:98px;bottom:76px}
 #diceRow{top:56%}
 .die{--d:clamp(58px,16vh,82px)}
 #arc{width:min(500px,66%);height:64px;bottom:4px}
@@ -374,18 +358,48 @@ html.portrait #pointRow{top:34px;width:94%}
 html.portrait .num{height:36px}
 html.portrait #puck{width:40px;height:40px;top:-21px}
 html.portrait #result{top:80px;width:94%;padding:3px 44px 9px;font-size:12.5px}
-html.portrait #diceBox{left:8%;right:8%;top:21%;bottom:27%}
 html.portrait #arc{width:92%;height:70px;bottom:8px}
 /* v1.3.1 iteration 2 from screenshot: dice unclipped, puck clear of number */
 #pointRow{width:min(560px,80%)}
 #puck{top:-31px}
 #result{padding:2px 54px 12px;min-height:38px}
-#diceBox{left:10%;right:10%;top:104px;bottom:84px}
 #arc,html.short #arc{height:64px;bottom:4px}
 html.portrait #puck{top:-29px}
 /* v1.3.1 iteration 3: dice canvas aspect (library stretches in wide-short box) */
-#diceBox{left:29%;right:29%;top:100px;bottom:78px}
 html.portrait #result{white-space:nowrap;font-size:11px;padding:2px 36px 12px}
-html.portrait #diceBox{left:8%;right:8%}
 /* v1.3.1 iteration 4: restore library-friendly dice geometry, arc now lower */
-#diceBox{left:16%;right:16%;top:102px;bottom:74px}
+
+/* ---------- v1.4.0 pure 2D dice (Ludo-style) ----------
+   Big glossy red rounded squares, white pips, readable at phone
+   size. Hop/wobble/squash transforms are driven from src/main.js;
+   the shadow squashes under the hop. No WebGL, no 3D. */
+#diceRow{top:55%;gap:34px}
+.die{--d:clamp(66px,19vh,94px);width:var(--d);height:var(--d);position:relative;
+  will-change:transform}
+.die-face{position:absolute;inset:0;border-radius:19%;display:grid;
+  grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+  padding:15%;gap:4%;
+  background:linear-gradient(145deg,#ff6a5c 0%,#e0161e 45%,#a50d13 100%);
+  border:2px solid rgba(122,10,14,.85);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.55),
+    inset 0 -10px 16px rgba(90,0,4,.5),
+    inset 3px 0 8px rgba(255,255,255,.22),
+    0 6px 14px rgba(0,0,0,.45)}
+.die-face::after{content:"";position:absolute;left:7%;right:38%;top:5%;height:34%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.5),transparent 70%)}
+.pip{border-radius:50%;opacity:0;transform:scale(.6);
+  background:radial-gradient(circle at 36% 32%,#ffffff,#f3ead2 68%,#cfc3a4);
+  box-shadow:inset 0 -2px 3px rgba(120,20,20,.35),0 1px 2px rgba(90,0,4,.45)}
+.pip.on{opacity:1;transform:scale(1)}
+.die-shadow{position:absolute;left:5%;right:5%;bottom:-15%;height:15%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),transparent 70%);
+  pointer-events:none}
+html.portrait #diceRow{top:44%;gap:28px}
+html.portrait .die{--d:clamp(72px,21vw,96px)}
+html.short .die{--d:62px}
+@media (prefers-reduced-motion: reduce){
+  #rollBtn:not(:disabled){animation:none}
+  #result.good{animation:none}
+  body::before{animation:none}
+}

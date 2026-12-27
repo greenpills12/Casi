@@ -5,7 +5,7 @@ dice rolled on your device, no server.
 
 ## Identity
 
-- ID: `craps-pass-line` · Title: Craps Pass Line · Version: 1.0.0
+- ID: `craps-pass-line` · Title: Craps Pass Line · Version: 1.4.0
 - Category: Table · Orientation: landscape (portrait usable)
 - Owner/support: Casi repo owner (greenpills12). No separate support contact.
 
@@ -23,8 +23,8 @@ COME-OUT ROLL banner, 1,000 balance, 25 bet, ROLL DICE button.
 
 ## Round walkthrough
 
-Input (ROLL) → `src/main.js` tumbles the dice, then lands them on the
-real faces → `src/state.js` `roll()` applies pass-line rules (deducts
+Input (ROLL) → `src/main.js` hops the 2D dice Ludo-style, then lands
+them on the real faces → `src/state.js` `roll()` applies pass-line rules (deducts
 the wager on the come-out only, sets/clears the point, settles 1:1) →
 result text, banner, puck, history and balance re-render. There is no
 server round: `integration/adapter.js` `requestRound()` rejects

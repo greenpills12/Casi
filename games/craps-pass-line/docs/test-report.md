@@ -1,4 +1,4 @@
-# Test report — Craps Pass Line 1.3.1
+# Test report — Craps Pass Line 1.4.0
 
 | Field | Evidence |
 |---|---|
@@ -83,3 +83,20 @@ horizontal overflow, result one line. Screenshots landscape
 852x393 @3x + portrait read visually vs design. Validator PASS
 (7 packages apart from BLOCKED lobby PNGs); node suites 14/14 PASS.
 SW v25.
+
+## 1.4.0 pure 2D dice run (2026-12-26)
+
+- Validator PASS (7 packages apart from BLOCKED lobby PNGs); node
+  suites 14/14 PASS (all games).
+- Browser Playwright WebKit (pinned webkit-2359, audio stubbed)
+  18/18 PASS incl. in-page animation sampling: engine reports
+  `2d`, zero canvas/WebGL, zero requests to the removed dice
+  library; forced natural 3+4, craps 1+1, point 4+4 (puck centered
+  over 8), neutral 2+4, point-win 3+5, point 3+3, seven-out 3+4 —
+  displayed faces and lit pip counts equal forced faces every roll,
+  balances reconciled; mid-roll sampling saw faces cycling with
+  hop 24px + wobble 15deg before settling on 5+6; portrait 6+6,
+  no horizontal overflow; zero console/page errors.
+- Screenshots read: landscape 852x393 @3x + portrait 393x852 —
+  big glossy red 2D dice, pips clear, dice clear of PASS LINE
+  ribbon and result text, nothing overlapping.

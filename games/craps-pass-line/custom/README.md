@@ -1,29 +1,9 @@
 # Custom extensions — Craps Pass Line
 
-## dice/ — open-source 3D physics dice
-
-- Purpose: animate two red pip dice tumbling with real physics
-  (Three.js + Cannon-ES) instead of the hand-built canvas cubes.
-- Library: `@3d-dice/dice-box-threejs` 0.0.12, MIT License
-  (Copyright (c) 2022 3D Dice), vendored unmodified:
-  `dice/dice-box-threejs.es.js` (697,074 bytes, self-contained bundle
-  incl. Three.js/Cannon-ES) + `dice/LICENSE`. No sounds/textures
-  vendored; red theme is config colors only (`theme_customColorset`,
-  texture "none"), so nothing binary ships.
-- Entry: dynamic `import()` in `src/main.js`; container `#diceBox`.
-- Inputs: predetermined faces from game logic only, notation
-  `2dpip@d1,d2`. The library never decides the outcome; payout comes
-  from `src/state.js`, never physics readback.
-- Outputs: roll-complete promise; result values recorded for tests
-  (`CrapsGame.lastLibResult()`), not used for settlement.
-- Permissions: none. No network, storage, wallet or balance access.
-- Timeout/failure: load or WebGL failure, roll rejection, or 7s hang
-  falls back to the canvas 3D cubes in `src/main.js` and settles the
-  same faces. Game never blocks on the library.
-- Cleanup: dice cleared by the library on each roll; page unload
-  drops the WebGL context with the page.
-- Tests: browser forced rolls assert library landed values equal the
-  forced faces (natural/craps/point/point-win/seven-out), see
-  `docs/test-report.md`.
-- Removal: delete `custom/dice/`, the import block in `src/main.js`,
-  and the extension entry in `game.json`; canvas dice take over.
+None. The vendored @3d-dice/dice-box-threejs 3D dice extension
+(v1.2.0–v1.3.1) was removed in v1.4.0 at the owner's request: 3D
+dice were hard to see on the phone. Dice are now pure 2D (glossy
+red pip faces drawn in `ui/style.css`, Ludo-style hop animation in
+`src/main.js`); game logic in `src/state.js` still decides every
+face and the animation only shows them. No WebGL, no third-party
+code, nothing to remove.

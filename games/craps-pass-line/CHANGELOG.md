@@ -1,5 +1,16 @@
 # Changelog — Craps Pass Line
 
+## 1.4.0 — 2026-12-26
+
+- Dice are pure 2D now (owner: 3D was hard to see): big glossy red
+  rounded squares with white pips and a Ludo-style roll — faces
+  cycle fast then slow, dice hop with a wobble and shadow squash,
+  second die staggered, settle bounce lands exactly on the faces
+  logic rolled. ~0.85s, respects prefers-reduced-motion.
+- Removed the vendored @3d-dice/dice-box-threejs library (697 KB)
+  and the canvas 3D cube fallback; no WebGL anywhere. Logic
+  (src/state.js) unchanged. Lobby SW cache v26.
+
 ## 1.3.1 — 2026-12-26
 
 - Visual fixes from user screenshot review: result text centered in
