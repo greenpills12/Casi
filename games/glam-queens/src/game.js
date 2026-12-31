@@ -4,7 +4,7 @@
 var S=window.GlamQueensState;
 var $=function(id){return document.getElementById(id)};
 var NAMES={queen:'Queen',gun:'Glam Gun',perfume:'Perfume',handbag:'Handbag',heel:'High Heel',lipstick:'Lipstick',pepper:'Pepper Spray',ring:'Diamond Ring',nail:'Nail Polish',shades:'Sunglasses',wild:'WILD Crown',scatter:'Rose Scatter'};
-var game=S.createGame(1000);
+var game=S.createGame();
 var spinning=false,autoLeft=0,turbo=false,sound=true,audio=null;
 var cells=[];
 var INITIAL=[['lipstick','queen','perfume'],['heel','wild','handbag'],['pepper','ring','gun'],['nail','scatter','shades'],['perfume','lipstick','queen']];
@@ -121,7 +121,7 @@ function init(){
  $('gearBtn').onclick=function(){$('settingsModal').hidden=false};
  $('infoBtn').onclick=function(){$('helpModal').hidden=false};
  $('homeBtn').onclick=function(){window.GamePackageAdapter.exitToLobby()};
- $('refillBtn').onclick=function(){game.balance+=1000;setMsg('Refilled!<br>Shine on, Queen!');render()};
+ $('refillBtn').onclick=function(){game.balance=window.CasiControl?window.CasiControl.addWallet(1000):game.balance+1000;setMsg('Refilled!<br>Shine on, Queen!');render()};
  $('setSound').onclick=function(){sound=!sound;render();beep(880,.1)};
  $('setTurbo').onclick=function(){turbo=!turbo;render()};
  document.querySelectorAll('[data-close]').forEach(function(b){
