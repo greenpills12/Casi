@@ -2,11 +2,98 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.webmanifest">
 <title>Medusa</title>
 <link rel="stylesheet" href="ui/type.css">
 <link rel="stylesheet" href="ui/style.css">
 <link rel="stylesheet" href="ui/assets.css">
+<style id="casi-safe-area">
+:root{--casi-sa-t:max(12px,env(safe-area-inset-top,0px));--casi-sa-r:max(12px,env(safe-area-inset-right,0px));--casi-sa-b:max(12px,env(safe-area-inset-bottom,0px));--casi-sa-l:max(12px,env(safe-area-inset-left,0px))}
+html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}
+body{background-size:cover;background-position:center}
+html,body{overscroll-behavior:none}
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea,[contenteditable="true"]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+.grid,#chips{touch-action:pan-x}
+#scroll{touch-action:pan-x pan-y}
+#casi-rotate{display:none}
+@media (orientation:portrait){
+ #casi-rotate{display:flex;position:fixed;inset:0;z-index:99999;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px;background:radial-gradient(ellipse at 50% 35%,#3b1470 0%,#17063a 55%,#0a0430 100%);color:#ffe9a8;font-family:'Baloo 2','Fredoka',ui-rounded,system-ui,sans-serif}
+ #casi-rotate .phone{width:54px;height:96px;border:5px solid #f4c542;border-radius:14px;position:relative;box-shadow:0 0 28px rgba(244,197,66,.55),inset 0 0 18px rgba(244,197,66,.35);animation:casi-rot 1.8s ease-in-out infinite}
+ #casi-rotate .phone:after{content:'';position:absolute;left:50%;bottom:7px;width:16px;height:5px;margin-left:-8px;border-radius:3px;background:#f4c542}
+ #casi-rotate h1{margin:0;font-size:34px;letter-spacing:.5px;text-shadow:0 3px 0 #7a4b00,0 6px 18px rgba(0,0,0,.6)}
+ #casi-rotate p{margin:0;font-size:18px;color:#e8d9ff}
+ @keyframes casi-rot{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(90deg)}}
+ @media (prefers-reduced-motion:reduce){#casi-rotate .phone{animation:none;transform:rotate(90deg)}}
+}
+</style>
+<script id="casi-safe-area-js">
+(function(){'use strict';
+/* Casi full-screen fill v2: stage/background fills viewport edge-to-edge
+   (like Cleopatra), UI spread, controls inset >=12px / notch safe-area.
+   Stage box is widened/tallened to viewport aspect in design units so
+   fluid/anchored layout spreads; uniform scale only, no distortion. */
+function insets(){var cs=getComputedStyle(document.documentElement);
+ function v(n){var m=/([0-9.]+)px/.exec(cs.getPropertyValue(n)||'');return m?parseFloat(m[1]):12;}
+ return{l:v('--casi-sa-l')+1,t:v('--casi-sa-t')+1,r:v('--casi-sa-r')+1,b:v('--casi-sa-b')+1};}
+function stage(){var a=document.getElementById('app'),st=document.getElementById('stage')||document.querySelector('.stage');
+ return (a&&(!st||a.contains(st)))?a:(st||a);}
+function mirrorBg(st){try{var bg=getComputedStyle(st).backgroundImage;
+ if(bg&&bg.indexOf('url(')>=0){document.body.style.backgroundImage=bg;
+ document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';}}catch(e){}}
+function nudge(s){var vw=innerWidth,vh=innerHeight;
+ document.querySelectorAll('button,a,input,select,[role="button"]').forEach(function(el){
+  if(el.closest('.grid,#scroll'))return;
+  var cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)return;
+  el.style.translate='';var r=el.getBoundingClientRect();
+  if(r.width<4||r.height<4)return;
+  if(r.right<0||r.left>vw||r.bottom<0||r.top>vh)return;
+  var dx=0,dy=0;
+  if(r.left<s.l)dx=s.l-r.left;else if(r.right>vw-s.r)dx=vw-s.r-r.right;
+  if(r.top<s.t)dy=s.t-r.top;else if(r.bottom>vh-s.b)dy=vh-s.b-r.bottom;
+  if(dx||dy){var k=el.offsetWidth?r.width/el.offsetWidth:1;if(!k)k=1;
+   el.style.translate=(dx/k)+'px '+(dy/k)+'px';}});}
+function fit(){var s=insets(),st=stage();if(!st){nudge(s);return;}
+ if(st.dataset.casiApplied!==undefined&&st.style.transform===st.dataset.casiApplied){
+   st.style.transform=st.dataset.casiBase||'';
+   if(st.dataset.casiW!==undefined)st.style.width=st.dataset.casiW;
+   if(st.dataset.casiH!==undefined)st.style.height=st.dataset.casiH;}
+ else{st.dataset.casiBase=st.style.transform||'';
+   st.dataset.casiW=st.style.width||'';st.dataset.casiH=st.style.height||'';}
+ var vw=innerWidth,vh=innerHeight,W=st.offsetWidth,H=st.offsetHeight;
+ if(W<50||H<50){nudge(s);return;}
+ mirrorBg(st);
+ var targetW=H*vw/vh;
+ if(targetW>W+2)st.style.width=targetW+'px';
+ else if(targetW<W-2)st.style.height=(W*vh/vw)+'px';
+ var r=st.getBoundingClientRect();if(r.width<50||r.height<50){nudge(s);return;}
+ var f=Math.max(vw/r.width,vh/r.height);
+ var m=/matrix\(([^,]+)/.exec(getComputedStyle(st).transform);
+ var cur=m?parseFloat(m[1]):1;if(!cur)cur=1;
+ var dx=(vw/2-(r.left+r.width/2))/cur,dy=(vh/2-(r.top+r.height/2))/cur;
+ st.style.transformOrigin='center center';
+ st.style.transform=(st.dataset.casiBase?st.dataset.casiBase+' ':'')+
+   'translate('+dx+'px,'+dy+'px) scale('+f+')';
+ st.dataset.casiApplied=st.style.transform;nudge(s);}
+var queued=false;function queue(){if(queued)return;queued=true;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){queued=false;fit();});});}
+addEventListener('resize',queue);addEventListener('orientationchange',queue);
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',queue);else queue();
+addEventListener('load',queue);var n=0,iv=setInterval(function(){queue();if(++n>14)clearInterval(iv);},200);
+addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+addEventListener('dblclick',function(e){if(!e.target.closest('input,textarea'))e.preventDefault();},{passive:false});
+function rotatePrompt(){if(document.getElementById('casi-rotate'))return;
+ var d=document.createElement('div');d.id='casi-rotate';d.setAttribute('role','alert');
+ d.innerHTML='<div class="phone"></div><h1>Rotate to landscape</h1><p>Casi games are landscape only — turn your phone sideways!</p>';
+ (document.body||document.documentElement).appendChild(d);}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',rotatePrompt);else rotatePrompt();
+window.__casiSafeFit=fit;})();
+</script>
 </head>
 <body>
 <div id="bg"></div>
