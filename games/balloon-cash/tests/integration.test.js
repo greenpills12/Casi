@@ -1,0 +1,14 @@
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert(html.includes('https://greenpills12.github.io/Casi/'),'home url');
+assert(html.includes('BALLOON')&&html.includes('PUMP')||html.includes('START'));
+const all=[];(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);
+  fs.statSync(p).isDirectory()?walk(p):all.push(p);}})(root);
+assert(!all.some(f=>/\.(png|jpg|jpeg|webp|gif|ico)$/i.test(f)),'no binaries');
+const css=all.filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(f,'utf8')).join('');
+assert(!/cinzel/i.test(css+html),'no cinzel');
+assert(css.includes('@font-face'),'bundled fonts');
+const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8'));
+assert.strictEqual(model.theoreticalRTP,0.97);
+console.log('integration PASS files',all.length);

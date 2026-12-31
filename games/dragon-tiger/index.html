@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dragon Tiger</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="bg"></div><div id="sparkles"></div>
+  <header>
+    <button id="homeBtn" class="roundBtn home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg></button>
+    <div id="logo" role="img" aria-label="Dragon Tiger"></div>
+    <div class="headRight">
+      <button id="soundBtn" class="roundBtn" aria-label="Sound">♪</button>
+      <button id="infoBtn" class="roundBtn" aria-label="How to play">i</button>
+    </div>
+  </header>
+  <div id="history" aria-label="Recent results"></div>
+
+  <div class="side dragonSide">
+    <div class="headArt dragonHead"></div>
+    <div class="cardWrap"><div class="card" id="dragonCard"><div class="cardBack"></div><div class="cardFace"></div></div></div>
+    <div class="sideName dragonName">DRAGON</div>
+  </div>
+  <div id="vs">VS</div>
+  <div class="side tigerSide">
+    <div class="headArt tigerHead"></div>
+    <div class="cardWrap"><div class="card" id="tigerCard"><div class="cardBack"></div><div class="cardFace"></div></div></div>
+    <div class="sideName tigerName">TIGER</div>
+  </div>
+
+  <button id="dealBtn"><span>DEAL</span></button>
+  <div id="message">PLACE YOUR BETS!</div>
+
+  <div id="spots">
+    <button class="spot dragonSpot" data-spot="dragon"><span class="spotTitle">DRAGON</span><span class="spotPay">pays 1 : 1</span><span class="spotBet"><i class="coin"></i><b id="betDragon">0</b></span></button>
+    <button class="spot tieSpot" data-spot="tie"><span class="spotTitle">TIE</span><span class="spotPay">pays 11 : 1</span><span class="spotBet"><i class="coin"></i><b id="betTie">0</b></span></button>
+    <button class="spot tigerSpot" data-spot="tiger"><span class="spotTitle">TIGER</span><span class="spotPay">pays 1 : 1</span><span class="spotBet"><i class="coin"></i><b id="betTiger">0</b></span></button>
+  </div>
+
+  <footer>
+    <div class="plaque balancePlaque"><span class="pLabel">BALANCE</span><span class="pValue"><i class="coin"></i><b id="balance">1,000</b></span><button id="refillBtn" aria-label="Refill">+</button></div>
+    <div id="chips"></div>
+    <div class="footBtns"><button id="clearBtn">CLEAR</button><button id="rebetBtn">REBET</button></div>
+    <div class="plaque winPlaque"><span class="pLabel">WIN</span><span class="pValue"><i class="coin"></i><b id="win">0</b></span></div>
+  </footer>
+
+  <div id="winBanner" class="hidden"><div class="wbTitle" id="wbTitle">DRAGON WINS!</div><div class="wbAmount"><i class="coin big"></i><b id="wbAmount">0</b></div></div>
+  <div id="coins"></div>
+
+  <div id="help" class="hidden"><div class="helpCard">
+    <h2>HOW TO PLAY</h2>
+    <div class="steps">
+      <div class="step"><div class="stepIcon dragonHead"></div><p>Pick a chip,<br>tap a spot!</p></div>
+      <div class="step"><div class="stepIcon cardIcon"></div><p>One card each.<br>Higher card wins!</p></div>
+      <div class="step"><div class="stepIcon tigerHead"></div><p>Ace is low,<br>King is high!</p></div>
+      <div class="step"><div class="stepIcon tieIcon">11:1</div><p>Equal cards?<br>Tie pays big!</p></div>
+    </div>
+    <div class="payRows">
+      <div><span class="dot dDot"></span>DRAGON / TIGER<b>1 : 1 · lose half on tie</b></div>
+      <div><span class="dot tDot"></span>TIE<b>11 : 1</b></div>
+      <div class="odds">Dragon 46.2% · Tiger 46.2% · Tie 7.7% · RTP up to 96.2%</div>
+    </div>
+    <button id="closeHelp">CLOSE</button>
+  </div></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="src/main.js"></script>
+<script src="ui/layout.js"></script>
+</body></html>

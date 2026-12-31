@@ -1,0 +1,1 @@
+{"category":"Table","currencies":["LOCAL_COINS"],"entry":"index.html","id":"dragon-tiger","integration":{"adapter":"integration/adapter.js","extensions":[]},"math":{"authority":"local-demo","model":"math/model.json"},"name":"Dragon Tiger","orientation":"landscape","schemaVersion":"1.0","testMode":true,"version":"1.0.0"}

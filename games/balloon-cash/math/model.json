@@ -1,0 +1,1 @@
+{"stepMultiplier":1.10,"popProbabilityFirstPump":0.11818,"popProbabilityLaterPumps":0.09091,"capMultiplier":100,"theoreticalRTP":0.97,"note":"House edge taken on first pump only; later pumps are fair (survival 1/1.10). RTP 97% for any cash-out strategy after at least one pump. Cashing before any pump refunds bet."}
