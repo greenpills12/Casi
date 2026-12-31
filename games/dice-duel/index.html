@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Dice Duel</title>
+<link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="bg"></div><div id="particles" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"></a>
+  <div id="logo" aria-label="Dice Duel"><span>DICE</span><span class="logoGold">DUEL</span></div>
+  <div id="history" aria-label="Recent rolls"></div>
+  <button id="soundBtn" class="roundBtn" aria-label="Sound on or off">♪</button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play">i</button>
+
+  <section id="leftCol">
+    <button id="balancePlaque" class="plaque" aria-label="Balance, tap to refill">
+      <span class="label">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount gold">1,000</span><span id="refillBadge">+</span></span>
+    </button>
+    <div class="plaque control">
+      <span class="label">BET</span>
+      <span class="stepRow"><button id="betMinus" class="stepBtn" aria-label="Bet down">−</button>
+      <span class="amountRow"><span class="coin small"></span><span id="betVal" class="amount">20</span></span>
+      <button id="betPlus" class="stepBtn" aria-label="Bet up">+</button></span>
+    </div>
+    <div id="dirToggle" role="group" aria-label="Roll under or over">
+      <button id="underBtn" class="dirBtn on">▼ UNDER</button>
+      <button id="overBtn" class="dirBtn">▲ OVER</button>
+    </div>
+    <div id="diceHero" aria-hidden="true"></div>
+  </section>
+
+  <section id="centerCol">
+    <div id="resultPlaque" class="plaque big">
+      <div id="dieA" class="die red"></div>
+      <div id="resultMid">
+        <span class="label cyan" id="resultLabel">ROLL UNDER 50</span>
+        <div id="resultVal">?.??</div>
+        <div id="message">Slide your target, then ROLL!</div>
+      </div>
+      <div id="dieB" class="die purple"></div>
+    </div>
+    <div id="sliderPlaque" class="plaque">
+      <div id="sliderHead"><span class="label">TARGET</span><span id="targetVal">50.00</span></div>
+      <div id="trackWrap">
+        <div id="track"><div id="winZone"></div><div id="rollPin"><span id="rollPinVal"></span></div></div>
+        <input id="targetSlider" type="range" min="5" max="95" step="1" value="50" aria-label="Target number">
+      </div>
+      <div id="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </div>
+    <div id="statsRow">
+      <div class="stat plaque"><span class="label">WIN CHANCE</span><span id="chanceVal" class="statVal cyan">50.00%</span></div>
+      <div class="stat plaque"><span class="label">MULTIPLIER</span><span id="multVal" class="statVal pink">1.9600×</span></div>
+      <div class="stat plaque"><span class="label">PAYOUT</span><span class="amountRow"><span class="coin small"></span><span id="payoutVal" class="statVal gold">39.20</span></span></div>
+    </div>
+  </section>
+
+  <section id="rightCol">
+    <button id="rollBtn" aria-label="Roll"><span>ROLL</span></button>
+    <button id="autoBtn" class="pillBtn">AUTO <b>OFF</b></button>
+    <button id="turboBtn" class="pillBtn">TURBO <b>OFF</b></button>
+    <div id="edgeNote">RTP 98% · EDGE 2%</div>
+  </section>
+
+  <div id="winBanner" hidden><span class="coin big"></span><span id="winBannerText">WIN 39.20</span></div>
+  <div id="coinLayer" aria-hidden="true"></div>
+
+  <div id="helpModal" hidden role="dialog" aria-label="How to play">
+    <div id="helpCard" class="plaque">
+      <h2>HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon sliderIcon">◂▸</span><b>1. Slide target</b><small>Pick your number</small></div>
+        <div class="step"><span class="stepIcon dirIcon">▼▲</span><b>2. Under / Over</b><small>Choose your side</small></div>
+        <div class="step"><span class="stepIcon diceIcon">⚄</span><b>3. Roll!</b><small>0.01 – 100.00</small></div>
+        <div class="step"><span class="stepIcon coinIcon"></span><b>4. Get paid</b><small>Bet × multiplier</small></div>
+      </div>
+      <div id="helpMath">Multiplier = 98 ÷ win chance% &nbsp;·&nbsp; RTP 98% &nbsp;·&nbsp; House edge 2%<br>
+      UNDER 50 → 50% chance → 1.96× &nbsp;·&nbsp; OVER 95 → 5% chance → 19.60×</div>
+      <button id="closeHelp">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script><script src="integration/adapter.js"></script><script src="integration/events.js"></script>
+<script src="src/game.js"></script><script src="src/main.js"></script><script src="ui/layout.js"></script>
+</body></html>

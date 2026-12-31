@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');
+let n=0; const ok=(c,m)=>{assert(c,m);n++};
+const root=path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok(html.includes('Blackjack 21'),'title');
+ok(!/cinzel/i.test(html+fs.readFileSync(path.join(root,'ui/style.css'),'utf8')),'no Cinzel');
+const adapter=require('../integration/adapter.js');
+let loc=''; adapter.exitToLobby({location:{set href(v){loc=v}}});
+ok(loc==='https://greenpills12.github.io/Casi/','exact home URL');
+const events=require('../integration/events.js');
+ok(events.validateEvent('hand-settled',{credit:100}),'event ok');
+assert.throws(()=>events.validateEvent('nope',{})); n++;
+const game=JSON.parse(fs.readFileSync(path.join(root,'game.json'),'utf8'));
+ok(game.id==='blackjack-21'&&game.entry==='index.html','manifest');
+const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8'));
+ok(/99\.6/.test(model.rtp)&&/3:2/.test(model.rules),'math documented');
+function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)])}
+const files=walk(root);
+ok(!files.some(f=>/\.(png|jpe?g|webp|gif|ico)$/i.test(f)),'no binary files');
+ok(files.every(f=>{try{fs.readFileSync(f,'utf8');return true}catch(e){return false}}),'all utf8 text');
+console.log('integration PASS ('+n+' assertions)');

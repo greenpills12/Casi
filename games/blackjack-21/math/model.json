@@ -1,0 +1,8 @@
+{
+  "game": "blackjack-21",
+  "authority": "local-demo",
+  "rules": "6-deck shoe, reshuffle under 52 cards; dealer stands on all 17s (S17); blackjack pays 3:2; double any first two cards including after split (DAS); split equal ranks up to 4 hands; split aces receive one card each and 21 is not blackjack; late surrender returns half; insurance (dealer ace) pays 2:1, stake half the main bet; dealer peeks for blackjack on ace/ten up-card.",
+  "rtp": "approx 99.6% with perfect basic strategy (house edge approx 0.4%) under these rules; worse play lowers RTP. Insurance is a separate side bet with its own house edge and is not counted in main-game RTP.",
+  "payouts": {"win": "1:1 profit", "blackjack": "3:2 profit", "push": "stake returned", "surrender": "half stake returned", "insurance": "2:1 profit"},
+  "notes": "Local demo coins only. Outcomes from shuffled shoe in src/state.js + src/main.js."
+}
