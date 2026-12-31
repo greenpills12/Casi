@@ -1,0 +1,10 @@
+{
+  "game": "andar-bahar",
+  "rules": "Joker revealed; cards dealt alternately starting with Andar until a card matches joker rank; that side wins. First card always to Andar.",
+  "exactProbabilities": { "andar": 0.5150060024009602, "bahar": 0.4849939975990398,
+    "firstCardMatch": 0.058823529411764705, "quickMatchWithin5": 0.2710684273709484 },
+  "payoutsTotalReturn": { "andar": 1.90, "bahar": 2.00, "firstCardMatch": 16, "quickMatchWithin5": 3.5 },
+  "rtp": { "andar": 0.9785, "bahar": 0.9700, "firstCardMatch": 0.9412, "quickMatchWithin5": 0.9487 },
+  "derivation": "3 matching-rank cards among 51 remaining; first-target position distribution C(51-k,2)/C(51,3); odd positions are Andar.",
+  "sideStake": "25% of main bet, rounded"
+}

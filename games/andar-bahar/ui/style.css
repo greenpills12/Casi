@@ -1,0 +1,127 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c0530;font-family:'Baloo 2',system-ui,sans-serif;color:#fff7e0}
+#stage{position:fixed;inset:0;background:var(--bg) center/cover no-repeat;display:flex;flex-direction:column;padding:8px 14px 10px}
+#stage::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(20,2,36,.55) 100%);pointer-events:none}
+header,main,footer{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:10px;height:52px}
+#homeBtn,.round{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+ background:radial-gradient(circle at 32% 26%,#ffe9a8,#d9a441 45%,#8a5c08);border:2px solid #ffe9a8;color:#4a1c00;
+ font-size:24px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.55),inset 0 2px 3px #fff8;cursor:pointer}
+.round{font-family:'Luckiest Guy',cursive;font-size:19px;color:#4a1c00}
+#logo{font-family:'Luckiest Guy',cursive;font-size:31px;letter-spacing:1px;line-height:1;white-space:nowrap;
+ background:linear-gradient(#fff6c9,#ffc93c 55%,#e07b00);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 #5e1450) drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+#logo span{background:linear-gradient(#ffd7f2,#ff5fa2 55%,#c2185b);-webkit-background-clip:text;background-clip:text}
+#history{flex:1;display:flex;gap:4px;justify-content:center;min-width:0;overflow:hidden}
+.histDot{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;
+ border:2px solid #ffe9a8;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.histDot.a{background:radial-gradient(circle at 32% 26%,#7ee2c0,#0a8a5f 60%,#055c3e)}
+.histDot.b{background:radial-gradient(circle at 32% 26%,#ffb3d1,#e91e63 60%,#880e4f)}
+.pill{min-width:128px;height:46px;padding:3px 14px 4px;border-radius:14px;text-align:center;
+ background:linear-gradient(180deg,rgba(74,16,84,.94),rgba(38,5,52,.96));border:2px solid #d9a441;
+ box-shadow:inset 0 1px 0 #ffe9a866,0 3px 10px rgba(0,0,0,.5)}
+.pill small{display:block;font-size:10px;letter-spacing:2.5px;color:#ffd98a;font-weight:800;line-height:1.15}
+.pill b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:19px;line-height:1.1;color:#fff7e0}
+.coin{display:inline-block;width:20px;height:20px;flex:0 0 20px;background:var(--coin) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.coin.sm{width:14px;height:14px;flex-basis:14px;vertical-align:-2px}
+.coin.big{width:38px;height:38px;flex-basis:38px}
+main{flex:1;display:grid;grid-template-columns:1fr 190px 1fr;gap:12px;align-items:stretch;padding:4px 6px 2px;min-height:0}
+.sidePanel{border-radius:20px;padding:10px 12px 8px;display:flex;flex-direction:column;align-items:center;
+ background:linear-gradient(180deg,rgba(6,60,44,.72),rgba(4,36,28,.82));border:2px solid rgba(255,217,138,.75);
+ box-shadow:inset 0 0 0 3px rgba(217,164,65,.25),0 6px 18px rgba(0,0,0,.45);transition:box-shadow .25s,border-color .25s}
+#baharPanel{background:linear-gradient(180deg,rgba(92,10,52,.72),rgba(52,4,34,.84))}
+.sidePanel.winner{border-color:#ffe95e;box-shadow:0 0 26px #ffd23e,inset 0 0 0 3px #ffd23e88}
+.sideHead{font-family:'Luckiest Guy',cursive;font-size:27px;letter-spacing:1.5px;text-align:center;line-height:1;padding:7px 26px 6px;border-radius:14px;
+ color:#eafff4;background:linear-gradient(180deg,#12a878,#06684a);border:2px solid #ffe9a8;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 2px 2px #fff6}
+.baharHead{background:linear-gradient(180deg,#f06292,#ad1457);color:#fff0f6}
+.sideHead small{display:block;font-family:'Baloo 2',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:#ffe9a8;margin-top:2px}
+.pile{position:relative;flex:1;width:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:8px 2px;min-height:0;overflow:hidden}
+.count{font-size:13px;font-weight:800;letter-spacing:1.6px;color:#ffd98a;padding:2px 16px;border-radius:999px;background:rgba(20,2,36,.65);border:1.5px solid rgba(255,217,138,.6)}
+#centre{display:flex;align-items:center;justify-content:center}
+#jokerWrap{text-align:center;padding:12px 10px 10px;border-radius:20px;width:100%;
+ background:linear-gradient(180deg,rgba(74,16,84,.88),rgba(38,5,52,.92));border:2px solid #d9a441;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 #ffe9a866}
+#jokerLabel{font-family:'Luckiest Guy',cursive;font-size:17px;letter-spacing:2px;color:#ffd23e;text-shadow:0 2px 0 #5e1450;margin-bottom:8px}
+#message{margin-top:10px;font-size:15.5px;font-weight:800;line-height:1.25;color:#fff3d6;min-height:38px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.card{width:52px;height:72px;border-radius:8px;background:linear-gradient(160deg,#ffffff,#ffeeda);color:#263238;position:relative;
+ box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 0 0 2px #d9a44188;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ font-family:'Luckiest Guy',cursive;animation:dealIn .32s ease both}
+.card .rank{font-size:24px;line-height:1}
+.card .suit{font-size:22px;line-height:1.05}
+.card.red{color:#c2185b}
+.card.match{outline:3px solid #ffe95e;box-shadow:0 0 22px #ffd23e,0 4px 10px rgba(0,0,0,.55);transform:scale(1.12);z-index:3}
+.card.back{background:repeating-linear-gradient(45deg,#7b1fa2 0 8px,#5e1450 8px 16px);color:#ffd23e;font-size:30px;border:2px solid #d9a441}
+#jokerCard{width:76px;height:106px;margin:0 auto}
+#jokerCard .rank{font-size:36px}#jokerCard .suit{font-size:34px}
+@keyframes dealIn{from{opacity:0;transform:translateY(-26px) rotate(-7deg) scale(.8)}to{opacity:1;transform:none}}
+footer{display:flex;align-items:stretch;gap:10px;height:88px;padding-top:6px}
+.ctl,.ctlBtn,.sideBet{border-radius:16px;border:2px solid #d9a441;color:#fff7e0;cursor:pointer;
+ background:linear-gradient(180deg,rgba(74,16,84,.95),rgba(38,5,52,.97));box-shadow:inset 0 1px 0 #ffe9a866,0 4px 12px rgba(0,0,0,.5);
+ font-family:'Baloo 2',sans-serif;text-align:center}
+.ctl{width:172px;padding:5px 10px 6px;cursor:default}
+.ctl small,.ctlBtn small,.sideBtn small,.sideBet small{display:block;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#ffd98a}
+.stepRow{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
+.stepRow b{display:flex;align-items:center;gap:6px;font-size:23px}
+.step{width:38px;height:38px;border-radius:50%;border:2px solid #ffe9a8;cursor:pointer;font-size:23px;font-weight:800;color:#4a1c00;
+ background:radial-gradient(circle at 32% 26%,#ffe9a8,#d9a441 50%,#8a5c08);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.sideBtn{flex:1;border-radius:18px;border:3px solid rgba(255,233,168,.55);cursor:pointer;color:#fff;
+ font-family:'Luckiest Guy',cursive;font-size:29px;letter-spacing:1.5px;padding:6px 8px 4px;opacity:.72;transition:all .18s;
+ box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 2px 2px #fff7}
+.andarBtn{background:linear-gradient(180deg,#17c98d,#06684a)}
+.baharBtn{background:linear-gradient(180deg,#f06292,#ad1457)}
+.sideBtn small{font-family:'Baloo 2',sans-serif;color:#fff3d6}
+.sideBtn.sel{opacity:1;border-color:#ffe95e;box-shadow:0 0 20px #ffd23e88,0 5px 14px rgba(0,0,0,.5),inset 0 2px 2px #fff8;transform:translateY(-2px)}
+#sideBets{display:flex;flex-direction:column;gap:4px;width:150px}
+.sideBet{flex:1;font-family:'Luckiest Guy',cursive;font-size:15px;letter-spacing:.6px;padding:2px 6px 1px;opacity:.75;line-height:1.1}
+.sideBet small{font-family:'Baloo 2',sans-serif;font-size:11px}
+.sideBet.on{opacity:1;border-color:#ffe95e;background:linear-gradient(180deg,#8e24aa,#4a1050);box-shadow:0 0 14px #ffd23e66}
+#sideStake{font-size:12px;font-weight:800;color:#ffd98a;text-align:center;line-height:1.2}
+#dealBtn{width:150px;border-radius:20px;border:3px solid #ffe9a8;cursor:pointer;color:#4a1c00;
+ font-family:'Luckiest Guy',cursive;font-size:32px;letter-spacing:1.5px;padding:6px 8px 4px;
+ background:radial-gradient(circle at 50% 18%,#fff6c9,#ffc93c 55%,#e07b00);box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 2px 3px #fff9}
+#dealBtn small{display:block;font-family:'Baloo 2',sans-serif;font-size:12px;font-weight:800;letter-spacing:1.6px;color:#7a3b00;margin-top:1px}
+#dealBtn:disabled,.sideBtn:disabled,.sideBet:disabled,.step:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
+.ctlBtn{width:104px;font-family:'Luckiest Guy',cursive;font-size:19px;letter-spacing:1px;padding:6px 6px 4px;opacity:.8}
+.ctlBtn small{font-family:'Baloo 2',sans-serif}
+.ctlBtn.on{opacity:1;border-color:#ffe95e;color:#ffe95e}
+button:active:not(:disabled){transform:scale(.96)}
+#winBanner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;text-align:center;padding:20px 52px 16px;border-radius:24px;
+ background:linear-gradient(180deg,rgba(94,20,80,.96),rgba(38,5,52,.97));border:3px solid #ffe95e;box-shadow:0 0 44px #ffd23e99,0 14px 34px rgba(0,0,0,.65);animation:pop .35s ease both}
+#winTitle{font-family:'Luckiest Guy',cursive;font-size:42px;letter-spacing:1.5px;color:#ffd23e;text-shadow:0 3px 0 #5e1450}
+#winAmt{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Luckiest Guy',cursive;font-size:40px;color:#fff7e0}
+#winSub{font-size:15px;font-weight:800;color:#ffd98a}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#help{position:absolute;inset:0;z-index:10;background:rgba(16,1,28,.72);display:grid;place-items:center;padding:14px}
+#help[hidden]{display:none}
+#helpCard{width:min(760px,96vw);max-height:94vh;overflow:auto;border-radius:24px;padding:16px 22px 18px;text-align:center;
+ background:linear-gradient(180deg,#5e1450,#2a0538);border:3px solid #d9a441;box-shadow:0 18px 44px rgba(0,0,0,.7)}
+#helpCard h2{font-family:'Luckiest Guy',cursive;font-size:30px;letter-spacing:2px;margin:0 0 12px;color:#ffd23e;text-shadow:0 3px 0 #38002e}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stepCard{border-radius:16px;padding:12px 8px 10px;background:rgba(255,247,224,.08);border:2px solid rgba(255,217,138,.55)}
+.stepIcon{font-size:34px;line-height:1.15;color:#ffd23e}
+.stepCard b{display:block;font-size:15.5px;margin:4px 0 2px}
+.stepCard p{margin:0;font-size:13.5px;color:#ffe9c9;line-height:1.3}
+.odds{margin:12px auto 4px;font-size:15px;line-height:1.55;color:#fff3d6}
+.odds b{color:#ffd23e}.odds p{font-size:13.5px;color:#ffd98a;margin:6px 0 0}
+#closeHelp{margin-top:12px;padding:10px 54px;border-radius:999px;border:3px solid #ffe9a8;cursor:pointer;
+ font-family:'Luckiest Guy',cursive;font-size:20px;letter-spacing:2px;color:#fff;
+ background:linear-gradient(180deg,#f06292,#ad1457);box-shadow:0 5px 14px rgba(0,0,0,.5)}
+@media (max-height:400px){
+ header{height:44px}.pill{height:40px;min-width:112px}.pill b{font-size:16px}#logo{font-size:25px}
+ #homeBtn,.round{width:38px;height:38px;flex-basis:38px}
+ footer{height:66px}.sideBtn{font-size:24px}#dealBtn{font-size:27px;width:132px}
+ .card{width:44px;height:61px}.card .rank{font-size:20px}.card .suit{font-size:18px}
+ #jokerCard{width:64px;height:90px}.sideHead{font-size:22px;padding:5px 20px 4px}
+ #message{font-size:13.5px;min-height:32px}main{grid-template-columns:1fr 164px 1fr}
+}
+
+.pile:empty::before{content:'🂠';font-size:74px;color:rgba(255,217,138,.28);text-shadow:0 4px 14px rgba(0,0,0,.4)}
+.pile:empty::after{content:'cards land here';position:absolute;left:0;right:0;bottom:16%;text-align:center;font-size:13px;font-weight:800;letter-spacing:2px;color:rgba(255,233,168,.55)}
+@media (max-height:400px){footer{height:76px}.sideBet{font-size:13px}#sideStake{font-size:11px}}
+
+.pile.dense .card{width:40px;height:56px}.pile.dense .card .rank{font-size:18px}.pile.dense .card .suit{font-size:16px}
+.pile.denser .card{width:33px;height:46px}.pile.denser .card .rank{font-size:15px}.pile.denser .card .suit{font-size:13px}
+.count{position:relative;z-index:4}
+#helpCard{padding:12px 22px 14px}.stepCard{padding:8px 8px 8px}.odds{line-height:1.45}
+@media (max-height:460px){#helpCard h2{font-size:24px;margin-bottom:8px}.stepIcon{font-size:26px}.odds{font-size:13.5px;margin-top:8px}#closeHelp{margin-top:8px;padding:7px 46px;font-size:17px}}
+
+.sideBet small{white-space:nowrap}

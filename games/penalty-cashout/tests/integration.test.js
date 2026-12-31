@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('assert');const fs=require('fs');const path=require('path');
+let n=0;const ok=(c,m)=>{assert(c,m);n++;};
+const root=path.join(__dirname,'..');
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok(idx.includes('Penalty Cashout'),'title');
+ok(!/cinzel/i.test(idx),'no hated font in index');
+const adapter=require('../integration/adapter.js');
+ok(adapter.mode()==='local-demo','mode');
+let loc={};adapter.exitToLobby({location:loc});
+ok(loc.href==='https://greenpills12.github.io/Casi/','exact home URL');
+const game=JSON.parse(fs.readFileSync(path.join(root,'game.json'),'utf8'));
+ok(game.id==='penalty-cashout'&&game.entry==='index.html','manifest');
+const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8'));
+ok(model.rtp===0.97&&model.zones.length===6,'math model');
+// no binaries, no cinzel anywhere in game
+(function walk(d){fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);
+ if(fs.statSync(p).isDirectory())walk(p);
+ else{ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(f),'no binary '+f);
+  if(!p.includes('/tests/'))ok(!/cinzel/i.test(fs.readFileSync(p,'utf8')),'no hated font '+f);}});})(root);
+console.log('integration PASS ('+n+' assertions)');

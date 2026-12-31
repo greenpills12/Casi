@@ -1,0 +1,39 @@
+{
+ "game": "Penalty Cashout",
+ "rtp": 0.97,
+ "maxStreak": 10,
+ "zones": [
+  {
+   "id": "top-left",
+   "goalProbability": 0.6,
+   "stepMultiplier": 1.616667
+  },
+  {
+   "id": "top-centre",
+   "goalProbability": 0.5,
+   "stepMultiplier": 1.94
+  },
+  {
+   "id": "top-right",
+   "goalProbability": 0.6,
+   "stepMultiplier": 1.616667
+  },
+  {
+   "id": "bottom-left",
+   "goalProbability": 0.7,
+   "stepMultiplier": 1.385714
+  },
+  {
+   "id": "bottom-centre",
+   "goalProbability": 0.78,
+   "stepMultiplier": 1.24359
+  },
+  {
+   "id": "bottom-right",
+   "goalProbability": 0.7,
+   "stepMultiplier": 1.385714
+  }
+ ],
+ "rule": "step = 0.97 / p; EV of cashing after any goal = 0.97 x bet for every zone sequence and cashout point. Save loses streak. 10 goals auto-cash.",
+ "simulation": "analytic exact; Monte Carlo in tests"
+}

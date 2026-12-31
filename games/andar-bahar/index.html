@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Andar Bahar</title>
+<link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <header>
+    <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"><span class="homeIcon">⌂</span></a>
+    <div id="logo">ANDAR <span>BAHAR</span></div>
+    <div id="history" aria-label="History"></div>
+    <div class="pill" id="balPill"><small>BALANCE</small><b><i class="coin"></i><span id="balance">5,000</span></b></div>
+    <div class="pill" id="winPill"><small>WIN</small><b><i class="coin"></i><span id="win">0</span></b></div>
+    <button id="soundBtn" class="round" aria-label="Sound">♪</button>
+    <button id="helpBtn" class="round" aria-label="How to play">i</button>
+  </header>
+
+  <main>
+    <section class="sidePanel" id="andarPanel">
+      <div class="sideHead andarHead">ANDAR<small>inside · pays 1.90×</small></div>
+      <div class="pile" id="andarPile"></div>
+      <div class="count" id="andarCount">0 cards</div>
+    </section>
+
+    <section id="centre">
+      <div id="jokerWrap"><div id="jokerLabel">★ JOKER ★</div><div id="jokerCard" class="card back"><span>?</span></div>
+      <div id="message">Pick a side, then DEAL!</div></div>
+    </section>
+
+    <section class="sidePanel" id="baharPanel">
+      <div class="sideHead baharHead">BAHAR<small>outside · pays 2.00×</small></div>
+      <div class="pile" id="baharPile"></div>
+      <div class="count" id="baharCount">0 cards</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ctl" id="betCtl"><small>BET</small><div class="stepRow">
+      <button id="betMinus" class="step">−</button><b><i class="coin"></i><span id="bet">100</span></b><button id="betPlus" class="step">+</button></div></div>
+    <button id="andarBtn" class="sideBtn andarBtn sel">ANDAR<small>1.90× · 51.5%</small></button>
+    <div id="sideBets">
+      <button id="firstBtn" class="sideBet">FIRST CARD<small>16× · stake <span class="stakeVal">25</span></small></button>
+      <button id="quickBtn" class="sideBet">QUICK 5<small>≤5 cards · 3.5× · <span class="stakeVal">25</span></small></button>
+    </div>
+    <button id="dealBtn">DEAL<small>cards fly!</small></button>
+    <button id="baharBtn" class="sideBtn baharBtn">BAHAR<small>2.00× · 48.5%</small></button>
+    <button id="speedBtn" class="ctlBtn">TURBO<small>fast deal</small></button>
+  </footer>
+
+  <div id="winBanner" hidden><div id="winTitle">ANDAR WINS!</div>
+    <div id="winAmt"><i class="coin big"></i><span id="winAmtVal">0</span></div><div id="winSub"></div></div>
+
+  <div id="help" hidden><div id="helpCard">
+    <h2>HOW TO PLAY</h2>
+    <div class="steps">
+      <div class="stepCard"><div class="stepIcon">★</div><b>1 · Joker opens</b><p>One card is the joker</p></div>
+      <div class="stepCard"><div class="stepIcon">⇄</div><b>2 · Cards fly</b><p>Andar first, then Bahar, one by one</p></div>
+      <div class="stepCard"><div class="stepIcon">♥</div><b>3 · Rank matches</b><p>First matching rank wins that side</p></div>
+      <div class="stepCard"><div class="stepIcon">🪙</div><b>4 · Get paid</b><p>Andar 1.90× · Bahar 2.00×</p></div>
+    </div>
+    <div class="odds">
+      <div><b>ANDAR</b> wins 51.50% · pays 1.90× · RTP 97.9%</div>
+      <div><b>BAHAR</b> wins 48.50% · pays 2.00× · RTP 97.0%</div>
+      <div><b>FIRST CARD</b> side bet · 5.88% · pays 16× · RTP 94.1%</div>
+      <div><b>QUICK 5</b> side bet · 27.11% · pays 3.5× · RTP 94.9%</div>
+      <p>First card always goes to Andar — that is why Andar wins more often and pays less. Side stake is 25% of your main bet.</p>
+    </div>
+    <button id="closeHelp">CLOSE</button>
+  </div></div>
+</div>
+<script src="src/state.js"></script><script src="ui/layout.js"></script><script src="src/main.js"></script>
+</body></html>
