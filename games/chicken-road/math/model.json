@@ -1,0 +1,40 @@
+{
+ "game": "chicken-road",
+ "lanes": 20,
+ "rtp": 0.97,
+ "formula": "multiplier(n)=floor2(0.97/survive^n); EV of cashing at any lane <= 97%",
+ "difficulties": {
+  "easy": {
+   "survivePerLane": 0.96,
+   "lane1": 1.01,
+   "lane5": 1.18,
+   "lane10": 1.45,
+   "lane20": 2.19,
+   "surviveAll20": 0.442002
+  },
+  "medium": {
+   "survivePerLane": 0.9,
+   "lane1": 1.07,
+   "lane5": 1.64,
+   "lane10": 2.78,
+   "lane20": 7.97,
+   "surviveAll20": 0.121577
+  },
+  "hard": {
+   "survivePerLane": 0.8,
+   "lane1": 1.21,
+   "lane5": 2.96,
+   "lane10": 9.03,
+   "lane20": 84.13,
+   "surviveAll20": 0.011529
+  },
+  "extreme": {
+   "survivePerLane": 0.75,
+   "lane1": 1.29,
+   "lane5": 4.08,
+   "lane10": 17.22,
+   "lane20": 305.87,
+   "surviveAll20": 0.003171
+  }
+ }
+}
