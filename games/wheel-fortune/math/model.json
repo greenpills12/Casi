@@ -1,0 +1,71 @@
+{
+  "game": "wheel-fortune",
+  "authority": "local-demo",
+  "segments": 20,
+  "note": "Segments are equal size on screen but NOT equal chance. Exact category probabilities below; disclosed in help.",
+  "categories": [
+    {
+      "multiplier": 0,
+      "probability": 0.25,
+      "segments": 4
+    },
+    {
+      "multiplier": 0.2,
+      "probability": 0.2,
+      "segments": 3
+    },
+    {
+      "multiplier": 0.5,
+      "probability": 0.2,
+      "segments": 3
+    },
+    {
+      "multiplier": 1,
+      "probability": 0.2,
+      "segments": 3
+    },
+    {
+      "multiplier": 2,
+      "probability": 0.08,
+      "segments": 2
+    },
+    {
+      "multiplier": 3,
+      "probability": 0.04,
+      "segments": 1
+    },
+    {
+      "multiplier": 5,
+      "probability": 0.02,
+      "segments": 1
+    },
+    {
+      "multiplier": 10,
+      "probability": 0.007,
+      "segments": 1
+    },
+    {
+      "multiplier": 25,
+      "probability": 0.002,
+      "segments": 1
+    },
+    {
+      "multiplier": 100,
+      "probability": 0.001,
+      "segments": 1,
+      "label": "JACKPOT"
+    }
+  ],
+  "rtp": "94% exact",
+  "hitFrequency": "75% pay something; 35% pay 1x bet or more",
+  "bets": [
+    10,
+    20,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "notes": "Local demo coins only. Outcomes decided in src/state.js pick()."
+}

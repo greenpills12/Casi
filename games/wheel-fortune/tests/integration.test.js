@@ -1,0 +1,11 @@
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..');let n=0;const ok=(c,m)=>{assert(c,m);n++};
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok(html.includes('https://greenpills12.github.io/Casi/'),'exact home URL');
+ok(!/cinzel/i.test(html+fs.readFileSync(path.join(root,'ui/style.css'),'utf8')),'no Cinzel');
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+walk(root).forEach(f=>ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(f),'no binary '+f));
+const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8'));
+ok(model.rtp==='94% exact','model RTP');
+ok(JSON.parse(fs.readFileSync(path.join(root,'game.json'),'utf8')).id==='wheel-fortune','game id');
+console.log('integration PASS',n,'assertions');

@@ -1,0 +1,10 @@
+'use strict';const assert=require('assert'),S=require('../src/state.js');let n=0;const ok=(v,m)=>{assert(v,m);n++};
+ok(S.createLevel(1).length===50,'level1 bricks');ok(S.createLevel(3).length>20,'level3 bricks');
+ok(S.scoreForBrick(4)===40,'score');ok(S.coinReward(250,50,true)===102,'clear prize');ok(S.coinReward(250,50,false)===2,'lose score coins');ok(S.coinReward(99,0,true)===0,'free no entry prize');
+let ball={x:280,y:300,vx:0,vy:300},paddle={x:235,w:90};S.paddleBounce(ball,paddle);ok(ball.vy<0&&Math.abs(ball.vx)<1,'center bounce');
+ball={x:320,y:300,vx:0,vy:300};S.paddleBounce(ball,paddle);ok(ball.vx>100,'edge angle');
+let bricks=S.createLevel(1),b=bricks[0];ball={x:b.x+b.w/2,y:b.y+b.h+5,vx:0,vy:-300};let ev=S.stepBall(ball,paddle,bricks,.01);ok(ev.some(e=>e.type.startsWith('brick')),'brick collision');
+ball={x:3,y:100,vx:-300,vy:0};ev=S.stepBall(ball,paddle,[],.02);ok(ball.vx>0,'wall bounce');
+ball={x:280,y:360,vx:0,vy:300};ev=S.stepBall(ball,paddle,[],.01);ok(ev.some(e=>e.type==='lost'),'lost ball');
+ok(['wide','multi','laser','life'].includes(S.powerupFor(9)),'powerup type');
+console.log('round PASS',n,'assertions');

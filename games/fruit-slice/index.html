@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Fruit Slice</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <canvas id="gameCanvas" width="918" height="426" aria-label="Fruit Slice game area"></canvas>
+
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"></a>
+  <div id="logoSmall" role="img" aria-label="Fruit Slice"></div>
+  <button id="settingsBtn" class="roundBtn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe9b0" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-0.9 0)"/></svg>
+  </button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play"><span class="infoGlyph carved">i</span></button>
+
+  <div id="hud">
+    <div id="scorePlaque" class="plaque plaqueMed">
+      <span class="plaqueLabel carved">SCORE</span>
+      <span id="scoreVal" class="amount carved gold">0</span>
+    </div>
+    <div id="timerPlaque" class="plaque plaqueSmall">
+      <span class="plaqueLabel carved">TIME</span>
+      <span id="timerVal" class="amount carved gold">60</span>
+    </div>
+    <div id="livesPlaque" class="plaque plaqueMed" aria-label="Lives">
+      <span class="plaqueLabel carved">LIVES</span>
+      <span id="livesRow"><i class="heartIcon"></i><i class="heartIcon"></i><i class="heartIcon"></i></span>
+    </div>
+  </div>
+
+  <div id="banner" hidden><span id="bannerText" class="carved">COMBO x3!</span></div>
+
+  <footer id="controls">
+    <button id="balancePlaque" class="plaque plaqueMed" aria-label="Balance, tap to refill 1000 coins">
+      <span class="plaqueLabel carved">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount carved gold">1,000</span></span>
+      <span id="refillBadge" aria-hidden="true">+</span>
+    </button>
+    <div id="entryPlaque" class="plaque plaqueMed">
+      <span class="plaqueLabel carved">ENTRY</span>
+      <span class="amountRow"><span class="coin"></span><span class="amount carved gold">20</span></span>
+    </div>
+    <div id="bestPlaque" class="plaque plaqueMed">
+      <span class="plaqueLabel carved">BEST</span>
+      <span id="bestVal" class="amount carved gold">0</span>
+    </div>
+    <button id="startBtn" aria-label="Start run, entry 20 coins"><span id="startLabel" class="carved">PLAY</span></button>
+  </footer>
+
+  <div id="startOverlay">
+    <div id="logoBig" role="img" aria-label="Fruit Slice"></div>
+    <div id="startRibbon"><span class="carved">SWIPE TO SLICE — DODGE THE BOMBS!</span></div>
+  </div>
+
+  <div id="overOverlay" hidden>
+    <div id="overCard">
+      <h2 id="overTitle" class="carved">TIME UP!</h2>
+      <div id="overStats">
+        <div class="stat"><span class="statIcon fruit-watermelon"></span><span class="statLabel carved">SCORE</span><span id="overScore" class="amount carved gold">0</span></div>
+        <div class="stat"><span class="statIcon fruit-strawberry"></span><span class="statLabel carved">SLICED</span><span id="overSliced" class="amount carved gold">0</span></div>
+        <div class="stat"><span class="statIcon fruit-golden"></span><span class="statLabel carved">BEST COMBO</span><span id="overCombo" class="amount carved gold">0</span></div>
+      </div>
+      <div id="prizeRow"><span class="coin big"></span><span class="carved">PRIZE</span><span id="prizeVal" class="amount carved gold">0</span></div>
+      <button id="againBtn" class="closeBtn"><span class="carved gold">PLAY AGAIN · 20</span></button>
+    </div>
+  </div>
+
+  <div id="settingsOverlay" hidden>
+    <div id="settingsCard" role="dialog" aria-label="Settings">
+      <h2 class="modalTitle carved">SETTINGS</h2>
+      <div class="settingRow">
+        <span class="settingLabel carved">SOUND</span>
+        <button id="soundToggle" class="toggle on" aria-pressed="true" aria-label="Toggle sound"><span class="toggleKnob"></span><span class="toggleText carved gold">ON</span></button>
+      </div>
+      <button id="settingsClose" class="closeBtn"><span class="carved gold">CLOSE</span></button>
+    </div>
+  </div>
+
+  <div id="helpOverlay" hidden>
+    <div id="helpCard" role="dialog" aria-label="How to play">
+      <h2 id="helpTitle" class="carved">HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon fruit-watermelon"></span><p>Swipe fruit = +10!</p></div>
+        <div class="step"><span class="stepIcon fruit-orange"></span><p>3+ in 1 swipe = COMBO!</p></div>
+        <div class="step"><span class="stepIcon bombIcon"></span><p>Bomb = lose a life!</p></div>
+        <div class="step"><span class="stepIcon fruit-golden"></span><p>Golden = 50 + 5 sec!</p></div>
+      </div>
+      <div id="helpRows">
+        <div class="helpRow"><span class="rowIcon heartIcon"></span><span class="carved">Miss a fruit = lose a life · 3 lives</span></div>
+        <div class="helpRow"><span class="rowIcon coin"></span><span class="carved">Entry 20 · Prize = score ÷ 20 coins</span></div>
+      </div>
+      <p id="helpNote">60-second skill run. Demo coins only, no real money. Tap balance for a free +1,000 refill.</p>
+      <button id="helpClose" class="closeBtn"><span class="carved gold">CLOSE</span></button>
+    </div>
+  </div>
+  <div id="flyLayer" aria-hidden="true"></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

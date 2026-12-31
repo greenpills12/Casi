@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wheel Fortune</title>
+<link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="sparkles"></div>
+  <header>
+    <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"><span class="homeIcon"></span></a>
+    <div id="logo"><span class="l1">WHEEL</span><span class="l2">FORTUNE</span></div>
+    <div id="jackpotPlaque" class="plaque"><small>JACKPOT</small><b id="jackpotAmt">100×</b></div>
+    <button id="soundBtn" class="roundBtn" aria-label="Sound">♪</button>
+    <button id="infoBtn" class="roundBtn" aria-label="How to play">i</button>
+  </header>
+
+  <main>
+    <section id="wheelWrap">
+      <div id="pointer"><span></span></div>
+      <div id="wheel"></div>
+      <div id="hub"><span>★</span></div>
+      <div id="stand"></div>
+    </section>
+
+    <section id="panel">
+      <div id="banner" class="plaque"><span id="bannerText">Spin the wheel, chase the Jackpot!</span></div>
+      <div id="historyWrap" class="plaque"><small>LAST SPINS</small><div id="history"><span class="histEmpty">—</span></div></div>
+      <div class="row">
+        <div class="plaque stat"><small>BALANCE</small><div class="amt"><i class="coin"></i><b id="balance">1,000</b><button id="refillBtn" aria-label="Refill">+</button></div></div>
+        <div class="plaque stat"><small>WIN</small><div class="amt"><i class="coin"></i><b id="win">0</b></div></div>
+      </div>
+      <div class="row">
+        <div class="plaque stat betStat"><small>BET</small>
+          <div class="amt betAmt"><button id="betMinus" class="stepBtn">−</button><b id="bet">50</b><button id="betPlus" class="stepBtn">+</button></div>
+        </div>
+        <button id="spinBtn"><span>SPIN</span></button>
+      </div>
+    </section>
+  </main>
+  <div id="fx"></div>
+
+  <div id="helpModal" class="modal hidden"><div class="card plaque">
+    <h2>HOW TO PLAY</h2>
+    <div class="steps">
+      <div class="step"><div class="stepIcon coinBig"></div><p>Pick your bet</p></div>
+      <div class="step"><div class="stepIcon wheelIcon"></div><p>Spin the wheel</p></div>
+      <div class="step"><div class="stepIcon pointerIcon">▼</div><p>Pointer picks the prize</p></div>
+      <div class="step"><div class="stepIcon starIcon">★</div><p>Jackpot pays 100×!</p></div>
+    </div>
+    <table id="oddsTable"></table>
+    <p class="fine">Segments look equal but chances differ — exact chances above. RTP 94%. Demo coins only.</p>
+    <button id="closeHelp">CLOSE</button>
+  </div></div>
+
+  <div id="winModal" class="modal hidden"><div class="card winCard plaque">
+    <h2 id="winTitle">BIG WIN!</h2>
+    <div class="winAmt"><i class="coin"></i><b id="winAmt">0</b></div>
+    <p id="winSub"></p>
+    <button id="collectBtn">COLLECT</button>
+  </div></div>
+</div>
+<script src="src/state.js"></script>
+<script src="src/main.js"></script>
+</body></html>

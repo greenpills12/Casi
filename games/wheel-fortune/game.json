@@ -1,0 +1,1 @@
+{"category":"Arcade","currencies":["LOCAL_COINS"],"entry":"index.html","id":"wheel-fortune","integration":{"adapter":"integration/adapter.js","extensions":[]},"math":{"authority":"local-demo","model":"math/model.json"},"name":"Wheel Fortune","orientation":"landscape","schemaVersion":"1.0","testMode":true,"version":"1.0.0"}
