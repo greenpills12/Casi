@@ -99,6 +99,14 @@
     frame();
   }
   function fmt(n) { return n.toLocaleString('en-US'); }
+  /* Banner message lives on a shallow SVG arc (Lesson 2: text bent a
+   * little, blended with the ribbon). All messages go through here so
+   * dynamic text keeps the bend instead of wiping the textPath. */
+  function setResult(msg, cls) {
+    $('resultText').textContent = msg;
+    $('result').setAttribute('aria-label', msg);
+    $('result').className = cls || '';
+  }
   function persist() {
     try { localStorage.setItem('casi-craps-pass-line', JSON.stringify({ balance: state.balance })); } catch (e) { /* ignore */ }
   }
@@ -139,12 +147,14 @@
       banner.classList.add('point');
       $('puck').setAttribute('aria-label','Puck on, point is '+state.point);
       $('puck').classList.add('on');
+      $('puckLabel').textContent = 'ON';
       $('rollLabel').textContent = 'ROLL';
     } else {
       banner.textContent = 'COME-OUT ROLL';
       banner.classList.remove('point');
       $('puck').setAttribute('aria-label','Puck off');
       $('puck').classList.remove('on');
+      $('puckLabel').textContent = 'OFF';
       $('rollLabel').textContent = 'ROLL';
     }
     document.querySelectorAll('.num').forEach(function (el) {
@@ -160,10 +170,9 @@
     $('rollBtn').disabled = coord.isRolling() ||
       (state.phase === 'comeout' && state.bet > state.balance);
     if (state.phase === 'comeout' && state.bet > state.balance && !coord.isRolling()) {
-      $('result').textContent = state.balance > 0
+      setResult(state.balance > 0
         ? 'Not enough coins for that bet — lower it.'
-        : 'Out of coins. Tap balance to refill 1,000.';
-      $('result').className = 'bad';
+        : 'Out of coins. Tap balance to refill 1,000.', 'bad');
     }
     if (result) {
       var msg = {
@@ -174,9 +183,8 @@
         'seven-out': 'Seven-out. Pass line loses.',
         'neutral': result.total + ' — no decision. Roll again.',
       }[result.outcome];
-      $('result').textContent = msg;
-      $('result').className = (result.outcome === 'natural' || result.outcome === 'point-win')
-        ? 'good' : (result.settled ? 'bad' : '');
+      setResult(msg, (result.outcome === 'natural' || result.outcome === 'point-win')
+        ? 'good' : (result.settled ? 'bad' : ''));
       var chip = document.createElement('span');
       chip.textContent = result.total;
       if (result.outcome === 'natural' || result.outcome === 'point-win') chip.className = 'win';
@@ -195,8 +203,7 @@
       result = L.roll(state, faces[0], faces[1]);
     } catch (e) {
       coord.finish();
-      $('result').textContent = 'Not enough coins for that bet.';
-      $('result').className = 'bad';
+      setResult('Not enough coins for that bet.', 'bad');
       render();
       return;
     }
@@ -235,8 +242,7 @@
   $('balPill').addEventListener('click', function () {
     if (state.balance === 0 && state.phase === 'comeout') {
       state.balance = 1000;
-      $('result').textContent = 'Refilled 1,000 coins. Place your bet.';
-      $('result').className = '';
+      setResult('Refilled 1,000 coins. Place your bet.', '');
       render();
     }
   });

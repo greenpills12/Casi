@@ -11,6 +11,19 @@
 </head>
 <body>
 <div id="app">
+  <!-- Lesson 1: animated burning effect over the braziers baked into the bg art.
+       #flameLayer is sized like background-size:cover so the flames stay locked
+       onto the bowls at any landscape size. Decorative only. -->
+  <div id="flameLayer" aria-hidden="true">
+    <div class="brazier brazier-left">
+      <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+      <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span>
+    </div>
+    <div class="brazier brazier-right">
+      <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+      <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span>
+    </div>
+  </div>
   <header>
     <button class="round-btn" id="backBtn" aria-label="Back to lobby"></button>
     <div id="titleWrap" role="img" aria-label="Cleopatra Mines">

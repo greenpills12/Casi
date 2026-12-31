@@ -26,7 +26,7 @@
       <div class="num" data-n="4" role="img" aria-label="Point 4"></div><div class="num" data-n="5" role="img" aria-label="Point 5"></div>
       <div class="num" data-n="6" role="img" aria-label="Point 6"></div><div class="num" data-n="8" role="img" aria-label="Point 8"></div>
       <div class="num" data-n="9" role="img" aria-label="Point 9"></div><div class="num" data-n="10" role="img" aria-label="Point 10"></div>
-      <div id="puck" role="img" aria-label="Puck off"></div>
+      <div id="puck" role="img" aria-label="Puck off"><span id="puckLabel" aria-hidden="true">OFF</span></div>
     </div>
     <div id="banner">COME-OUT ROLL</div>
     <div id="diceRow">
@@ -34,7 +34,7 @@
       <div class="die b" id="die2"></div>
     </div>
     <div id="arc" aria-hidden="true"></div>
-    <div id="result">Come-out roll — place your bet, then roll.</div>
+    <div id="result" role="status" aria-label="Come-out roll — place your bet, then roll."><svg id="resultSvg" viewBox="0 0 420 38" aria-hidden="true" focusable="false"><defs><path id="resultArc" d="M14 28 Q210 12 406 28" fill="none"/></defs><text><textPath id="resultText" href="#resultArc" startOffset="50%" text-anchor="middle">Come-out roll — place your bet, then roll.</textPath></text></svg></div>
     <div id="history" aria-label="Roll history"></div>
   </main>
 
@@ -52,7 +52,7 @@
       <button class="step" id="betPlus" aria-label="Raise bet">+</button>
     </div>
     <div class="stat-pill" id="winPill"><b id="winVal">0</b></div>
-    <button id="rollBtn" aria-label="Roll"><span id="rollLabel" class="sr-only">ROLL</span></button>
+    <button id="rollBtn" aria-label="Roll"><span id="rollLabel" aria-hidden="true">ROLL</span></button>
   </footer>
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="How to play">

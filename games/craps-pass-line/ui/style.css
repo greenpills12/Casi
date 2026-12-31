@@ -403,3 +403,95 @@ html.short .die{--d:62px}
   #result.good{animation:none}
   body::before{animation:none}
 }
+
+/* ---------- Lesson 2 design fixes (Ritik, 2026-12-30) ----------
+   Awaiting Ritik's review. Five corrections only:
+   1. Banner text bent a little on a shallow arc, blended cream/gold.
+   2. OFF/ON puck text readable on a dark centre disc.
+   3. Pill text proportionate + playful, pills react to tap and scale.
+   4. ROLL text dark green on gold (contrast ~7.6:1, was ~2.3:1).
+   5. Board art revealed: table fill/border no longer hide the felt. */
+body{font-family:'Baloo 2','Fredoka',ui-rounded,'SF Pro Rounded',
+  'Trebuchet MS','Segoe UI',Verdana,sans-serif}
+
+/* 5. Reveal the beautiful board: the opaque felt fill and heavy
+   border/shadow were covering the generated table art (diamond felt,
+   gold corner flourishes, rail). Keep only a whisper of highlight and
+   a thin gold edge so the art itself is the board. */
+#table{border:1.5px solid rgba(217,168,63,.55);
+  background:radial-gradient(75% 95% at 50% 30%,rgba(255,240,190,.10),transparent 65%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 0 34px rgba(0,0,0,.28),
+    0 6px 18px rgba(0,0,0,.35)}
+
+/* 1. Bent, blended banner text. The message rides a shallow SVG arc
+   (rise ~8px over 420px, following the ribbon) in soft cream-gold
+   with a gentle emboss shadow instead of flat stark white. */
+#result{padding:0}
+#resultSvg{display:block;width:100%;height:38px;overflow:visible}
+#resultText{font-family:'Baloo 2','Fredoka',ui-rounded,'SF Pro Rounded',
+    'Trebuchet MS',sans-serif;
+  font-size:13.5px;font-weight:800;letter-spacing:.2px;fill:#fff3d6;
+  stroke:rgba(2,34,18,.35);stroke-width:.4px;paint-order:stroke;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+#result.good #resultText{fill:#c9ffd2}
+#result.bad #resultText{fill:#ffe3d6}
+
+/* 2. Readable puck: live OFF/ON on a dark glossy centre disc covering
+   the baked split-tone letters. White on near-black is ~17.8:1. */
+#puckLabel{display:flex;align-items:center;justify-content:center;
+  width:34px;height:18px;border-radius:999px;transform:translateY(1px);
+  background:radial-gradient(circle at 35% 30%,#3a4149,#10141a 78%);
+  border:1px solid rgba(255,255,255,.8);color:#fff;
+  font-size:11.5px;font-weight:900;letter-spacing:.8px;line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.8);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.55)}
+#puck.on #puckLabel{border-color:#ffe9a8;
+  background:radial-gradient(circle at 35% 30%,#5a1114,#20060a 78%)}
+
+/* 3. Proportionate, playful pills. Element boxes now match the cutout
+   art aspect (balance 440x176 = 2.5:1) so percentage text positions
+   are true, and the balance pill is exactly 46px tall like the round
+   header buttons — same top edge, same centreline. Text drops from
+   oversize 21px to 16.5px with breathing room either side. */
+#balPill{width:115px;height:46px;
+  transition:transform .12s ease,filter .12s ease}
+#balPill b{left:26%;right:27%;font-size:15.5px;font-weight:800;
+  letter-spacing:.3px;color:#fff3d6}
+#balPill:active{transform:translateY(1px) scale(.97);filter:brightness(1.12)
+  drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.stat-pill{width:124px;height:64px;
+  transition:transform .12s ease,filter .12s ease}
+.stat-pill b{font-size:19px;font-weight:800;color:#fff3d6}
+#betValue{left:30%;right:30%}
+#winVal{left:42%;right:10%}
+#betMinus{left:8px}#betPlus{right:8px}
+.stat-pill .step{transition:transform .12s ease,filter .12s ease}
+.stat-pill .step:active{transform:translateY(-50%) scale(.9);filter:brightness(1.25)}
+#pointLabel{font-family:'Baloo 2','Fredoka',ui-rounded,'SF Pro Rounded',
+  'Trebuchet MS',sans-serif;font-weight:800}
+
+/* 4. Readable ROLL: live dark-green text on a gold inner plate that
+   covers the baked mid-green letters, keeping the gold button and
+   red dice art. #0b3d1e on #f6c453 is ~7.6:1 (baked green ~2.3:1);
+   cream on gold would be ~1.5:1, so dark text is the readable fix. */
+#rollLabel{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+  width:124px;height:32px;display:flex;align-items:center;justify-content:center;
+  border-radius:11px;pointer-events:none;
+  background:linear-gradient(180deg,#ffe9a8 0%,#f6c453 55%,#e8a91c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -2px 3px rgba(122,82,0,.35),inset 0 0 0 1px rgba(122,82,0,.30);
+  font-family:'Baloo 2','Fredoka',ui-rounded,'SF Pro Rounded',
+    'Trebuchet MS',sans-serif;
+  font-size:27px;font-weight:900;letter-spacing:2.5px;color:#0b3d1e;
+  text-shadow:0 1px 0 rgba(255,248,220,.65)}
+
+html.portrait #balPill{width:100px;height:40px}
+html.portrait #balPill b{font-size:14.5px;left:25%;right:24%}
+html.portrait .stat-pill{width:116px;height:60px}
+html.portrait .stat-pill b{font-size:17.5px}
+html.portrait #puckLabel{width:32px;height:17px;font-size:11px}
+html.portrait #result{padding:0}
+html.portrait #resultText{font-size:13px}
+html.portrait #rollLabel{width:112px;height:30px;font-size:24px}
+@media (prefers-reduced-motion:reduce){
+  #balPill,.stat-pill,.stat-pill .step{transition:none}}
