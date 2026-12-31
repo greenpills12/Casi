@@ -43,9 +43,21 @@
     localStorage.setItem(store.bal, String(game.balance));
     localStorage.setItem(store.hist, JSON.stringify(game.history.slice(-200)));
   }
+  function bendBanner() {
+    var t = $('bannerText'), arc = $('bannerArc');
+    if (!t || !arc) return;
+    var w = 200;
+    try { w = t.getComputedTextLength() || w; } catch (e) { /* estimate */ }
+    var span = Math.min(420, w + 64), x0 = 230 - span / 2, x1 = 230 + span / 2;
+    /* quadratic arc: end drop = control drop / 2; target ~9px visible bend */
+    arc.setAttribute('d', 'M' + x0.toFixed(1) + ' 38 Q230 14 ' + x1.toFixed(1) + ' 38');
+  }
   function banner(text, cls) {
-    var b = $('banner'); b.textContent = text;
+    var b = $('banner'), t = $('bannerText');
+    if (t) { t.textContent = text; } else { b.textContent = text; }
+    b.setAttribute('aria-label', text);
     b.className = 'show' + (cls ? ' ' + cls : '');
+    bendBanner();
   }
 
   /* chips */

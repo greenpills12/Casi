@@ -99,13 +99,29 @@
     frame();
   }
   function fmt(n) { return n.toLocaleString('en-US'); }
-  /* Banner message lives on a shallow SVG arc (Lesson 2: text bent a
-   * little, blended with the ribbon). All messages go through here so
-   * dynamic text keeps the bend instead of wiping the textPath. */
+  /* Banner message rides a clearly bent SVG arc (Lesson 2 round 2:
+   * the first arc was too subtle — short messages sat on its flat
+   * centre and looked straight). The arc is refitted to each message:
+   * span = text width + 56, curvature chosen so the text ends drop
+   * ~9px below the centre (never under ~7px), short or long. */
+  function bendResult() {
+    var tp = $('resultText'), arc = $('resultArc');
+    var w = 0;
+    try { w = tp.getComputedTextLength(); } catch (e) { /* fall back below */ }
+    if (!w || !isFinite(w)) w = (tp.textContent || '').length * 7.5;
+    w = Math.max(90, Math.min(336, w));
+    var span = Math.min(392, w + 56);
+    var delta = (w / 2) / span;
+    var diff = Math.min(30, 9 / (2 * delta * delta));
+    var y0 = 44, yc = y0 - diff;
+    arc.setAttribute('d', 'M' + (210 - span / 2).toFixed(1) + ' ' + y0 +
+      ' Q210 ' + yc.toFixed(1) + ' ' + (210 + span / 2).toFixed(1) + ' ' + y0);
+  }
   function setResult(msg, cls) {
     $('resultText').textContent = msg;
     $('result').setAttribute('aria-label', msg);
     $('result').className = cls || '';
+    bendResult();
   }
   function persist() {
     try { localStorage.setItem('casi-craps-pass-line', JSON.stringify({ balance: state.balance })); } catch (e) { /* ignore */ }
@@ -263,6 +279,7 @@
   window.addEventListener('resize', function () { layout(); placePuck(); });
   layout();
   render();
+  bendResult();
   setTimeout(placePuck, 650);
   window.addEventListener('load', placePuck);
 

@@ -15,7 +15,7 @@
     <button class="round-btn asset-btn" id="backBtn" aria-label="Back to lobby"></button>
     <div id="title" role="img" aria-label="Craps Pass Line"></div>
     <div class="spacer"></div>
-    <div id="balPill" role="button" aria-label="Balance. Tap to refill when empty"><b id="balVal">1,000</b></div>
+    <div id="balPill" role="button" aria-label="Balance. Tap to refill when empty"><span class="coin-green" aria-hidden="true"></span><b id="balVal">1,000</b><span class="bal-plus" aria-hidden="true">+</span></div>
     <button class="round-btn asset-btn" id="soundBtn" aria-label="Sound on or off"></button>
     <button class="round-btn asset-btn" id="infoBtn" aria-label="How to play"></button>
   </header>
@@ -34,7 +34,7 @@
       <div class="die b" id="die2"></div>
     </div>
     <div id="arc" aria-hidden="true"></div>
-    <div id="result" role="status" aria-label="Come-out roll — place your bet, then roll."><svg id="resultSvg" viewBox="0 0 420 38" aria-hidden="true" focusable="false"><defs><path id="resultArc" d="M14 28 Q210 12 406 28" fill="none"/></defs><text><textPath id="resultText" href="#resultArc" startOffset="50%" text-anchor="middle">Come-out roll — place your bet, then roll.</textPath></text></svg></div>
+    <div id="result" role="status" aria-label="Come-out roll — place your bet, then roll."><svg id="resultSvg" viewBox="0 0 420 52" aria-hidden="true" focusable="false"><defs><path id="resultArc" d="M24 44 Q210 19 396 44" fill="none"/></defs><text><textPath id="resultText" href="#resultArc" startOffset="50%" text-anchor="middle">Come-out roll — place your bet, then roll.</textPath></text></svg></div>
     <div id="history" aria-label="Roll history"></div>
   </main>
 
@@ -52,7 +52,7 @@
       <button class="step" id="betPlus" aria-label="Raise bet">+</button>
     </div>
     <div class="stat-pill" id="winPill"><b id="winVal">0</b></div>
-    <button id="rollBtn" aria-label="Roll"><span id="rollLabel" aria-hidden="true">ROLL</span></button>
+    <button id="rollBtn" aria-label="Roll"><span class="roll-dice" aria-hidden="true"><span class="roll-die d5"><i></i><i></i><i></i><i></i><i></i></span><span class="roll-die d3"><i></i><i></i><i></i></span></span><span id="rollLabel" aria-hidden="true">ROLL</span></button>
   </footer>
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="How to play">

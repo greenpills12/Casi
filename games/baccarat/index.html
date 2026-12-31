@@ -45,7 +45,7 @@
           <div class="cards" id="bankerCards"></div>
         </div>
       </div>
-      <div id="banner" aria-live="polite"></div>
+      <div id="banner" role="status" aria-label="Place your bets"><svg id="bannerSvg" viewBox="0 0 460 46" aria-hidden="true" focusable="false"><defs><path id="bannerArc" d="M30 38 Q230 14 430 38" fill="none"/></defs><text><textPath id="bannerText" href="#bannerArc" startOffset="50%" text-anchor="middle">Place your bets</textPath></text></svg></div>
       <div id="spots">
         <button class="spot pair" data-spot="playerPair"><span class="spotName">P PAIR</span><span class="spotPay">11 : 1</span><span class="spotAmt"></span></button>
         <button class="spot main player" data-spot="player"><span class="spotName">PLAYER</span><span class="spotPay">1 : 1</span><span class="spotAmt"></span></button>
@@ -68,15 +68,18 @@
     <div id="modalCard">
       <h2>BACCARAT — HOW TO PLAY</h2>
       <div id="modalBody">
-        <p>Bet on <b>PLAYER</b>, <b>BANKER</b> or <b>TIE</b>. Two cards each; closest to 9 wins. Aces = 1, 2–9 face value, 10/J/Q/K = 0. Totals count modulo 10 (7+8 = 5).</p>
-        <p><b>Payouts:</b> Player 1:1 · Banker 1:1 minus 5% commission · Tie 8:1 · Player/Banker Pair (first two cards same rank) 11:1. On a tie, Player and Banker bets push.</p>
-        <p><b>Naturals:</b> a two-card 8 or 9 stands immediately — no third cards.</p>
-        <p><b>Third card — Player:</b> draws on 0–5, stands on 6–7.</p>
-        <p><b>Third card — Banker</b> (by Banker total and Player's third card value):</p>
-        <div id="tableau"></div>
-        <p>If Player stands, Banker draws on 0–5 and stands on 6–7.</p>
-        <p><b>House edge:</b> Banker ≈1.06% · Player ≈1.24% · Tie ≈14.36% · Pairs ≈10.36%. Eight-deck shoe, local/demo coins.</p>
-        <p><b>Roads:</b> Big Road tracks streaks (ties marked on the last circle); Bead Plate records every hand in order. Blue = Player, red = Banker, green = Tie.</p>
+        <div class="steps">
+          <div class="step"><span class="stepNum">1</span><span class="stepIcon chipIcon">25</span><b>Place your bet!</b><small>Player, Banker or Tie</small></div>
+          <div class="step"><span class="stepNum">2</span><span class="stepIcon cardIcon">9<span>♥</span></span><b>Closest to 9 wins!</b><small>10/J/Q/K count as 0</small></div>
+          <div class="step"><span class="stepNum">3</span><span class="stepIcon vsIcon">VS</span><b>8 or 9? Natural!</b><small>No third card</small></div>
+          <div class="step"><span class="stepNum">4</span><span class="stepIcon coinIcon"></span><b>Win &amp; collect!</b><small>Banker pays 1:1 −5%</small></div>
+        </div>
+        <div class="payStrip"><span>PLAYER 1:1</span><span>TIE 8:1</span><span>PAIR 11:1</span></div>
+        <details id="rulesMore"><summary>Third-card rules</summary>
+          <p>Player draws on 0–5, stands on 6–7. If Player stands, Banker draws on 0–5.</p>
+          <div id="tableau"></div>
+          <p class="edgeLine">House edge: Banker ≈1.06% · Player ≈1.24% · Tie ≈14.36%</p>
+        </details>
       </div>
       <button id="modalClose">CLOSE</button>
     </div>

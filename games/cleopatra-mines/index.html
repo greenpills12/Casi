@@ -37,7 +37,11 @@
 
   <main id="stage">
     <section id="leftPanel" class="stone">
-      <button id="playBtn"><span id="playLabel">PLAY!</span></button>
+      <!-- Ritik: "replace the play with multiplier and vice versa" —
+           MULTIPLIER now sits where PLAY was (top of left panel), and
+           PLAY/CASH OUT moved to the right panel where MULTIPLIER was.
+           IDs unchanged, JS behaviour untouched. -->
+      <div id="multStat"><span class="multLabel">MULTIPLIER</span><b id="multVal">x1.00</b></div>
       <div class="ctlLabel">SELECT BET</div>
       <div class="stepper">
         <button class="step-btn minus" id="betMinus" aria-label="Decrease bet"></button>
@@ -64,7 +68,7 @@
     <section id="rightPanel">
       <div class="stone stat"><div class="statLabel">NEXT WIN</div><b id="nextVal">—</b></div>
       <div class="stone stat"><div class="statLabel">FOUND</div><b id="foundVal">0 / 22</b></div>
-      <div class="stone stat"><div class="statLabel">MULTIPLIER</div><b id="multVal">x1.00</b></div>
+      <div class="stone play-wrap"><button id="playBtn"><span id="playLabel">PLAY!</span></button></div>
     </section>
   </main>
   <footer id="infoBar">
@@ -73,20 +77,51 @@
     <span>WIN <b id="infoWin">0</b></span>
   </footer>
 
+  <!-- Lesson 4 + theme purity (Ritik): How to Play must be playful and
+       visual — game icons with a few words, never a nerdy wall of text —
+       and pure gold+purple Egyptian theme like the rest of the game. -->
   <div id="modal" hidden>
     <div id="modalCard" class="stone">
-      <h2>HOW TO PLAY</h2>
+      <h2><span class="how-coin" aria-hidden="true"></span>HOW TO PLAY<span class="how-coin" aria-hidden="true"></span></h2>
       <div id="modalBody">
-        <p>Cleopatra: Mines is played on a 5 x 5 grid, consisting of 25 squares. Behind each square is either a Sphinx Multiplier or a Scarab Mine.</p>
-        <p>Choose your bet and the number of Scarab Mines: 1, 2, 3, 5, 7, 10 or 15. The more mines, the bigger the multipliers.</p>
-        <p>Press PLAY, then uncover squares. Each Sphinx you find increases your prize. You can cash out after any successful pick — the PLAY button becomes CASH OUT with your current prize.</p>
-        <p>If you find a Scarab Mine, you lose your accumulated prize and the game round is over.</p>
-        <p><b>CASH OUT:</b> during a round the PLAY button turns red and shows your current prize. Tap it to collect and end the round.</p>
-        <p><b>REMAINING PICKS:</b> the number of safe Sphinx squares left to find. It counts down with every Sphinx found. When it reaches zero you have the maximum win and it is collected automatically.</p>
-        <p><b>MAXIMUM WIN:</b> the prize for finding every Sphinx on the board.</p>
-        <p><b>NEXT WIN:</b> what your prize becomes if your next pick finds a Sphinx. <b>FOUND:</b> Sphinx found so far, out of the total safe squares.</p>
-        <p><b>PAYOUTS (RTP 94.00%):</b> multiplier × your bet, by mines and pick number. Max picks: 1 mine→24, 2→23, 3→20, 5→15, 7→12, 10→8, 15→5.</p>
-        <div id="payTable"></div>
+        <div class="how-steps">
+          <div class="how-step">
+            <span class="how-num">1</span>
+            <span class="how-icon how-tile-covered" role="img" aria-label="Covered tile"></span>
+            <b>Pick a tile!</b>
+            <small>Tap a golden square</small>
+          </div>
+          <div class="how-step">
+            <span class="how-num">2</span>
+            <span class="how-icon how-tile-sphinx" role="img" aria-label="Sphinx tile"></span>
+            <b>Find the Sphinx!</b>
+            <small>Your win grows</small>
+          </div>
+          <div class="how-step">
+            <span class="how-num">3</span>
+            <span class="how-icon how-tile-mine" role="img" aria-label="Scarab mine tile"></span>
+            <b>Avoid the Scarab!</b>
+            <small>It ends the round</small>
+          </div>
+          <div class="how-step">
+            <span class="how-num">4</span>
+            <span class="how-cashout" role="img" aria-label="Cash out button">CASH OUT</span>
+            <b>Cash out anytime!</b>
+            <small>Keep your coins</small>
+          </div>
+        </div>
+        <div class="how-strip">
+          <span class="how-strip-mine" aria-hidden="true"></span>
+          <span class="how-strip-text">More mines = bigger wins!</span>
+          <span class="how-chips" aria-label="Mine choices: 1, 2, 3, 5, 7, 10 or 15">
+            <i>1</i><i>2</i><i>3</i><i>5</i><i>7</i><i>10</i><i>15</i>
+          </span>
+        </div>
+        <details id="payDetails">
+          <summary><span class="how-coin" aria-hidden="true"></span>Payouts · RTP 94%</summary>
+          <p class="how-pay-note">Multiplier × your bet, by mines and pick. Find every Sphinx for the maximum win — it collects automatically!</p>
+          <div id="payTable"></div>
+        </details>
       </div>
       <button id="modalClose">CLOSE</button>
     </div>

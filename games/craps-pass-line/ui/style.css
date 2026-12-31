@@ -495,3 +495,125 @@ html.portrait #resultText{font-size:13px}
 html.portrait #rollLabel{width:112px;height:30px;font-size:24px}
 @media (prefers-reduced-motion:reduce){
   #balPill,.stat-pill,.stat-pill .step{transition:none}}
+
+/* ---------- Lesson 2 round 2 (Ritik: problem NOT yet solved) ----------
+   1. Banner bend unmistakable: arc refitted per message in main.js
+      (text ends drop ~8.4px short / 9px long, was ~1.2px short).
+   2. Puck rebuilt perfectly symmetrical (baked split-tone art gone).
+   3. ROLL rebuilt rich/glossy; dice fully inside, nothing cut.
+   4. Balance pill rebuilt with Ritik's standard green coin. */
+:root{--coin-green:url("data:image/png;base64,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")}
+
+/* 1. Bent banner: taller ribbon band so the deeper arc breathes.
+   Result box 420x52; arc centre baseline y~29-32, ends y44. */
+#result{top:60px;width:min(440px,94%);min-height:52px;padding:0}
+#resultSvg{height:52px}
+#resultText{font-size:15px;font-weight:900;letter-spacing:.2px}
+
+/* 2. Symmetrical puck: exact 46px circle, concentric gold rim +
+   cream ring + centred gloss (mirror-symmetric about x=50%),
+   OFF deep purple-black / ON glossy magenta, same geometry.
+   Label optically centred: letter-spacing balanced by text-indent. */
+#puck{width:46px;height:46px;top:-26px;border-radius:50%;
+  border:3px solid #d9a83f;background-image:none;
+  background:radial-gradient(circle at 50% 36%,#4a3566 0%,#241536 58%,#12081f 100%);
+  box-shadow:0 5px 10px rgba(0,0,0,.55),
+    inset 0 0 0 2px rgba(255,243,214,.9),
+    inset 0 0 0 5px rgba(217,168,63,.55),
+    inset 0 -7px 10px rgba(0,0,0,.55);
+  transition:left .45s cubic-bezier(.3,1.4,.5,1),background .25s ease}
+#puck::after{content:"";position:absolute;left:22%;right:22%;top:7%;height:30%;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.55),transparent 70%)}
+#puck.on{background-image:none;
+  background:radial-gradient(circle at 50% 36%,#ff7ad9 0%,#d81b8c 55%,#8f0f5c 100%)}
+#puckLabel{width:auto;height:auto;padding:0;border:none;border-radius:0;
+  background:none;box-shadow:none;transform:none;position:relative;z-index:1;
+  color:#fff3d6;font-size:13px;font-weight:900;line-height:1;
+  letter-spacing:.14em;text-indent:.14em;
+  text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.45)}
+
+/* 4. Balance pill rebuilt: exact 46px (header centreline kept),
+   glossy dark-green, gold rim, Ritik's green coin 24px, amount
+   centred in remaining space, gold plus circle. No baked art. */
+#balPill{width:132px;height:46px;padding:0 7px 0 9px;gap:7px;
+  display:flex;align-items:center;border-radius:999px;
+  border:2px solid #d9a83f;background-image:none;
+  background:linear-gradient(180deg,#0e6b3c 0%,#063d22 55%,#032615 100%);
+  box-shadow:0 4px 9px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,240,190,.45),
+    inset 0 0 0 2px rgba(0,0,0,.28),
+    inset 0 -6px 9px rgba(0,0,0,.4)}
+.coin-green{width:24px;height:24px;flex:0 0 auto;border-radius:50%;
+  background-image:var(--coin-green);background-size:contain;
+  background-position:center;background-repeat:no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+#balPill b{position:static;transform:none;flex:1;min-width:0;
+  text-align:center;font-size:15.5px;font-weight:900;letter-spacing:.3px;
+  color:#fff3d6;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.bal-plus{width:26px;height:26px;flex:0 0 auto;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;line-height:1;color:#ffe9a8;
+  background:radial-gradient(circle at 50% 32%,#14532d,#032615 82%);
+  border:1.5px solid rgba(217,168,63,.85);
+  box-shadow:inset 0 1px 0 rgba(255,240,190,.4),0 2px 4px rgba(0,0,0,.45)}
+
+/* 3. ROLL rebuilt rich: layered glossy gold pill, inner ring, top
+   gloss, bottom edge, embossed dark-green text, and two red glossy
+   dice FULLY inside the button (26px dice, >=17px clear top/bottom
+   after rotation, 18px clear left) — nothing cut by any edge. */
+#rollBtn{height:64px;min-width:196px;padding:0 16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border:2.5px solid #8a5c00;border-radius:999px;background-image:none;
+  background:linear-gradient(180deg,#fff3c4 0%,#f6c453 42%,#e8a91c 78%,#c9820e 100%);
+  box-shadow:0 5px 0 #7a5200,0 12px 22px rgba(0,0,0,.5),
+    inset 0 2px 3px rgba(255,255,255,.85),
+    inset 0 -8px 12px rgba(122,82,0,.38)}
+#rollBtn::before{content:"";position:absolute;inset:4px;border-radius:999px;
+  border:1.5px solid rgba(122,82,0,.5);pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,248,220,.7)}
+#rollBtn::after{content:"";position:absolute;left:12%;right:12%;top:5px;height:38%;
+  border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+#rollBtn:active{transform:translateY(3px) scale(.99);
+  box-shadow:0 2px 0 #7a5200,0 8px 16px rgba(0,0,0,.5),
+    inset 0 2px 3px rgba(255,255,255,.85),
+    inset 0 -8px 12px rgba(122,82,0,.38)}
+.roll-dice{position:static;display:flex;gap:5px;flex:0 0 auto;z-index:1}
+.roll-die{position:relative;width:26px;height:26px;border-radius:6px;flex:0 0 auto;
+  background:linear-gradient(145deg,#ff6a5c 0%,#e0161e 48%,#a50d13 100%);
+  border:1.5px solid rgba(122,10,14,.9);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.6),
+    inset 0 -5px 8px rgba(90,0,4,.5),0 3px 6px rgba(90,40,0,.45)}
+.roll-die.d5{transform:rotate(-8deg)}
+.roll-die.d3{transform:rotate(8deg)}
+.roll-die i{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#fff,#f3ead2 70%,#cfc3a4);
+  box-shadow:inset 0 -1px 2px rgba(120,20,20,.4)}
+.roll-die.d5 i:nth-child(1){left:3.5px;top:3.5px}
+.roll-die.d5 i:nth-child(2){right:3.5px;top:3.5px}
+.roll-die.d5 i:nth-child(3){left:50%;top:50%;margin:-2.5px 0 0 -2.5px}
+.roll-die.d5 i:nth-child(4){left:3.5px;bottom:3.5px}
+.roll-die.d5 i:nth-child(5){right:3.5px;bottom:3.5px}
+.roll-die.d3 i:nth-child(1){left:3.5px;top:3.5px}
+.roll-die.d3 i:nth-child(2){left:50%;top:50%;margin:-2.5px 0 0 -2.5px}
+.roll-die.d3 i:nth-child(3){right:3.5px;bottom:3.5px}
+#rollLabel{position:static;transform:none;width:auto;height:auto;padding:0;
+  background:none;box-shadow:none;border-radius:0;z-index:1;
+  font-size:30px;font-weight:900;letter-spacing:2.5px;text-indent:2.5px;
+  color:#0b3d1e;
+  text-shadow:0 1px 0 rgba(255,248,220,.8),0 -1px 1px rgba(90,55,0,.35)}
+
+html.portrait #result{top:76px;padding:0}
+html.portrait #resultText{font-size:14px}
+html.portrait #puck{width:42px;height:42px;top:-28px}
+html.portrait #puckLabel{width:auto;height:auto;font-size:12px}
+html.portrait #balPill{width:118px;height:40px;padding:0 6px 0 8px;gap:6px}
+html.portrait .coin-green{width:22px;height:22px}
+html.portrait #balPill b{font-size:14.5px}
+html.portrait .bal-plus{width:24px;height:24px}
+html.portrait #rollBtn{min-width:192px;height:62px}
+html.portrait #rollLabel{width:auto;height:auto;font-size:27px}
+
+#diceRow{top:58%}
+html.portrait #diceRow{top:44%}
