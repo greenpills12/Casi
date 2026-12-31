@@ -96,7 +96,7 @@ function rotatePrompt(){if(document.getElementById('casi-rotate'))return;
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',rotatePrompt);else rotatePrompt();
 window.__casiSafeFit=fit;})();
 </script>
-</head>
+<script src="../../shared/casi-control.js"></script></head>
 <body><div id="backdrop"></div><video id="bgVideo" muted loop playsinline autoplay preload="auto" aria-hidden="true" disablepictureinpicture></video><div id="wrap"></div><button id="homeBtn" aria-label="Home — back to lobby"></button>
 <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <script src="ui/bg-video-1.js"></script>
@@ -269,6 +269,18 @@ const MULTS=[1,2,3,5,10];
 const state={balance:2430,bet:100,mult:1,win:0,auto:false,turbo:false,sound:true,
   spinning:false,started:false,
   tweak:{spinSpeed:100,payout:100,autoDelay:100}};
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='angry-bulls';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.balance);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.balance=CC.wallet();}return true;};
+if(CC)state.balance=CC.initialBalance(2430);
+let spinCost=0;
 const totalBet=()=>state.bet*state.mult;
 
 let TEX={};
@@ -441,7 +453,10 @@ function build(){
   balText=txt(fmt2(state.balance),26,C.cream);balText.anchor.set(0,0.5);
   balText.position.set(160,45);ui.addChild(balText);
   const balPlus=imgButton(TEX.plusBtn,344,22,48,44);ui.addChild(balPlus);
-  balPlus.on('pointertap',()=>{state.balance+=1000;refresh();sfx.coin(3);});
+  balPlus.on('pointertap',()=>{
+    if(ccRefill()){ccSync();}
+    else{state.balance+=1000;ccSync();}
+    refresh();sfx.coin(3);});
   ui.addChild(sprite(TEX.logo,640,60,330,112));
   soundBtn=imgButton(TEX.soundOn,1052,16,60,54);ui.addChild(soundBtn);
   soundBtn.on('pointertap',()=>{state.sound=!state.sound;
@@ -656,7 +671,8 @@ function doSpin(){
   if(state.spinning||infoOverlay.visible)return;
   const cost=totalBet();
   if(state.balance<cost){showBanner('NOT ENOUGH BALANCE',34);state.auto=false;drawAuto();return;}
-  state.spinning=true;state.balance-=cost;state.win=0;winTarget=0;winShown=0;
+  state.spinning=true;spinCost=cost;state.balance-=cost;ccSync();
+  state.win=0;winTarget=0;winShown=0;
   winText.text='0.00';refresh();clearWinFx();sfx.spin();
   spinBtn.tint=0x8a8a8a;
   const speedMul=(state.turbo?1.9:1)*(state.tweak.spinSpeed/100);
@@ -666,6 +682,15 @@ function doSpin(){
     reel.stopAt=time+(state.turbo?0.4:0.75)+c*(state.turbo?0.1:0.2);
     reel.final=[randomSymbol(),randomSymbol(),randomSymbol()];
   });
+  /* CasiControl win-frequency: resample final grid toward win/lose */
+  const force=ccForce();
+  if(force!==null){
+    const gridTotal=()=>{cells=[];
+      reels.forEach((reel,c)=>reel.final.forEach((sym,row)=>cells.push({col:c,row,sym})));
+      const t=evaluate().total;cells=[];return t;};
+    for(let t=0;t<300&&(gridTotal()>0)!==force;t++)
+      reels.forEach(reel=>{reel.final=[randomSymbol(),randomSymbol(),randomSymbol()];});
+  }
 }
 function updateReels(dt){
   let allDone=true;
@@ -725,13 +750,14 @@ function finishSpin(){
     }
   });
   const {total,wins}=evaluate();
-  const payout=total*totalBet()*(state.tweak.payout/100);
+  const payout=ccAdj(total*spinCost*(state.tweak.payout/100),spinCost);
   state.win=payout;winTarget=payout;
+  ccRecord(spinCost,payout);
   if(payout>0){
-    state.balance+=payout;
+    state.balance+=payout;ccSync();
     highlightWins(wins);
-    coinShower(Math.min(60,12+payout/Math.max(1,totalBet())*4));
-    if(payout>=totalBet()*10){showBanner('BIG WIN!',64,payout);sfx.big();living.forced='monster';living.phaseT=0;if(videoOn){try{bgVideo.currentTime=4.0;videoMooArmed=true;}catch(e){}}setTimeout(()=>{if(living.forced==='monster')living.forced=null;},2400);sfx.moo(true);}
+    coinShower(Math.min(60,12+payout/Math.max(1,spinCost)*4));
+    if(payout>=spinCost*10){showBanner('BIG WIN!',64,payout);sfx.big();living.forced='monster';living.phaseT=0;if(videoOn){try{bgVideo.currentTime=4.0;videoMooArmed=true;}catch(e){}}setTimeout(()=>{if(living.forced==='monster')living.forced=null;},2400);sfx.moo(true);}
     else sfx.win();
   }
   refresh();
