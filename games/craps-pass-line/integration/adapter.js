@@ -8,7 +8,7 @@ function mode() { return 'local-demo'; }
 function exitToLobby(win) {
   var w = win || (typeof window !== 'undefined' ? window : null);
   if (!w || !w.location) throw new Error('no window to navigate');
-  w.location.href = '../../';
+  w.location.href = 'https://greenpills12.github.io/Casi/';
 }
 function requestRound() {
   var err = new Error('no platform round service: local/demo game');

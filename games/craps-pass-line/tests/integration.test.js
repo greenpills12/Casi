@@ -7,7 +7,7 @@ const layout = require('../ui/layout.js');
 assert.strictEqual(adapter.mode(), 'local-demo');
 let nav = null;
 adapter.exitToLobby({ location: { set href(v) { nav = v; } } });
-assert.strictEqual(nav, '../../');
+assert.strictEqual(nav, 'https://greenpills12.github.io/Casi/');
 assert.throws(() => adapter.exitToLobby(null), /no window/);
 // No fake server round: adapter refuses with code unsupported
 adapter.requestRound().then(

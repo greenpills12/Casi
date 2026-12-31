@@ -10,7 +10,7 @@ function ok(c, m) { assert(c, m); n++; }
 ok(adapter.mode() === 'local-demo', 'honest local-demo mode');
 let nav = null;
 adapter.exitToLobby({ location: { set href(v) { nav = v; } } });
-ok(nav === '../../', 'exit to lobby');
+ok(nav === 'https://greenpills12.github.io/Casi/', 'exit to lobby');
 return adapter.requestRound().then(
   () => { throw new Error('requestRound must refuse'); },
   (e) => {

@@ -11,7 +11,7 @@ function ok(c, m) { assert(c, m); n++; }
 ok(adapter.mode() === 'local-demo', 'honest local-demo mode');
 let nav = null;
 adapter.exitToLobby({ location: { set href(v) { nav = v; } } });
-ok(nav === '../../', 'exit to lobby');
+ok(nav === 'https://greenpills12.github.io/Casi/', 'exit to lobby');
 /* shot coordinator guard */
 coord.begin();
 ok(coord.isBusy(), 'busy during shot');
@@ -42,6 +42,6 @@ return adapter.requestRound().then(
     ok(model.saveProbability === 0.72 && model.goalProbability === 0.28, 'math model');
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     ok(html.includes('id="shoot"') && html.includes('id="backBtn"') &&
-       html.includes("../../"), 'bundle has SHOOT + LOBBY back to ../../');
+       html.includes("https://greenpills12.github.io/Casi/"), 'bundle has SHOOT + LOBBY back to https://greenpills12.github.io/Casi/');
     console.log('integration.test.js: ' + n + ' assertions PASS');
   });

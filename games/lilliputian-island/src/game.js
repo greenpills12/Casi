@@ -69,7 +69,80 @@
     $('spinLabel').textContent = inFS ? 'FREE SPIN' : 'SPIN';
     save();
   }
-  function message(t) { $('message').textContent = t; }
+  function message(t) {
+    var el = $('message');
+    el.classList.remove('win');
+    el.removeAttribute('aria-label');
+    el.textContent = t;
+  }
+  // Win banner (presentation only): green coin + amount on one centreline,
+  // identical line wins grouped into icon chips (egg x3, 2 lines) instead
+  // of a duplicated text list. Amounts/counts come straight from res.
+  function winMessage(res) {
+    var el = $('message');
+    var groups = [], seen = {};
+    res.wins.forEach(function (w) {
+      var key = w.symbol + 'x' + w.count;
+      if (!seen[key]) { seen[key] = { symbol: w.symbol, count: w.count, lines: 0 }; groups.push(seen[key]); }
+      seen[key].lines++;
+    });
+    if (res.scatterWin > 0) groups.push({ symbol: 'scatter', count: res.scatterCount, lines: 0 });
+    var plain = (res.inFreeSpins ? 'Ropes \u00d7' + res.multiplier + ' \u2014 ' : '') +
+      'Win ' + fmt(res.totalWin) + (groups.length ? ' \u00b7 ' + groups.map(function (g) {
+        return NAMES[g.symbol] + ' \u00d7' + g.count + (g.lines > 1 ? ' on ' + g.lines + ' lines' : '');
+      }).join(', ') : '');
+    el.classList.add('win');
+    el.setAttribute('aria-label', plain);
+    el.textContent = '';
+    var top = document.createElement('span');
+    top.className = 'winTop'; top.setAttribute('aria-hidden', 'true');
+    if (res.inFreeSpins) {
+      var ropes = document.createElement('span');
+      ropes.className = 'ropesChip'; ropes.textContent = 'ROPES \u00d7' + res.multiplier;
+      top.appendChild(ropes);
+    }
+    var coin = document.createElement('i'); coin.className = 'coinIcon winCoin';
+    var amt = document.createElement('b'); amt.className = 'winAmt';
+    amt.textContent = 'WIN ' + fmt(res.totalWin);
+    top.appendChild(coin); top.appendChild(amt);
+    el.appendChild(top);
+    if (groups.length) {
+      var row = document.createElement('span');
+      row.className = 'winChips'; row.setAttribute('aria-hidden', 'true');
+      groups.slice(0, 3).forEach(function (g) {
+        var chip = document.createElement('span'); chip.className = 'winChip';
+        var sym = document.createElement('i'); sym.className = 'winSym';
+        sym.style.backgroundImage = 'var(--art-sym-' + g.symbol + ')';
+        var txt = document.createElement('span');
+        txt.textContent = '\u00d7' + g.count;
+        chip.appendChild(sym); chip.appendChild(txt);
+        if (g.lines > 1) {
+          var badge = document.createElement('em');
+          badge.textContent = g.lines + ' lines';
+          chip.appendChild(badge);
+        }
+        row.appendChild(chip);
+      });
+      if (groups.length > 3) {
+        var more = document.createElement('span');
+        more.className = 'winChip more'; more.textContent = '+' + (groups.length - 3) + ' more';
+        row.appendChild(more);
+      }
+      el.appendChild(row);
+    }
+  }
+  function popMessage(label, amount) {
+    var el = $('winPop');
+    el.textContent = '';
+    var txt = document.createElement('span'); txt.textContent = label;
+    el.appendChild(txt);
+    if (amount != null) {
+      var coin = document.createElement('i'); coin.className = 'coinIcon popCoin';
+      var amt = document.createElement('span'); amt.textContent = fmt(amount);
+      el.appendChild(coin); el.appendChild(amt);
+    }
+    el.hidden = false;
+  }
 
   function clearWinMarks() {
     cells.flat().forEach(function (c) { c.classList.remove('win', 'dim', 'land'); });
@@ -87,20 +160,16 @@
     }); });
     if (res.freeSpinsAwarded && !res.inFreeSpins) {
       message('Treasure! ' + res.freeSpinsAwarded + ' FREE SPINS — the islanders tie their ropes!');
-      $('winPop').textContent = res.freeSpinsAwarded + ' FREE SPINS';
-      $('winPop').hidden = false;
+      popMessage(res.freeSpinsAwarded + ' FREE SPINS');
       [523, 659, 784, 1046].forEach(function (f, i) {
         setTimeout(function () { beep(f, 0.22, 'triangle', 0.1); }, i * 130); });
     } else if (res.inFreeSpins && res.freeSpinsLeft === 0) {
       message('Free spins over — total win ' + fmt(res.fsTotalWin) + ' coins!');
-      if (res.fsTotalWin > 0) { $('winPop').textContent = 'WIN ' + fmt(res.fsTotalWin); $('winPop').hidden = false; }
+      if (res.fsTotalWin > 0) popMessage('WIN', res.fsTotalWin);
     } else if (anyWin) {
-      var parts = res.wins.map(function (w) { return NAMES[w.symbol] + ' ×' + w.count; });
-      message((res.inFreeSpins ? 'Ropes ×' + res.multiplier + ' — ' : '') +
-        'Win ' + fmt(res.totalWin) + (parts.length ? ' · ' + parts.slice(0, 3).join(', ') : ''));
+      winMessage(res);
       if (res.totalWin >= res.bet * 10) {
-        $('winPop').textContent = 'BIG WIN ' + fmt(res.totalWin);
-        $('winPop').hidden = false;
+        popMessage('BIG WIN', res.totalWin);
       }
       beep(880, 0.18, 'triangle', 0.09); setTimeout(function () { beep(1174, 0.22, 'triangle', 0.09); }, 120);
     } else {

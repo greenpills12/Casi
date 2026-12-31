@@ -17,7 +17,7 @@ const adapter = require('../integration/adapter.js');
 assert.strictEqual(adapter.mode(), 'local-demo');
 let navigated = null;
 adapter.exitToLobby({ location: { set href(v) { navigated = v; } } });
-assert.strictEqual(navigated, '../../');
+assert.strictEqual(navigated, 'https://greenpills12.github.io/Casi/');
 adapter.requestRound().then(
   () => { throw new Error('requestRound must refuse in local-demo mode'); },
   (err) => assert.strictEqual(err.code, 'unsupported'));

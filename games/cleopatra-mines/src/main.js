@@ -65,7 +65,8 @@
   }
   function banner(text, cls) {
     var b = $('banner'); b.textContent = text;
-    b.className = 'show' + (cls ? ' ' + cls : '');
+    b.className = 'show' + (cls ? ' ' + cls : '') +
+      (/\+\d|\d coins/.test(text) ? ' has-coin' : '');
   }
   function hideBanner() { $('banner').className = ''; }
 

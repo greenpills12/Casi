@@ -34,7 +34,7 @@
       <div class="die b" id="die2"></div>
     </div>
     <div id="arc" aria-hidden="true"></div>
-    <div id="result" role="status" aria-label="Come-out roll — place your bet, then roll."><svg id="resultSvg" viewBox="0 0 420 52" aria-hidden="true" focusable="false"><defs><path id="resultArc" d="M24 44 Q210 19 396 44" fill="none"/></defs><text><textPath id="resultText" href="#resultArc" startOffset="50%" text-anchor="middle">Come-out roll — place your bet, then roll.</textPath></text></svg></div>
+    <div id="result" role="status" aria-label="Come-out roll — place your bet, then roll."><span id="resultCoin" class="coin-green" aria-hidden="true" hidden></span><svg id="resultSvg" viewBox="0 0 420 52" aria-hidden="true" focusable="false"><defs><path id="resultArc" d="M24 44 Q210 19 396 44" fill="none"/></defs><text><textPath id="resultText" href="#resultArc" startOffset="50%" text-anchor="middle">Come-out roll — place your bet, then roll.</textPath></text></svg></div>
     <div id="history" aria-label="Roll history"></div>
   </main>
 
@@ -57,10 +57,25 @@
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="How to play">
   <div class="card">
-    <h2>How to play — Pass Line</h2>
-    <p><b>Come-out roll:</b> 7 or 11 is a natural — you win 1:1. Rolling 2, 3 or 12 is craps — you lose. Any other total (4, 5, 6, 8, 9, 10) becomes the <b>point</b> and the puck flips ON.</p>
-    <p><b>Point phase:</b> keep rolling. Roll the point again to win 1:1. Roll a 7 first and you seven-out and lose. Every other total just rolls again — your bet stays on the line, no extra charge.</p>
-    <p>Pass line is the classic craps bet: it wins 244 of 495 decisions (49.29%), a house edge of about 1.41%. This is a local demo game with pretend coins — dice are rolled on your device.</p>
+    <h2><span class="coin-green" aria-hidden="true"></span>HOW TO PLAY<span class="coin-green" aria-hidden="true"></span></h2>
+    <div class="how-steps">
+      <div class="how-step"><span class="how-num">1</span>
+        <span class="how-icons"><span class="hdie hd3" aria-hidden="true"><i></i><i></i><i></i></span><span class="hdie hd4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        <b>Roll the dice!</b><small>7 or 11 wins!</small></div>
+      <div class="how-step"><span class="how-num">2</span>
+        <span class="how-icons"><span class="hdie hd1" aria-hidden="true"><i></i></span><span class="hdie hd1" aria-hidden="true"><i></i></span></span>
+        <b>2, 3 or 12</b><small>Craps — you lose</small></div>
+      <div class="how-step"><span class="how-num">3</span>
+        <span class="how-icons"><span class="how-puck" aria-hidden="true">ON</span><span class="how-point" aria-hidden="true">8</span></span>
+        <b>Any other total</b><small>That's your POINT!</small></div>
+      <div class="how-step"><span class="how-num">4</span>
+        <span class="how-icons"><span class="hdie hd4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hdie hd4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        <b>Roll it again!</b><small>7 first? You lose</small></div>
+    </div>
+    <div class="how-strip"><span class="coin-green" aria-hidden="true"></span>
+      <span class="how-strip-text">Wins pay 1:1 · Points</span>
+      <span class="how-chips" aria-label="Point numbers: 4, 5, 6, 8, 9 or 10"><i>4</i><i>5</i><i>6</i><i>8</i><i>9</i><i>10</i></span>
+    </div>
     <button id="closeBtn">GOT IT</button>
   </div>
 </div>

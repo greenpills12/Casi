@@ -473,3 +473,54 @@ html:not(.portrait) #banner{top:auto;bottom:calc(100% + 6px);
 @media (max-height:400px){
   html:not(.portrait) #leftStats{padding-bottom:12px}
 }
+
+/* Responsive pass (visual inspection 918x426 + 800x360):
+   1. Info pill bottom border was flush with / clipped by the viewport
+      edge at both sizes — give it 6px clear below (stage flexes).
+   2. At 800x360 the How to Play CLOSE was clipped below the card fold.
+      Compact the modal in the <=400px tier only; 918x426 unchanged. */
+html:not(.portrait) #infoBar{margin-bottom:6px}
+@media (max-height:400px){
+  html:not(.portrait) #modal{padding:8px}
+  html.short:not(.portrait) #modalCard{padding:4px 10px 7px}
+  html.short:not(.portrait) #modalCard h2{font-size:19px;margin-bottom:6px}
+  html:not(.portrait) .how-coin{width:18px;height:18px}
+  html.short:not(.portrait) .how-step{padding:8px 6px 6px}
+  html.short:not(.portrait) .how-icon{width:40px;height:40px;margin-bottom:4px}
+  html.short:not(.portrait) .how-cashout{height:32px;margin:5px auto 8px;font-size:12.5px}
+  html:not(.portrait) .how-step b{font-size:13.5px}
+  html:not(.portrait) .how-step small{font-size:11px}
+  html.short:not(.portrait) .how-strip{margin-top:7px;padding:5px 10px;gap:8px}
+  html:not(.portrait) .how-strip-mine{width:24px;height:24px}
+  html:not(.portrait) .how-strip-text{font-size:13.5px}
+  html:not(.portrait) .how-chips i{min-width:22px;height:22px;font-size:12px}
+  html.short:not(.portrait) #payDetails{margin-top:6px}
+  html:not(.portrait) #payDetails summary{padding:5px 16px 5px 10px;font-size:13px}
+  html.short:not(.portrait) #modalClose{margin-top:7px;height:38px;font-size:15px}
+}
+
+/* Win/message banner audit: banner was theme-pure purple+gold but
+   amounts had no coin icon and the pill read a little flat. Glossy
+   highlight + gold win glow + Ritik's green coin before any amount.
+   Presentation only; message text/logic unchanged. */
+#banner{background:linear-gradient(180deg,#5b2ea6 0%,#34105e 52%,#220c4e 100%);
+  box-shadow:inset 0 1px 0 rgba(255,233,168,.65),inset 0 -7px 12px rgba(0,0,0,.4),
+    0 4px 12px rgba(0,0,0,.6)}
+#banner.win{box-shadow:inset 0 1px 0 rgba(255,233,168,.8),inset 0 -7px 12px rgba(0,0,0,.4),
+    0 0 18px rgba(255,201,60,.55),0 4px 12px rgba(0,0,0,.6)}
+#banner.has-coin::before{content:"";display:inline-block;width:19px;height:19px;
+  margin-right:7px;vertical-align:-4px;border-radius:50%;
+  background:var(--coin-green) center/contain no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+
+/* Banner shrink-to-fit bug (seen in play screenshot): left:50% capped
+   the pill at half the board width, wrapping "+10 — cash out or pick
+   again" into a tall 3-line oval kissing the top edge. Size to content,
+   capped inside the empty header centre; CASH OUT text was tight
+   against the button gems — smaller, breathing room both sides. */
+html:not(.portrait) #banner{width:max-content;max-width:min(400px,92vw)}
+html:not(.portrait) #playBtn.cashout{font-size:13.5px;letter-spacing:.2px;
+  padding-left:calc(14px + .2px)}
+@media (max-height:400px){
+  html:not(.portrait) #playBtn.cashout{font-size:12.5px}
+}

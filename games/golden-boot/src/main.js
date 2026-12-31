@@ -88,7 +88,7 @@
   function pop(text, bad) {
     var el = $('resultPop');
     el.textContent = text;
-    el.className = bad ? 'bad' : '';
+    el.className = (bad ? 'bad' : '') + (text.indexOf('$') >= 0 ? ' coin' : '');
     void el.offsetWidth;
     el.classList.add('show');
   }
@@ -222,7 +222,7 @@
     b.addEventListener('click', function () { show(b.dataset.close, false); });
   });
   $('menuBtn').addEventListener('click', function () { show('menu', true); });
-  $('backBtn').addEventListener('click', function () { if (history.length > 1) history.back(); else location.href = '../../'; });
+  $('backBtn').addEventListener('click', function () { location.href = 'https://greenpills12.github.io/Casi/'; });
   $('rulesBtn').addEventListener('click', function () { show('menu', false); show('rules', true); });
   function applyOpts() {
     $('optMute').checked = opts.mute; $('optSound').checked = opts.sound;

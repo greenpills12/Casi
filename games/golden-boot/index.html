@@ -59,15 +59,17 @@
     <div class="panel">
       <img class="panelLogo" alt="Golden Boot">
       <button class="closeX" data-close="intro">X</button>
-      <ul>
-        <li>Click &amp; hold to aim at a quadrant with different payouts and chances. Gold offers higher payouts with lower chances to score, while purple offers lower payouts with higher chances.</li>
-        <li>Release to shoot and place your bet.</li>
-        <li>Continue with Heat Check to increase expected returns, or cash out any time.</li>
-        <li>Choosing a quadrant sets the payout and probability, involves no element of skill, and outcomes are determined by a random number generator; the aim/release action is for bet selection only.</li>
-      </ul>
-      <div class="goooal">Goooooal!</div>
-      <label class="dontShow"><input type="checkbox" id="dontShow"> Do not show again</label>
+      <div class="steps">
+        <div class="step"><span class="stepNo">1</span><span class="stepIcon ballIcon"></span><b>Hold the ball<br>to aim!</b></div>
+        <div class="step"><span class="stepNo">2</span><span class="stepIcon quadIcon"><i class="g"></i><i class="p"></i><i class="p"></i><i class="g"></i></span><b>Gold = bigger win<br>Purple = safer</b></div>
+        <div class="step"><span class="stepNo">3</span><span class="stepIcon flameIcon"></span><b>Release to<br>shoot &amp; bet!</b></div>
+        <div class="step"><span class="stepNo">4</span><span class="stepIcon cashIcon">CASH<br>OUT</span><b>Heat Check again<br>or cash out!</b></div>
+      </div>
+      <div class="luckNote">Pure luck &mdash; the RNG decides. Your aim picks the bet. <span class="goooal">Goooooal!</span></div>
+      <div class="introFoot">
+        <label class="dontShow"><input type="checkbox" id="dontShow"> Do not show again</label>
       <button id="playGameBtn" class="bigBtn">PLAY GAME</button>
+      </div>
     </div>
   </div>
 

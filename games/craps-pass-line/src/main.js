@@ -110,6 +110,11 @@
     try { w = tp.getComputedTextLength(); } catch (e) { /* fall back below */ }
     if (!w || !isFinite(w)) w = (tp.textContent || '').length * 7.5;
     w = Math.max(90, Math.min(336, w));
+    var coin = $('resultCoin');
+    if (coin && !coin.hidden) {
+      var scale = ($('resultSvg').clientHeight || 52) / 52;
+      coin.style.left = Math.max(14, 220 - (w * scale) / 2 - 29) + 'px';
+    }
     var span = Math.min(392, w + 56);
     var delta = (w / 2) / span;
     var diff = Math.min(30, 9 / (2 * delta * delta));
@@ -119,6 +124,7 @@
   }
   function setResult(msg, cls) {
     $('resultText').textContent = msg;
+    $('resultCoin').hidden = !(/win|Refilled/i.test(msg) && /\d/.test(msg));
     $('result').setAttribute('aria-label', msg);
     $('result').className = cls || '';
     bendResult();
@@ -194,10 +200,10 @@
       var msg = {
         'natural': 'Natural ' + result.total + '! You win ' + fmt(result.win) + '.',
         'craps': 'Craps ' + result.total + '. Pass line loses.',
-        'point-set': result.total + ' — point is ' + result.total + '. Roll it again to win.',
+        'point-set': 'Point is ' + result.total + ' — roll it again to win!',
         'point-win': 'Point made! ' + result.total + ' wins ' + fmt(result.win) + '.',
         'seven-out': 'Seven-out. Pass line loses.',
-        'neutral': result.total + ' — no decision. Roll again.',
+        'neutral': result.total + ' — roll again!',
       }[result.outcome];
       setResult(msg, (result.outcome === 'natural' || result.outcome === 'point-win')
         ? 'good' : (result.settled ? 'bad' : ''));
