@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Limbo</title>
+<link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="bg"></div><div id="particles" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"></a>
+  <div id="logo" aria-label="Limbo"><span>LIMBO</span></div>
+  <div id="history" aria-label="Recent results"></div>
+  <button id="soundBtn" class="roundBtn" aria-label="Sound on or off">♪</button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play">i</button>
+
+  <section id="leftCol">
+    <button id="balancePlaque" class="plaque" aria-label="Balance, tap to refill">
+      <span class="label">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount gold">1,000</span><span id="refillBadge">+</span></span>
+    </button>
+    <div class="plaque control">
+      <span class="label">BET</span>
+      <span class="stepRow"><button id="betMinus" class="stepBtn" aria-label="Bet down">−</button>
+      <span class="amountRow"><span class="coin small"></span><span id="betVal" class="amount">20</span></span>
+      <button id="betPlus" class="stepBtn" aria-label="Bet up">+</button></span>
+    </div>
+    <div class="plaque control">
+      <span class="label pink">TARGET</span>
+      <span class="stepRow"><button id="targetMinus" class="stepBtn" aria-label="Target down">−</button>
+      <span id="targetVal" class="amount pink">2.00×</span>
+      <button id="targetPlus" class="stepBtn" aria-label="Target up">+</button></span>
+    </div>
+    <div id="presets" aria-label="Target presets">
+      <button data-target="1.5">1.5×</button><button data-target="2" class="on">2×</button><button data-target="3">3×</button><button data-target="5">5×</button><button data-target="10">10×</button>
+    </div>
+  </section>
+
+  <section id="centerCol">
+    <div id="resultPlaque" class="plaque big">
+      <span class="label cyan">RESULT</span>
+      <div id="resultVal">?.??×</div>
+      <div id="message">Pick your target, then ROLL!</div>
+    </div>
+    <div id="barWrap" aria-hidden="true">
+      <div id="barTrack"><div id="barFill"></div><div id="targetMark"><span id="targetMarkVal">2.00×</span></div><div id="resultMark"></div></div>
+      <div id="barScale"><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span>100×</span></div>
+    </div>
+    <div id="statsRow">
+      <div class="stat"><span class="label">WIN CHANCE</span><span id="chanceVal" class="statVal cyan">48.50%</span></div>
+      <div class="stat"><span class="label">PAYOUT</span><span class="amountRow"><span class="coin small"></span><span id="payoutVal" class="statVal gold">40</span></span></div>
+      <div class="stat"><span class="label">WIN</span><span class="amountRow"><span class="coin small"></span><span id="winVal" class="statVal gold">0</span></span></div>
+    </div>
+  </section>
+
+  <section id="rightCol">
+    <button id="rollBtn" aria-label="Roll"><span>ROLL</span></button>
+    <button id="autoBtn" class="pillBtn">AUTO <b>OFF</b></button>
+    <button id="turboBtn" class="pillBtn">TURBO <b>OFF</b></button>
+    <div id="edgeNote">RTP 97% · EDGE 3%</div>
+  </section>
+
+  <div id="winBanner" hidden><span class="coin big"></span><span id="winBannerText">WIN 40</span></div>
+  <div id="coinLayer" aria-hidden="true"></div>
+
+  <div id="helpModal" hidden role="dialog" aria-label="How to play">
+    <div id="helpCard" class="plaque">
+      <h2>HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon targetIcon">◎</span><b>1. Pick target</b><small>Higher = bigger payout</small></div>
+        <div class="step"><span class="stepIcon rollIcon">ROLL</span><b>2. Roll</b><small>Result multiplier flies</small></div>
+        <div class="step"><span class="stepIcon winIcon">≥</span><b>3. Reach it!</b><small>Result ≥ target wins</small></div>
+        <div class="step"><span class="stepIcon coinIcon"></span><b>4. Get paid</b><small>Bet × target</small></div>
+      </div>
+      <div id="helpMath">Win chance = 97% ÷ target &nbsp;·&nbsp; RTP 97% &nbsp;·&nbsp; House edge 3% &nbsp;·&nbsp; Max result 1,000×</div>
+      <button id="closeHelp">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script><script src="integration/adapter.js"></script><script src="integration/events.js"></script>
+<script src="src/game.js"></script><script src="src/main.js"></script><script src="ui/layout.js"></script>
+</body></html>

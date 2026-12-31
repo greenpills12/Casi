@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hi-Lo Cards</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="sparkles"></div>
+
+  <header>
+    <button id="homeBtn" class="medallion" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>
+    </button>
+    <img id="logo" alt="Hi-Lo Cards">
+    <div class="headRight">
+      <button id="soundBtn" class="medallion" aria-label="Sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8c1.6 1.2 1.6 6.8 0 8M18.5 5.5c3 2.6 3 10.4 0 13" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="infoBtn" class="medallion" aria-label="How to play"><span class="infoI">i</span></button>
+    </div>
+  </header>
+
+  <section id="leftPanel">
+    <div class="plaque" id="balancePlaque">
+      <div class="plabel">BALANCE</div>
+      <div class="pvalue"><i class="coin"></i><span id="balanceVal">1,000</span><button id="refillBtn" aria-label="Refill">+</button></div>
+    </div>
+    <div class="plaque" id="betPlaque">
+      <div class="plabel">BET</div>
+      <div class="betRow">
+        <button id="betMinus" class="stepper" aria-label="Bet down">−</button>
+        <span id="betVal">50</span>
+        <button id="betPlus" class="stepper" aria-label="Bet up">+</button>
+      </div>
+    </div>
+    <div class="plaque" id="multPlaque">
+      <div class="plabel">MULTIPLIER</div>
+      <div id="multVal">x1.00</div>
+      <div id="streakVal">STREAK 0</div>
+    </div>
+    <button id="dealBtn" class="bigBtn gold">DEAL</button>
+  </section>
+
+  <section id="table">
+    <div class="cardSlot">
+      <div class="slotLabel">CURRENT</div>
+      <div id="currentCard" class="card back"></div>
+    </div>
+    <div id="vsBadge"><span>?</span></div>
+    <div class="cardSlot">
+      <div class="slotLabel">NEXT CARD</div>
+      <div id="nextCard" class="card back"></div>
+    </div>
+    <div id="equalNote">Equal rank = PUSH</div>
+    <div id="deckNote">52 cards in deck</div>
+    <div id="history"></div>
+  </section>
+
+  <section id="rightPanel">
+    <button id="higherBtn" class="guessBtn higher" disabled>
+      <span class="gTitle">▲ HIGHER</span>
+      <span class="gOdds" id="higherOdds">—</span>
+    </button>
+    <button id="lowerBtn" class="guessBtn lower" disabled>
+      <span class="gTitle">▼ LOWER</span>
+      <span class="gOdds" id="lowerOdds">—</span>
+    </button>
+    <button id="skipBtn" class="bigBtn purple" disabled>SKIP CARD · <span id="skipsVal">3</span></button>
+    <button id="cashBtn" class="bigBtn magenta" disabled>
+      CASH OUT <i class="coin"></i><span id="potVal">0</span>
+    </button>
+  </section>
+
+  <div id="banner">Place your bet and DEAL!</div>
+
+  <div id="winOverlay" hidden>
+    <div id="winCard">
+      <div id="winTitle">CASHED OUT!</div>
+      <div id="winAmount"><i class="coin big"></i><span id="winVal">0</span></div>
+      <div id="winSub"></div>
+      <button id="winClose" class="bigBtn gold">PLAY AGAIN</button>
+    </div>
+  </div>
+  <div id="coinLayer"></div>
+
+  <div id="helpModal" class="modal" hidden>
+    <div class="modalCard">
+      <h2>HOW TO PLAY</h2>
+      <div class="steps">
+        <div class="step"><div class="stepIcon miniCard red">7♥</div><b>1 · See the card</b><span>One card shows</span></div>
+        <div class="step"><div class="stepIcon arrows">▲▼</div><b>2 · Hi or Lo?</b><span>Guess the next card</span></div>
+        <div class="step"><div class="stepIcon mult">x2.5</div><b>3 · Grow it</b><span>Every win grows your multiplier</span></div>
+        <div class="step"><div class="stepIcon cash"><i class="coin"></i></div><b>4 · Cash out</b><span>Anytime — or risk it!</span></div>
+      </div>
+      <div class="helpNotes">
+        <span>Ace is HIGH · Equal rank = PUSH</span>
+        <span>Odds on buttons are exact from the remaining deck</span>
+        <span>3 skips per round · Max multiplier x1000</span>
+        <span>RTP 97% per guess (3% house edge)</span>
+      </div>
+      <button class="bigBtn magenta closeBtn" data-close="helpModal">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal" hidden>
+    <div class="modalCard small">
+      <h2>SETTINGS</h2>
+      <div class="setRow"><span>Sound</span><button id="soundToggle" class="toggle on">ON</button></div>
+      <button class="bigBtn gold closeBtn" data-close="settingsModal">DONE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="src/game.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="src/main.js"></script>
+<script src="ui/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+ "game": "limbo",
+ "type": "target-multiplier crash/arcade",
+ "formula": "result = min(1000, floor(100 * 0.97/(1-U))/100), U uniform [0,1)",
+ "winRule": "win if result >= chosen target; gross payout = bet x target",
+ "targetRange": [
+  1.01,
+  100
+ ],
+ "maxResult": 1000,
+ "winChance": "0.97 / target (before cent flooring)",
+ "rtpPercent": 97,
+ "houseEdgePercent": 3,
+ "note": "Flooring result to 2 decimals and capping at 1000x shave a tiny extra amount below 97% at extreme targets; payout is rounded to cents.",
+ "examples": [
+  {
+   "target": 1.5,
+   "winChancePercent": 64.67
+  },
+  {
+   "target": 2,
+   "winChancePercent": 48.5
+  },
+  {
+   "target": 5,
+   "winChancePercent": 19.4
+  },
+  {
+   "target": 10,
+   "winChancePercent": 9.7
+  },
+  {
+   "target": 100,
+   "winChancePercent": 0.97
+  }
+ ]
+}

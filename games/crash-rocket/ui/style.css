@@ -1,0 +1,229 @@
+/* Crash Rocket — deep-space neon theme. Art vars come from ui/assets.css
+   (parallel art pass); rich gradient fallbacks keep the game whole if a
+   var is absent. Plaques/buttons: clear interiors, text optically centred
+   in the safe area with breathing room on every side. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#07031f}
+body{font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;color:#fff7e0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:active{transform:scale(.96)}
+button:disabled{cursor:default;filter:grayscale(.55) brightness(.75)}
+button:disabled:active{transform:none}
+[hidden]{display:none!important}
+
+#bg{position:fixed;inset:0;
+  background-image:var(--bg,radial-gradient(120% 130% at 30% 0%,#3b1470 0%,#1a0b45 45%,#07031f 100%));
+  background-size:cover;background-position:center}
+#stage{position:absolute;left:50%;top:50%;width:918px;height:426px;
+  transform:translate(-50%,-50%);transform-origin:center}
+
+/* ---------- header ---------- */
+.roundBtn{position:absolute;width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background-image:var(--plaque,radial-gradient(circle at 35% 28%,#7b4dff,#2a1160 72%));
+  background-size:100% 100%;
+  box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,205,80,.65)}
+#homeBtn{left:12px;top:8px;text-decoration:none}
+.homeIcon{width:40px;height:40px;display:block;
+  background-image:var(--home,none);background-size:contain;
+  background-repeat:no-repeat;background-position:center}
+#logo{position:absolute;left:74px;top:4px;width:308px;height:62px;
+  background-image:var(--logo,none);background-size:contain;
+  background-repeat:no-repeat;background-position:left center;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+#soundBtn{right:66px;top:12px;width:46px;height:46px}
+#infoBtn{right:12px;top:12px;width:46px;height:46px}
+.glyph{font-family:'Bungee',cursive;font-size:22px;color:#ffe9a8;
+  text-shadow:0 2px 0 #7a2d00,0 0 12px rgba(255,170,0,.8);line-height:1}
+#soundBtn.off .glyph{opacity:.4;text-decoration:line-through}
+
+/* history pills */
+#history{position:absolute;left:390px;top:16px;width:398px;height:38px;
+  display:flex;gap:6px;align-items:center;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.histPill{flex:0 0 auto;min-width:56px;height:30px;padding:0 10px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bungee',cursive;font-size:13px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.7);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.45)}
+.histLow{background:linear-gradient(180deg,#ff7a6b,#c81e3a)}
+.histMid{background:linear-gradient(180deg,#ffb84d,#e06a00)}
+.histHigh{background:linear-gradient(180deg,#4fe38a,#0d8a4c)}
+.histMega{background:linear-gradient(180deg,#c77dff,#6d28c9)}
+.histEmpty{font-weight:700;font-size:14px;color:#cdbcf5;letter-spacing:.4px;
+  text-shadow:0 2px 6px rgba(0,0,0,.8)}
+
+/* ---------- flight panel ---------- */
+#flightPanel{position:absolute;left:12px;top:70px;width:640px;height:344px;
+  border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(24,8,66,.42),rgba(8,2,34,.58));
+  box-shadow:inset 0 0 0 3px rgba(255,205,80,.55),inset 0 0 60px rgba(90,40,220,.35),
+    0 10px 30px rgba(0,0,0,.5)}
+#stars{position:absolute;inset:0}
+.star{position:absolute;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px 1px rgba(190,220,255,.9);animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+#planet{position:absolute;right:16px;top:12px;width:104px;height:104px;opacity:.95;
+  background-image:var(--planet,none);background-size:contain;
+  background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#curve{position:absolute;inset:0;width:640px;height:344px}
+#medallion{position:absolute;left:16px;top:14px;width:80px;height:80px;
+  background-image:var(--medallion,none);background-size:contain;
+  background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.55))}
+#medallion::after{content:'';position:absolute;left:50%;top:50%;width:52px;height:52px;
+  transform:translate(-50%,-50%);
+  background-image:var(--star,none);background-size:contain;
+  background-repeat:no-repeat;background-position:center}
+#multWrap{position:absolute;left:50%;top:18px;transform:translateX(-50%);
+  text-align:center;pointer-events:none;z-index:5}
+#multVal{font-family:'Bungee',cursive;font-size:64px;line-height:1.02;color:#fff3c4;
+  letter-spacing:1px;
+  text-shadow:0 3px 0 #b25b00,0 6px 0 rgba(90,30,0,.55),0 0 26px rgba(255,180,0,.75),0 10px 22px rgba(0,0,0,.6)}
+#multVal.hot{color:#b6ffd2;text-shadow:0 3px 0 #04663a,0 6px 0 rgba(0,60,35,.55),0 0 26px rgba(0,255,150,.7),0 10px 22px rgba(0,0,0,.6)}
+#multVal.boom{color:#ffb3a7;text-shadow:0 3px 0 #8f1400,0 6px 0 rgba(80,10,0,.55),0 0 26px rgba(255,70,0,.8),0 10px 22px rgba(0,0,0,.6)}
+#multSub{font-weight:800;font-size:17px;color:#e6dcff;letter-spacing:.4px;
+  text-shadow:0 2px 6px rgba(0,0,0,.85)}
+#rocket{position:absolute;width:118px;height:118px;z-index:4;pointer-events:none;
+  background-image:var(--rocket,none);background-size:contain;
+  background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));will-change:left,top,transform}
+#flame{position:absolute;left:50%;bottom:-4px;width:34px;height:52px;
+  transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(50% 60% at 50% 22%,#fff7c0 0%,#ffd23e 34%,#ff7b00 68%,rgba(255,60,0,0) 100%);
+  opacity:0;filter:blur(1px)}
+#rocket.flying #flame{opacity:0;/* rocket art has a baked flame */animation:flicker .12s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:translateX(-50%) scaleY(.82) scaleX(1.06)}
+  to{transform:translateX(-50%) scaleY(1.18) scaleX(.92)}}
+#explosion{position:absolute;width:190px;height:190px;z-index:4;pointer-events:none;
+  background-image:var(--explosion,radial-gradient(circle,#fff3a0 0%,#ffb300 34%,#ff5500 58%,rgba(255,40,0,0) 74%));
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  animation:boomPop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes boomPop{from{transform:scale(.3);opacity:0}55%{opacity:1}to{transform:scale(1.12);opacity:1}}
+#banner{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) rotate(-1.2deg);
+  z-index:7;padding:7px 26px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,#8a3ffc,#4c1d95);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.4),inset 0 -4px 7px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.5)}
+#bannerText{font-family:'Bungee',cursive;font-size:19px;color:#fff3c4;
+  text-shadow:0 2px 0 rgba(70,20,0,.7),0 0 14px rgba(255,180,0,.6)}
+#winCard{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%) rotate(-1.5deg);
+  z-index:8;text-align:center;padding:24px 54px 20px;border-radius:24px;
+  background-image:var(--plaque,linear-gradient(180deg,#5b21b6,#2a1160));
+  background-size:100% 100%;
+  box-shadow:0 14px 36px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,205,80,.6);
+  animation:winPop .45s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes winPop{from{transform:translate(-50%,-50%) scale(.5) rotate(3deg);opacity:0}
+  to{transform:translate(-50%,-50%) scale(1) rotate(-1.5deg);opacity:1}}
+#winTitle{font-family:'Bungee',cursive;font-size:30px;color:#b6ffd2;
+  text-shadow:0 3px 0 #04663a,0 0 20px rgba(0,255,150,.65)}
+#winAmountRow{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px}
+#winAmount{font-family:'Bungee',cursive;font-size:40px;color:#ffe9a8;
+  text-shadow:0 3px 0 #b25b00,0 0 20px rgba(255,180,0,.7)}
+#winSub{font-weight:800;font-size:16px;color:#e6dcff;text-shadow:0 2px 5px rgba(0,0,0,.8)}
+
+/* ---------- right rail ---------- */
+#rail{position:absolute;right:12px;top:70px;width:242px;height:344px;
+  display:flex;flex-direction:column;gap:6px}
+.plaque{position:relative;border-radius:18px;
+  background-image:var(--plaque,linear-gradient(180deg,#4c1d95,#24104f));
+  background-size:100% 100%;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,205,80,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 18px}
+.plaqueLabel{font-family:'Bungee',cursive;font-size:11.5px;letter-spacing:1.2px;
+  color:#ffd97a;text-shadow:0 2px 3px rgba(0,0,0,.8);line-height:1.15}
+.amountRow{display:flex;align-items:center;justify-content:center;gap:6px}
+.amount{font-family:'Bungee',cursive;font-size:23px;line-height:1.12;color:#fff7e0;
+  text-shadow:0 2px 0 rgba(90,40,0,.75),0 0 14px rgba(255,190,60,.45)}
+.smallAmount{font-size:21px;min-width:74px;text-align:center}
+.coin{width:24px;height:24px;flex:0 0 auto;display:inline-block;
+  background-image:var(--coin,radial-gradient(circle at 35% 30%,#c8ffd8,#22c55e 55%,#0a6b32));
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.coin.big{width:38px;height:38px}
+.coin.tiny{width:19px;height:19px}
+#balancePlaque{height:54px}
+#refillBadge{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bungee',cursive;font-size:16px;color:#3a1c00;
+  background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc400 60%,#c47f00);
+  box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.7)}
+#betPlaque{height:66px}
+#betRow,#autoOutRow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.betAmount{min-width:96px}
+.stepBtn{width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#ffe9a8,#f59e0b 58%,#b45309);
+  box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.75),inset 0 -4px 6px rgba(90,40,0,.55)}
+.stepBtn span{font-family:'Bungee',cursive;font-size:21px;color:#4a2400;line-height:1;
+  transform:translateY(-1px)}
+.stepBtn.small{width:32px;height:32px}
+.stepBtn.small span{font-size:18px}
+#autoOutPlaque{height:58px}
+
+#actionBtn{height:96px;border-radius:24px;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:10px 26px;
+  background-image:var(--launch,linear-gradient(180deg,#ff9d2e,#e63b12));
+  background-size:100% 100%;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,230,160,.55);
+  transition:filter .15s}
+#actionBtn.cashout{background-image:var(--cashout,linear-gradient(180deg,#34e07a,#0a8a4c));
+  animation:cashPulse .5s ease-in-out infinite alternate}
+@keyframes cashPulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+#actionLabel{font-family:'Bungee',cursive;font-size:33px;line-height:1.05;color:#fff;
+  letter-spacing:.5px;text-shadow:0 3px 0 rgba(90,25,0,.8),0 0 18px rgba(255,200,80,.65)}
+#actionBtn.cashout #actionLabel{font-size:30px;text-shadow:0 3px 0 rgba(0,70,35,.85),0 0 18px rgba(140,255,190,.7)}
+#actionSub{display:flex;align-items:center;gap:6px;padding:2px 16px;border-radius:999px;
+  background:rgba(20,4,40,.55);box-shadow:inset 0 0 0 1.5px rgba(255,220,140,.6)}
+#actionSubVal{font-family:'Bungee',cursive;font-size:19px;color:#ffe9a8;line-height:1.15;
+  text-shadow:0 2px 3px rgba(0,0,0,.8)}
+#autoBtn{height:44px}
+#autoLabel{font-family:'Bungee',cursive;font-size:19px;color:#e9dcff;
+  text-shadow:0 2px 0 rgba(40,10,90,.85),0 0 14px rgba(170,120,255,.65)}
+#autoBtn.on #autoLabel{color:#b6ffd2;text-shadow:0 2px 0 rgba(0,70,35,.85),0 0 14px rgba(0,255,150,.7)}
+
+/* ---------- help ---------- */
+#helpOverlay{position:absolute;inset:0;z-index:20;display:flex;
+  align-items:center;justify-content:center;background:rgba(6,2,26,.72)}
+#helpCard{width:748px;padding:18px 32px 16px;border-radius:28px;text-align:center;
+  background:linear-gradient(180deg,rgba(76,29,149,.97),rgba(26,9,64,.98));
+  border:3px solid rgba(255,205,80,.85);
+  box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.35),
+    inset 0 0 46px rgba(140,80,255,.45)}
+#helpTitle{font-family:'Bungee',cursive;font-size:34px;color:#ffe9a8;transform:rotate(-1deg);
+  text-shadow:0 3px 0 #b25b00,0 0 22px rgba(255,180,0,.65);margin-bottom:12px}
+#helpSteps{display:flex;gap:12px;justify-content:center}
+.step{position:relative;flex:1;padding:14px 8px 10px;border-radius:18px;
+  background:rgba(16,4,48,.55);box-shadow:inset 0 0 0 2px rgba(255,205,80,.4)}
+.stepBadge{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bungee',cursive;font-size:14px;color:#4a2400;
+  background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc400 60%,#c47f00);
+  box-shadow:0 3px 7px rgba(0,0,0,.5)}
+.stepIcon{display:block;width:78px;height:78px;margin:0 auto 6px;
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.55))}
+.iconCoin{background-image:var(--coin,radial-gradient(circle at 35% 30%,#c8ffd8,#22c55e 55%,#0a6b32))}
+.iconRocket{background-image:var(--rocket,none)}
+.iconMedallion{position:relative;background-image:var(--medallion,none)}
+.iconMedallion::after{content:'2.47×';position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-family:'Bungee',cursive;
+  font-size:19px;color:#b6ffd2;text-shadow:0 2px 0 #04663a,0 0 12px rgba(0,255,150,.7)}
+.iconBoom{background-image:var(--explosion,radial-gradient(circle,#fff3a0,#ff5500 60%,rgba(255,40,0,0) 75%))}
+.step p{font-weight:800;font-size:16.5px;line-height:1.18;color:#fff7e0;
+  text-shadow:0 2px 5px rgba(0,0,0,.8)}
+#helpNote{margin:13px 8px 12px;font-weight:700;font-size:15.5px;line-height:1.32;color:#e6dcff;
+  text-shadow:0 2px 5px rgba(0,0,0,.85)}
+#helpClose{padding:9px 52px;border-radius:999px;
+  background-image:var(--cashout,linear-gradient(180deg,#ff4fa3,#c2185b));
+  background-size:100% 100%;
+  box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,230,160,.55)}
+#helpClose span{font-family:'Bungee',cursive;font-size:21px;color:#fff;
+  text-shadow:0 2px 0 rgba(80,0,40,.8)}
+
+@media (prefers-reduced-motion:reduce){
+  .star,#rocket.flying #flame,#actionBtn.cashout{animation:none}
+}
