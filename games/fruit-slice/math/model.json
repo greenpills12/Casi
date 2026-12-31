@@ -1,0 +1,5 @@
+{"game":"fruit-slice","type":"skill-arcade","entryCoins":20,"runSeconds":60,"lives":3,
+ "fruitPoints":10,"goldenPoints":50,"goldenExtraSeconds":5,"goldenChance":0.035,"bombChance":0.14,
+ "combo":{"minFruitsOneSwipe":3,"bonusPerFruitBeyondSecond":5},
+ "missCost":"1 life","bombCost":"1 life","prizeCoins":"floor(score/20)",
+ "honesty":"Skill-based arcade, not a slot: no RTP. Prize depends on player slicing. Demo coins only, free refill, no real money."}

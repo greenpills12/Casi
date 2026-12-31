@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bubble Treasure</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="bg"></div><div id="bubblesBg"></div>
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"></a>
+  <div id="logo"></div>
+  <button id="helpBtn" aria-label="How to play">i</button>
+  <button id="soundBtn" aria-label="Sound">♪</button>
+
+  <aside id="leftPanel" class="plaque">
+    <div class="stat"><span class="label">BALANCE</span><span class="value"><i class="coin"></i><b id="balance">1,000</b></span></div>
+    <div class="stat"><span class="label">SCORE</span><span class="value"><i class="coin"></i><b id="score">0</b></span></div>
+    <div class="stat"><span class="label">TARGET</span><span class="value"><b id="target">900</b></span></div>
+    <div id="progressWrap"><div id="progress"></div></div>
+    <div class="stat"><span class="label">LEVEL</span><span class="value"><b id="level">1</b></span></div>
+    <div class="stat"><span class="label">SHOTS</span><span class="value"><b id="shots">18</b></span></div><div id="leftArt"></div>
+  </aside>
+
+  <main id="boardWrap">
+    <div id="board"></div>
+    <canvas id="aim" width="470" height="360"></canvas>
+    <div id="fx"></div>
+    <div id="cannon"></div>
+    <div id="currentBubble"></div>
+  </main>
+
+  <aside id="rightPanel" class="plaque">
+    <div class="label center">NEXT</div>
+    <div id="nextBubble"></div>
+    <button id="swapBtn" class="gemBtn">SWAP</button>
+    <button id="restartBtn" class="gemBtn">RESTART</button>
+    <div id="rightArt"></div><div id="entryNote">Entry <i class="coin sm"></i> <b id="entry">20</b><br>Clear = bonus!</div>
+  </aside>
+
+  <div id="banner">Aim &amp; pop 3+ bubbles!</div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlayCard" class="plaque">
+      <div id="overlayTitle">LEVEL CLEAR!</div>
+      <div id="overlayBody"></div>
+      <button id="overlayBtn" class="gemBtn big">NEXT LEVEL</button>
+    </div>
+  </div>
+
+  <div id="help" class="hidden">
+    <div id="helpCard" class="plaque">
+      <h2>HOW TO PLAY</h2>
+      <div class="steps">
+        <div class="step"><span class="stepIcon bub-red"></span><p>Aim &amp; shoot!</p></div>
+        <div class="step"><span class="stepIcon bub-blue"></span><p>Match 3+ → POP!</p></div>
+        <div class="step"><span class="stepIcon bub-rainbow"></span><p>Rainbow = any colour</p></div>
+        <div class="step"><span class="stepIcon bub-bomb"></span><p>Bomb blasts!</p></div>
+      </div>
+      <p class="fine">Free arcade game. Entry coins per level, coin prizes for pops and level bonus. Local coins only — no real money, no cash prizes. Clear the board or hit the target before shots run out!</p>
+      <button id="closeHelp" class="gemBtn big">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body></html>

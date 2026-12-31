@@ -1,0 +1,133 @@
+/* Fruit Slice — bamboo/juice typography over generated art (ui/assets.css).
+   Stage 918x426 scaled by ui/layout.js. Plaques: generated bamboo art,
+   clear interiors, labels optically centred with safe-area padding. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#0a2e22;font-family:'Baloo 2',ui-rounded,system-ui,sans-serif}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+button:active{transform:scale(.96)}
+#bg{position:fixed;inset:0;background:var(--bg) center/cover no-repeat}
+#stage{position:fixed;left:50%;top:50%;width:918px;height:426px;transform-origin:center;z-index:2}
+#gameCanvas{position:absolute;inset:0;width:918px;height:426px;touch-action:none;z-index:1}
+
+.carved{font-family:'Luckiest Guy','Baloo 2',sans-serif;font-weight:400;
+  background:linear-gradient(180deg,#ffffff 5%,#fff3c4 38%,#ffd23f 68%,#fff8e1 98%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(46,26,0,.92)) drop-shadow(0 0 7px rgba(255,190,60,.45));
+  letter-spacing:.03em;line-height:1.08;white-space:nowrap}
+.carved.gold{background:linear-gradient(180deg,#fffbe8 5%,#ffe9a8 40%,#f7b733 68%,#fff3c4 98%);
+  -webkit-background-clip:text;background-clip:text}
+.amount{font-family:'Baloo 2',ui-rounded,sans-serif;font-weight:800;letter-spacing:.02em}
+.coin{display:inline-block;width:24px;height:24px;flex:none;background:var(--coin) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.coin.big{width:40px;height:40px}
+.heartIcon{display:inline-block;width:26px;height:24px;background:var(--heart) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.heartIcon.lost{filter:grayscale(1) brightness(.45);opacity:.55}
+.bombIcon{background-image:var(--bomb)}
+.fruit-watermelon{background-image:var(--fruit-watermelon)}.fruit-orange{background-image:var(--fruit-orange)}
+.fruit-lemon{background-image:var(--fruit-lemon)}.fruit-apple{background-image:var(--fruit-apple)}
+.fruit-peach{background-image:var(--fruit-peach)}.fruit-kiwi{background-image:var(--fruit-kiwi)}
+.fruit-pineapple{background-image:var(--fruit-pineapple)}.fruit-strawberry{background-image:var(--fruit-strawberry)}
+.fruit-golden{background-image:var(--fruit-golden)}
+[class*="fruit-"],.bombIcon{background-size:contain;background-position:center;background-repeat:no-repeat}
+
+/* Header — home/settings/info one centreline */
+#homeBtn{position:absolute;left:12px;top:10px;width:54px;height:52px;z-index:8;
+  background:var(--home) center/contain no-repeat;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+#homeBtn:active{transform:scale(.96)}
+.roundBtn{position:absolute;top:12px;width:50px;height:48px;z-index:8;border-radius:50%;
+  background:var(--medallion) center/100% 100% no-repeat;display:grid;place-items:center;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+#settingsBtn{right:70px}#infoBtn{right:12px}
+#settingsBtn svg{width:24px;height:24px;filter:drop-shadow(0 2px 2px rgba(40,20,0,.85))}
+.infoGlyph{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;padding-bottom:2px}
+#logoSmall{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:150px;height:64px;z-index:5;
+  background:var(--logo) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(20,10,0,.65))}
+
+/* HUD plaques row */
+#hud{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:6;pointer-events:none}
+.plaque{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 8px rgba(20,10,0,.5))}
+.plaqueMed{width:196px;height:82px;background-image:var(--plaque-med);padding:10px 34px 12px}
+.plaqueSmall{width:150px;height:82px;background-image:var(--plaque-small);padding:10px 26px 12px}
+.plaqueLabel{font-size:13px;letter-spacing:.14em;text-indent:.14em}
+.plaque .amount{font-size:27px;line-height:1.05}
+.amountRow{display:flex;align-items:center;gap:7px}
+#livesRow{display:flex;gap:5px;align-items:center;height:30px}
+#timerVal.low{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+
+/* Combo banner ribbon */
+#banner{position:absolute;top:158px;left:50%;transform:translateX(-50%);width:430px;height:88px;z-index:7;
+  background:var(--ribbon) center/100% 100% no-repeat;display:grid;place-items:center;pointer-events:none;
+  padding:8px 70px 14px;filter:drop-shadow(0 6px 14px rgba(20,10,0,.6))}
+#banner[hidden]{display:none}
+#bannerText{font-size:30px}
+#banner.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.7)}60%{transform:translateX(-50%) scale(1.08)}100%{transform:translateX(-50%) scale(1)}}
+
+/* Footer controls — one centreline */
+#controls{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:6}
+#controls .plaqueMed{height:82px}
+#refillBadge{position:absolute;top:6px;right:22px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f7b733 60%,#c77f0a);color:#5a3400;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;line-height:21px;text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.5)}
+#startBtn{position:relative;width:104px;height:92px;flex:none;background:var(--play) center/contain no-repeat;
+  display:grid;place-items:center;filter:drop-shadow(0 5px 12px rgba(60,5,10,.65))}
+#startLabel{font-size:21px;padding-bottom:4px}
+#startBtn:disabled{filter:grayscale(.7) brightness(.7)}
+body.playing #startBtn{opacity:.45;pointer-events:none}
+
+/* Start overlay */
+#startOverlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#startOverlay[hidden]{display:none}
+#logoBig{width:296px;height:218px;margin-top:50px;background:var(--logo) center/contain no-repeat;
+  filter:drop-shadow(0 8px 18px rgba(20,10,0,.7));animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-1deg)}}
+#startRibbon{width:530px;height:90px;margin-top:-16px;background:var(--ribbon) center/100% 100% no-repeat;
+  display:grid;place-items:center;padding:10px 84px 18px;filter:drop-shadow(0 6px 14px rgba(20,10,0,.6))}
+#startRibbon .carved{font-size:20px}
+#logoSmall{opacity:0;transition:opacity .3s}body.playing #logoSmall{opacity:1}
+#hud{opacity:0;transition:opacity .3s}body.playing #hud{opacity:1}
+@media (prefers-reduced-motion:reduce){#logoBig,#banner.pop,#timerVal.low{animation:none}}
+
+/* Modals */
+#overOverlay,#settingsOverlay,#helpOverlay{position:absolute;inset:0;z-index:10;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 45%,rgba(10,40,30,.35),rgba(4,24,18,.72))}
+#overOverlay[hidden],#settingsOverlay[hidden],#helpOverlay[hidden]{display:none}
+#overCard,#settingsCard,#helpCard{position:relative;width:640px;background:var(--plaque-wide) center/100% 100% no-repeat;
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:66px 92px 50px;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
+#overTitle,.modalTitle,#helpTitle{font-size:34px}
+#overStats{display:flex;gap:26px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px}
+.statIcon{width:42px;height:42px}
+.statLabel{font-size:12px;letter-spacing:.1em;text-indent:.1em}
+.stat .amount{font-size:25px;line-height:1.05}
+#prizeRow{display:flex;align-items:center;gap:10px;font-size:24px}
+#prizeVal{font-size:34px}
+.closeBtn{position:relative;min-width:230px;height:62px;background:var(--plaque-small) center/100% 100% no-repeat;
+  display:grid;place-items:center;padding:6px 44px 10px;filter:drop-shadow(0 4px 10px rgba(20,10,0,.55))}
+.closeBtn .carved{font-size:19px}
+.settingRow{display:flex;align-items:center;gap:22px}
+.settingLabel{font-size:19px;letter-spacing:.08em}
+.toggle{position:relative;width:112px;height:50px;background:var(--plaque-small) center/100% 100% no-repeat;
+  display:flex;align-items:center;justify-content:center;padding:4px 30px 8px}
+.toggleKnob{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffffff,#ffd23f 55%,#c77f0a);box-shadow:0 2px 5px rgba(0,0,0,.5);transition:left .18s}
+.toggle.on .toggleKnob{left:72px}
+.toggleText{font-size:16px}
+#helpCard{width:720px;padding:64px 96px 48px;gap:5px}
+#helpSteps{display:flex;gap:14px}
+.step{width:118px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.stepIcon{width:50px;height:50px}
+.step p{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;line-height:1.15;color:#fff6ea;
+  text-shadow:0 2px 3px rgba(0,0,0,.75)}
+#helpRows{display:flex;flex-direction:column;gap:3px;align-items:center}
+.helpRow{display:flex;align-items:center;gap:9px;font-size:15px}
+.helpRow .rowIcon{width:26px;height:26px}
+.helpRow .coin{width:24px;height:24px}
+#helpNote{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;color:#ffe9b0;text-align:center;
+  text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#flyLayer{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.flyCoin{position:absolute;width:30px;height:30px;background:var(--coin) center/contain no-repeat;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
