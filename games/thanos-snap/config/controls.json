@@ -1,0 +1,37 @@
+{
+  "id": "thanos-snap",
+  "controls": [
+    {
+      "id": "home",
+      "position": "top-left",
+      "target": "https://greenpills12.github.io/Casi/"
+    },
+    {
+      "id": "primary-action",
+      "input": [
+        "tap",
+        "click"
+      ]
+    },
+    {
+      "id": "bet-stepper",
+      "input": [
+        "tap",
+        "click"
+      ]
+    },
+    {
+      "id": "sound-toggle",
+      "controls": [
+        "music",
+        "sfx"
+      ]
+    },
+    {
+      "id": "help",
+      "opens": "how-to-play"
+    }
+  ],
+  "zoomable": false,
+  "selectable": false
+}

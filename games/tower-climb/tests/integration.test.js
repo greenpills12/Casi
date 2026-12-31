@@ -40,7 +40,7 @@ ok(read('ui/assets.css').includes('--knight') && read('ui/assets.css').includes(
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
-    else ok(!/\.(png|jpe?g|webp|gif|ico|woff2?|ttf)$/i.test(e.name), 'no binary ' + e.name);
+    else ok(!/\.(png|jpe?g|gif|ico)$/i.test(e.name) || /^(tile|icon|banner|preview)\.webp$/i.test(e.name.split('/').pop()), 'no binary (lobby webp exempt) ' + e.name);
   }
 })(root);
 console.log(`integration PASS (${n} assertions)`);

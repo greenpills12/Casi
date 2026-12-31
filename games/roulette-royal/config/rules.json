@@ -1,0 +1,9 @@
+{
+  "id": "roulette-royal",
+  "name": "Roulette Royal",
+  "category": "Casino",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": "97.3% (36/37 on every bet type)",
+  "authority": "local-demo"
+}

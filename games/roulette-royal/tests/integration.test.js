@@ -22,7 +22,7 @@ function walk(d) {
     e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 }
 const files = walk(root);
-ok(!files.some(f => /\.(png|jpe?g|webp|gif|ico)$/i.test(f)), 'no binary files in repo folder');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))), 'no binary files in repo folder');
 const allText = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
 ok(!new RegExp('cin' + 'zel', 'i').test(allText), 'no hated font anywhere');
 ok(allText.includes('https://greenpills12.github.io/Casi/'), 'home URL present');

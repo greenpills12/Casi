@@ -1,0 +1,13 @@
+{
+  "id": "roulette-royal",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": "97.3% (36/37 on every bet type)",
+  "paytable": {
+    "payouts": {
+      "straight": "35 to 1",
+      "dozenColumn": "2 to 1",
+      "evenMoney": "1 to 1"
+    }
+  }
+}

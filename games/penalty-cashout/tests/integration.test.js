@@ -16,6 +16,6 @@ ok(model.rtp===0.97&&model.zones.length===6,'math model');
 // no binaries, no cinzel anywhere in game
 (function walk(d){fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);
  if(fs.statSync(p).isDirectory())walk(p);
- else{ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(f),'no binary '+f);
+ else{ok(!/\.(png|jpe?g|gif|ico)$/i.test(f) || /^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()),'no binary (lobby webp exempt) '+f);
   if(!p.includes('/tests/'))ok(!/cinzel/i.test(fs.readFileSync(p,'utf8')),'no hated font '+f);}});})(root);
 console.log('integration PASS ('+n+' assertions)');

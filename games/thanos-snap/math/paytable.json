@@ -1,0 +1,36 @@
+{
+  "id": "thanos-snap",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paylines": 20,
+    "linePaysXLineBet": {
+      "gems": [
+        5,
+        15,
+        50
+      ],
+      "gauntlet": [
+        25,
+        100,
+        375
+      ],
+      "crown": [
+        15,
+        50,
+        150
+      ],
+      "planet": [
+        10,
+        30,
+        100
+      ],
+      "star": [
+        6,
+        18,
+        60
+      ]
+    }
+  }
+}

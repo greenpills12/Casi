@@ -14,16 +14,32 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1
 
 BASELINE = [
     'game.json', 'index.html', 'README.md', 'CHANGELOG.md',
-    'src/main.js', 'src/game.js', 'src/state.js',
-    'ui/layout.js', 'ui/style.css', 'assets/README.md',
-    'config/settings.json', 'config/rules.json', 'math/model.json',
+    'src/main.js', 'src/game.js', 'src/state.js', 'src/controls.js',
+    'src/renderer.js', 'src/animation.js', 'src/audio.js', 'src/utils.js',
+    'ui/layout.js', 'ui/style.css', 'ui/menu.js', 'ui/dialogs.js',
+    'ui/components/README.md', 'assets/README.md',
+    'assets/images/README.md', 'assets/icons/README.md',
+    'assets/sprites/README.md', 'assets/animations/README.md',
+    'assets/models/README.md', 'assets/fonts/README.md',
+    'assets/music/README.md', 'assets/sfx/README.md',
+    'config/settings.json', 'config/rules.json', 'config/controls.json',
+    'config/theme.json', 'math/model.json', 'math/paytable.json',
+    'math/outcomes.json', 'math/validation.js',
     'integration/adapter.js', 'integration/events.js',
-    'custom/README.md', 'lobby/tile.png', 'lobby/icon.png',
+    'integration/session.js', 'integration/connector.js',
+    'custom/README.md', 'lobby/tile.webp', 'lobby/icon.webp',
+    'lobby/banner.webp', 'lobby/preview.webp',
     'tests/round.test.js', 'tests/integration.test.js',
-    'docs/architecture.md', 'docs/integration.md', 'docs/test-report.md',
+    'tests/unit/state.test.js', 'tests/functional/round-flow.test.js',
+    'tests/integration/adapter.test.js',
+    'tests/mathematical/model.test.js',
+    'tests/performance/load.test.js', 'tests/visual/structure.test.js',
+    'tests/fixtures/README.md',
+    'docs/architecture.md', 'docs/mechanics.md', 'docs/dependencies.md',
+    'docs/integration.md', 'docs/known-issues.md', 'docs/test-report.md',
 ]
 # Binary artwork: declared in game.json, blocked on the UTF-8 push route.
-BLOCKED = {'lobby/tile.png', 'lobby/icon.png'}
+BLOCKED = {'lobby/tile.webp', 'lobby/icon.webp', 'lobby/banner.webp', 'lobby/preview.webp'}
 MANIFEST_FIELDS = {'schemaVersion', 'id', 'name', 'version', 'category',
                    'entry', 'orientation', 'integration', 'currencies',
                    'math', 'lobby', 'testMode'}
@@ -62,7 +78,9 @@ def main():
                     (manifest.get('integration') or {}).get('adapter'),
                     (manifest.get('math') or {}).get('model'),
                     (manifest.get('lobby') or {}).get('tile'),
-                    (manifest.get('lobby') or {}).get('icon')]
+                    (manifest.get('lobby') or {}).get('icon'),
+                    (manifest.get('lobby') or {}).get('banner'),
+                    (manifest.get('lobby') or {}).get('preview')]
         for rel in declared:
             if not rel:
                 failures.append(f'{slug}: empty declared path')

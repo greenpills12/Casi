@@ -1,0 +1,9 @@
+{
+  "id": "tower-climb",
+  "name": "Tower Climb",
+  "category": "Arcade",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": 0.97,
+  "authority": "local-demo"
+}
