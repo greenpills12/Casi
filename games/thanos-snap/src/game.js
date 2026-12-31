@@ -3,7 +3,25 @@
   var S=window.ThanosSnapState;
   var $=function(id){return document.getElementById(id);};
   var saved=[]; try{saved=JSON.parse(localStorage.getItem('thanos-snap-gems')||'[]');}catch(e){}
-  var game=S.createGame(5000,saved);
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'thanos-snap';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var game=S.createGame(ccInit(5000),saved);
   var spinning=false,autoLeft=0,turbo=false,sound=true,audio=null;
   var cells=[];
   var reels=$('reels');
@@ -29,6 +47,7 @@
     $('gemCount').textContent=(justLit?Math.min(6,game.collected.length+justLit.length):game.collected.length)+'/6';
   }
   function render(win){
+    ccSync(game.balance);
     $('balanceVal').textContent=fmt(game.balance);
     $('betVal').textContent=fmt(S.BETS[game.betIndex]);
     if(win!=null)$('winVal').textContent=fmt(win);
@@ -150,7 +169,18 @@
     spinning=true;$('spinBtn').disabled=true;
     cells.forEach(function(el){el.classList.remove('win','dim');});
     banner(game.freeSpins>0?'FREE SPIN…':'THE GAUNTLET TURNS…');beep(440,0,.15);
+    var ccBet=S.BETS[game.betIndex],ccWasFree=game.freeSpins>0,ccF=ccForce();
+    var ccSnap={balance:game.balance,freeSpins:game.freeSpins,spins:game.spins,
+      collected:game.collected.slice(),snaps:game.snaps};
     var result=S.playSpin(game,Math.random);
+    for(var ccTry=0;ccF!==null&&ccTry<60&&((ccF&&result.totalWin<=0)||(!ccF&&result.totalWin>0));ccTry++){
+      game.balance=ccSnap.balance;game.freeSpins=ccSnap.freeSpins;game.spins=ccSnap.spins;
+      game.collected=ccSnap.collected.slice();game.snaps=ccSnap.snaps;
+      result=S.playSpin(game,Math.random);
+    }
+    if(result.totalWin>0){var ccAdj=ccAdjust(result.totalWin,ccBet);
+      game.balance+=ccAdj-result.totalWin;result.totalWin=ccAdj;result.balance=game.balance;}
+    ccRecord(ccWasFree?0:ccBet,result.totalWin);ccSync(game.balance);
     var ticks=turbo?7:16,tick=0;
     var iv=setInterval(function(){
       tick++;
@@ -175,7 +205,9 @@
   $('turboBtn').onclick=function(){setTurbo(!turbo);};
   $('betMinus').onclick=function(){if(!spinning&&game.freeSpins<=0&&game.betIndex>0){game.betIndex--;render();}};
   $('betPlus').onclick=function(){if(!spinning&&game.freeSpins<=0&&game.betIndex<S.BETS.length-1){game.betIndex++;render();}};
-  $('balancePlaque').onclick=function(){if(!spinning){game.balance+=5000;render();banner('REFILLED +5,000');beep(988,0,.25);}};
+  $('balancePlaque').onclick=function(){if(!spinning){var nb=ccRefill(game.balance,5000);
+    if(nb===null)return;var added=nb-game.balance;game.balance=nb;render();
+    banner('REFILLED +'+fmt(added));beep(988,0,.25);}};
   $('infoBtn').onclick=function(){$('helpOverlay').hidden=false;};
   $('helpClose').onclick=function(){$('helpOverlay').hidden=true;};
   $('settingsBtn').onclick=function(){$('settingsOverlay').hidden=false;};

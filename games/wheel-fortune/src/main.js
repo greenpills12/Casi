@@ -2,7 +2,25 @@
   'use strict';
   var S = window.WheelState;
   var $ = function (id) { return document.getElementById(id); };
-  var balance = 1000, betIdx = 2, win = 0, spinning = false, rotation = 0, sound = true;
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'wheel-fortune';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var balance = ccInit(1000), betIdx = 2, win = 0, spinning = false, rotation = 0, sound = true;
   var fmt = function (n) { return n.toLocaleString('en-US'); };
 
   // sparkles
@@ -59,6 +77,7 @@
   }
 
   function render() {
+    ccSync(balance);
     $('balance').textContent = fmt(balance);
     $('bet').textContent = fmt(S.BETS[betIdx]);
     $('win').textContent = fmt(win);
@@ -99,7 +118,15 @@
     spinning = true; win = 0; balance -= bet; render();
     $('spinBtn').disabled = true;
     banner('Round and round she goes…');
-    var idx = S.pick(Math.random), seg = S.SEGMENTS[idx];
+    var ccF = ccDecision(0.15), idx;
+    if (ccF === null) idx = S.pick(Math.random);
+    else { var ccPool = []; S.SEGMENTS.forEach(function (sg, i) {
+        if (ccF ? sg.mult >= 2 : sg.mult === 0) ccPool.push(i); });
+      var ccTot = ccPool.reduce(function (a, i) { return a + S.SEGMENTS[i].prob; }, 0);
+      var ccR = Math.random() * ccTot; idx = ccPool[ccPool.length - 1];
+      for (var ccK = 0; ccK < ccPool.length; ccK++) {
+        ccR -= S.SEGMENTS[ccPool[ccK]].prob; if (ccR < 0) { idx = ccPool[ccK]; break; } } }
+    var seg = S.SEGMENTS[idx];
     // target: segment centre under top pointer, plus 5-7 full turns, small jitter inside segment
     var segAngle = 360 / N, centre = (idx + 0.5) * segAngle;
     var jitter = (Math.random() - 0.5) * segAngle * 0.55;
@@ -127,7 +154,7 @@
   }
   function finish(idx, seg, bet) {
     spinning = false; $('spinBtn').disabled = false;
-    win = S.payout(bet, idx); balance += win; render(); addHistory(seg);
+    win = ccAdjust(S.payout(bet, idx), bet); balance += win; ccRecord(bet, win); render(); addHistory(seg);
     if (seg.jackpot) {
       banner('★ JACKPOT! 100× ★'); celebrate(true);
       $('winTitle').textContent = '★ JACKPOT! ★';
@@ -148,7 +175,10 @@
   $('spinBtn').addEventListener('click', spin);
   $('betMinus').addEventListener('click', function () { if (!spinning && betIdx > 0) { betIdx--; render(); beep(520, 0, 0.07); } });
   $('betPlus').addEventListener('click', function () { if (!spinning && betIdx < S.BETS.length - 1) { betIdx++; render(); beep(700, 0, 0.07); } });
-  $('refillBtn').addEventListener('click', function () { if (!spinning) { balance += 1000; render(); banner('+1,000 coins added!'); beep(784, 0, 0.15); } });
+  $('refillBtn').addEventListener('click', function () { if (!spinning) {
+    var nb = ccRefill(balance, 1000); if (nb === null) return;
+    var added = nb - balance; balance = nb; render();
+    banner('+' + fmt(added) + ' coins added!'); beep(784, 0, 0.15); } });
   $('soundBtn').addEventListener('click', function () { sound = !sound; this.textContent = sound ? '♪' : '✕'; if (sound) beep(660, 0, 0.1); });
   $('infoBtn').addEventListener('click', function () { $('helpModal').classList.remove('hidden'); });
   $('closeHelp').addEventListener('click', function () { $('helpModal').classList.add('hidden'); });

@@ -544,6 +544,18 @@ const PAYS=[
 ];
 const JACKPOT=100.00, CARD_COST=0.05;
 const state={credit:10.00,winnings:0,called:0,playing:false,sound:true,cards:[]};
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='supergold-bingo';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.credit);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.credit=CC.wallet();}return true;};
+if(CC)state.credit=CC.initialBalance(10.00);
+
 
 let AC=null;
 function beep(f,d=0.12,type='sine',v=0.08){
@@ -665,13 +677,13 @@ async function play(){
   if(!active.length){$('msg').textContent='TURN A CARD ON TO PLAY!';return;}
   const cost=CARD_COST*active.length;
   if(state.credit<cost){
-    state.credit+=10.00;
-    $('msg').textContent='CASH INSERTED: $10.00';
-    updateStats();beep(990,0.15,'triangle');
+    if(ccRefill()){ $('msg').textContent='WALLET LOADED'; }
+    else { state.credit+=10.00; $('msg').textContent='CASH INSERTED: $10.00'; }
+    ccSync();updateStats();beep(990,0.15,'triangle');
     return;
   }
   state.playing=true;$('play').disabled=true;
-  state.credit-=cost;state.winnings=0;state.called=0;
+  state.credit-=cost;state.winnings=0;state.called=0;ccSync();
   document.querySelectorAll('.pay').forEach(p=>p.classList.remove('hit'));
   state.cards.forEach(c=>c.cells.forEach(cell=>{
     cell.classList.remove('called','win');
@@ -679,9 +691,21 @@ async function play(){
   $('ballRow').innerHTML='';
   $('msg').textContent='GOOD LUCK!';
   updateStats();beep(784,0.14,'triangle');
-  const pool=Array.from({length:75},(_,i)=>i+1);
-  const order=[];
-  while(pool.length)order.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  const drawOrder=()=>{
+    const pool=Array.from({length:75},(_,i)=>i+1),o=[];
+    while(pool.length)o.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    return o;
+  };
+  let order=drawOrder();
+  /* CasiControl win-frequency: resample the ball order toward win/lose */
+  const force=ccForce();
+  if(force!==null){
+    const orderWins=o=>{const s=new Set();
+      for(let i=0;i<50;i++){s.add(o[i]);
+        if(active.some(card=>checkWin(card,s,i+1)))return true;}
+      return false;};
+    for(let t=0;t<300&&orderWins(order)!==force;t++)order=drawOrder();
+  }
   const calledSet=new Set();
   let win=null,winCard=null;
   for(let i=0;i<50;i++){
@@ -708,6 +732,7 @@ async function play(){
   if(win){
     patternCells(win.pat).forEach(i=>winCard.cells[i].classList.add('win'));
     if(win.payIdx!==undefined)$('pay'+win.payIdx).classList.add('hit');
+    win.amt=ccAdj(win.amt,cost);
     state.winnings=win.amt;state.credit+=win.amt;
     const msgEl=$('msg');msgEl.textContent='';
     msgEl.append(document.createTextNode(win.label+'  WIN '));
@@ -720,9 +745,11 @@ async function play(){
     $('msg').textContent='GAME OVER... PLAY AGAIN?';
     beep(330,0.25,'triangle');
   }
+  ccSync();ccRecord(cost,win?win.amt:0);
   state.playing=false;$('play').disabled=false;updateStats();
 }
 $('play').addEventListener('click',play);
+$('credit').addEventListener('click',()=>{if(!state.playing&&ccRefill()){ccSync();updateStats();}});
 const openHelp=()=>$('infoModal').classList.add('open');
 $('helpBtn').addEventListener('click',openHelp);
 $('helpBtn2').addEventListener('click',openHelp);

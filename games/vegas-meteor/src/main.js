@@ -4,7 +4,25 @@
 (function () {
   var S = window.VegasMeteorState;
   var M = window.VegasMeteorMachine;
-  var game = S.createGame(1000);
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'vegas-meteor';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var game = S.createGame(ccInit(1000));
   var machine = M.initial();
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -74,6 +92,7 @@
     });
   }
   function updateHud(win) {
+    ccSync(game.balance);
     var bet = S.BETS[game.betIndex];
     $('balanceVal').textContent = fmt(game.balance);
     $('betVal').textContent = fmt(bet);
@@ -261,7 +280,19 @@
     $('winOverlay').hidden = true;
     clearMarks(); setFireballMeter(0);
     $('hotVal').textContent = 'WIN ×2–×5';
+    var ccBet = S.BETS[game.betIndex], ccF = ccForce();
+    var ccSnap = { balance: game.balance, sparkCount: game.sparkCount,
+      sparkBet: game.sparkBet, lastWin: game.lastWin };
     var res = S.playSpin(game, Math.random);
+    for (var ccTry = 0; ccF !== null && ccTry < 60 &&
+        ((ccF && res.totalWin <= 0) || (!ccF && res.totalWin > 0)); ccTry++) {
+      game.balance = ccSnap.balance; game.sparkCount = ccSnap.sparkCount;
+      game.sparkBet = ccSnap.sparkBet; game.lastWin = ccSnap.lastWin;
+      res = S.playSpin(game, Math.random);
+    }
+    if (res.totalWin > 0) { var ccAdj = ccAdjust(res.totalWin, ccBet);
+      game.balance += ccAdj - res.totalWin; res.totalWin = ccAdj; game.lastWin = ccAdj; }
+    ccRecord(ccBet, res.totalWin); ccSync(game.balance);
     updateHud(0);
     setBanner('Spinning…');
     blip(440, 0.12);
@@ -396,7 +427,9 @@ machine = M.transition(machine, { type: 'TOGGLE', sound: v });
   function refill() {
     if (machine.phase !== 'idle') return;
     machine = M.transition(machine, { type: 'REFILL' });
-    game.balance += 1000; updateHud(); setBanner('+1,000 coins!'); blip(880, 0.15);
+    var nb = ccRefill(game.balance, 1000); if (nb === null) return;
+    var added = nb - game.balance; game.balance = nb;
+    updateHud(); setBanner('+' + fmt(added) + ' coins!'); blip(880, 0.15);
   }
   $('balancePlaque').addEventListener('click', refill);
   $('refillBtn').addEventListener('click', refill);
