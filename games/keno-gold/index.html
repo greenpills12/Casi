@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Keno Gold</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sparkles"></div>
+  <header>
+    <button id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg></button>
+    <div id="logo" role="img" aria-label="Keno Gold"></div>
+    <div class="plaque" id="balPlaque"><span class="plabel">BALANCE</span><span class="pvalue"><i class="coin"></i><b id="balance">1,000</b></span><span id="refillBadge">+</span></div>
+    <div class="plaque"><span class="plabel">WIN</span><span class="pvalue"><i class="coin"></i><b id="win">0</b></span></div>
+    <button class="roundBtn" id="soundBtn" aria-label="Sound">♪</button>
+    <button class="roundBtn" id="infoBtn" aria-label="How to play">i</button>
+  </header>
+
+  <main>
+    <section id="boardPanel">
+      <div id="boardHead"><span id="pickInfo">PICK UP TO 10 NUMBERS</span><span id="drawInfo">20 GOLD BALLS DRAWN</span></div>
+      <div id="board"></div>
+    </section>
+
+    <aside id="sidePanel">
+      <div id="lastBallWrap"><div id="lastBall">?</div><div id="message">Pick your lucky numbers!</div></div>
+      <div id="payBox">
+        <div id="payTitle">PAYS · <span id="payPicks">0 PICKS</span></div>
+        <div id="payRows"></div>
+      </div>
+      <div id="betRow">
+        <button class="stepBtn" id="betMinus" aria-label="Bet down">−</button>
+        <div id="betPlaque"><span class="plabel">BET</span><span class="pvalue"><i class="coin"></i><b id="bet">20</b></span></div>
+        <button class="stepBtn" id="betPlus" aria-label="Bet up">+</button>
+      </div>
+      <div id="toolRow">
+        <button id="quickBtn">⚡ QUICK PICK</button>
+        <button id="clearBtn">CLEAR</button>
+      </div>
+      <button id="drawBtn">DRAW!</button>
+    </aside>
+  </main>
+
+  <div id="winBanner" class="hidden">
+    <div id="winCard">
+      <div id="winTitle">GOLDEN WIN!</div>
+      <div id="winAmount"><i class="coin big"></i><b id="winAmountNum">0</b></div>
+      <div id="winDetail"></div>
+      <button id="collectBtn">COLLECT</button>
+    </div>
+  </div>
+
+  <div id="help" class="hidden">
+    <div id="helpCard">
+      <div id="helpTitle">HOW TO PLAY</div>
+      <div id="helpSteps">
+        <div class="step"><div class="stepIcon ballsIcon"><span>7</span><span>23</span><span>41</span></div><p>Pick 1–10 numbers</p></div>
+        <div class="step"><div class="stepIcon drawIcon">DRAW!</div><p>20 gold balls drop</p></div>
+        <div class="step"><div class="stepIcon hitIcon">★</div><p>Match your picks</p></div>
+        <div class="step"><div class="stepIcon coinIcon"><i class="coin big"></i></div><p>More hits, bigger gold!</p></div>
+      </div>
+      <div id="helpPay"></div>
+      <p id="helpNote">Pays are × total bet. Exact RTP 93.6%–95.1% depending on picks. Quick Pick chooses 10 for you.</p>
+      <button id="closeHelp">CLOSE</button>
+    </div>
+  </div>
+  <div id="flyLayer"></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="src/game.js"></script>
+<script src="ui/layout.js"></script>
+</body>
+</html>

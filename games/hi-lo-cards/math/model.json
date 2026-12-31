@@ -1,0 +1,13 @@
+{
+  "game": "hi-lo-cards",
+  "authority": "local-demo",
+  "deck": "one fresh shuffled 52-card deck per round, cards drawn without replacement",
+  "ace": "high (rank 14), 2 is low",
+  "equalRank": "push: multiplier and streak kept, drawn card becomes current",
+  "odds": "exact counts from remaining deck, shown on both buttons before every guess",
+  "multiplierStep": "(0.97 - pEqual) / pWin, capped so total multiplier max x1000",
+  "rtp": "97% expected value per guess (3% house edge per guess): pWin*factor + pEqual = 0.97 exactly for every card and direction",
+  "skips": "3 free skips per round",
+  "cashOut": "anytime during a round at bet x current multiplier",
+  "notes": "Local demo coins only. Outcomes decided in src/state.js."
+}
