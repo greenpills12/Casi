@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Penalty Cashout</title>
+<link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="bg"></div><div id="confetti"></div>
+  <header>
+    <button id="homeBtn" aria-label="Home"><span class="house"></span></button>
+    <div id="logo" role="img" aria-label="Penalty Cashout"></div>
+    <div id="streakPlaque" class="plaque"><small>STREAK</small><b id="streakVal">0 / 10</b></div>
+    <button id="infoBtn" aria-label="How to play">i</button>
+  </header>
+  <main>
+    <section id="leftPanel">
+      <div class="plaque big"><small>MULTIPLIER</small><b id="multVal">x1.00</b></div>
+      <div class="plaque"><small>CASH VALUE NOW</small><b id="nextVal">—</b></div>
+      <div id="ladder"></div>
+    </section>
+    <section id="goalWrap">
+      <div id="goal">
+        <div id="net"></div>
+        <div id="keeper"></div>
+        <div id="zones"></div>
+        <div id="ball"></div>
+        <div id="banner"></div>
+      </div>
+      <div id="message">Pick a corner. Beat the keeper!</div>
+    </section>
+    <section id="rightPanel">
+      <div class="plaque"><small>BET</small><div class="stepper"><button id="betMinus">−</button><b id="betVal">100</b><button id="betPlus">+</button></div></div>
+      <button id="playBtn">PLAY</button>
+      <button id="cashBtn" disabled>CASH OUT<span id="cashVal"></span></button>
+      <button id="refillBtn">+1,000 REFILL</button>
+    </section>
+  </main>
+  <footer>
+    <div class="plaque foot"><small>BALANCE</small><b><i class="coin"></i><span id="balVal">1,000</span></b></div>
+    <div class="plaque foot"><small>WIN</small><b><i class="coin"></i><span id="winVal">0</span></b></div>
+    <div class="plaque foot wide"><small>GOAL ODDS</small><b id="oddsVal">50–78%</b></div>
+  </footer>
+  <div id="help" hidden><div id="helpCard">
+    <h2>HOW TO PLAY</h2>
+    <div class="steps">
+      <div class="step"><div class="stepIcon">🎯</div><p>Pick a corner</p></div>
+      <div class="step"><div class="stepIcon">⚽</div><p>Score = multiplier grows</p></div>
+      <div class="step"><div class="stepIcon">🧤</div><p>Saved = streak lost</p></div>
+      <div class="step"><div class="stepIcon">💰</div><p>Cash out anytime</p></div>
+    </div>
+    <div id="payRows"></div>
+    <p class="fine">Each goal multiplies by 0.97 ÷ goal chance. Cash out after any goal: RTP 97% whichever corners you pick. 10 goals auto-cashes. Local demo coins.</p>
+    <button id="closeHelp">CLOSE</button>
+  </div></div>
+  <div id="winPop" hidden><div id="winCard"><h2 id="winTitle">GOAL!</h2><div class="winAmt"><i class="coin big"></i><span id="winAmt">0</span></div><button id="winOk">COLLECT</button></div></div>
+</div>
+<script src="src/state.js"></script><script src="integration/adapter.js"></script>
+<script src="ui/layout.js"></script><script src="src/game.js"></script><script src="src/main.js"></script>
+</body></html>

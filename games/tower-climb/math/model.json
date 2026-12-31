@@ -1,0 +1,77 @@
+{
+  "game": "tower-climb",
+  "floors": 8,
+  "houseFactor": 0.97,
+  "rtp": 0.97,
+  "formula": "multiplier(k cleared)=0.97*(tiles/safe)^k; P(survive k)=(safe/tiles)^k; EV at any cash-out = 0.97",
+  "modes": {
+    "easy": {
+      "tiles": 4,
+      "traps": 1,
+      "safePerFloor": 0.75,
+      "multipliers": [
+        1.2933,
+        1.7244,
+        2.2993,
+        3.0657,
+        4.0876,
+        5.4501,
+        7.2668,
+        9.6891
+      ],
+      "topMultiplier": 9.69,
+      "topProbability": 0.1001129150390625
+    },
+    "normal": {
+      "tiles": 3,
+      "traps": 1,
+      "safePerFloor": 0.6666666666666666,
+      "multipliers": [
+        1.455,
+        2.1825,
+        3.2737,
+        4.9106,
+        7.3659,
+        11.0489,
+        16.5734,
+        24.86
+      ],
+      "topMultiplier": 24.86,
+      "topProbability": 0.03901844231062336
+    },
+    "hard": {
+      "tiles": 2,
+      "traps": 1,
+      "safePerFloor": 0.5,
+      "multipliers": [
+        1.94,
+        3.88,
+        7.76,
+        15.52,
+        31.04,
+        62.08,
+        124.16,
+        248.32
+      ],
+      "topMultiplier": 248.32,
+      "topProbability": 0.00390625
+    },
+    "extreme": {
+      "tiles": 3,
+      "traps": 2,
+      "safePerFloor": 0.3333333333333333,
+      "multipliers": [
+        2.91,
+        8.73,
+        26.19,
+        78.57,
+        235.71,
+        707.13,
+        2121.39,
+        6364.17
+      ],
+      "topMultiplier": 6364.17,
+      "topProbability": 0.0001524157902758725
+    }
+  }
+}
