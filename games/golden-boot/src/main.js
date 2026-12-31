@@ -9,12 +9,15 @@
   ];
   var opts = { mute: false, sound: true, music: true, shootBtn: true, goalie: 0 };
   try { Object.assign(opts, JSON.parse(localStorage.getItem('gb-opts') || '{}')); } catch (e) {}
+  var CC = window.CasiControl || null;
+  if (CC) CC.markIntegrated('golden-boot');
   var state = S.createState(1000);
   // Session recovery
   try {
     var saved = JSON.parse(localStorage.getItem('gb-session') || 'null');
     if (saved && saved.state) { state = Object.assign(S.createState(1000), saved.state); }
   } catch (e) {}
+  if (CC) state.balance = CC.initialBalance(state.balance);
   var selected = null, busy = false, auto = null;
   var forcedRng = null; // test hook
   window.__gb = { state: function () { return state; }, force: function (v) { forcedRng = v; }, shoot: function (q) { return doShoot(q); } };
@@ -76,9 +79,9 @@
     });
     $('shootBtn').classList.toggle('hidden', !(opts.shootBtn && selected && !busy));
     $('cashBtn').classList.toggle('hidden', !(state.phase === 'playing' && state.streak >= 1 && !busy));
-    if (state.phase === 'playing' && state.streak >= 1) $('cashBtn').textContent = 'CASH OUT ' + money(state.prize);
+    if (state.phase === 'playing' && state.streak >= 1) $('cashBtn').textContent = 'CASH OUT ' + money(CC ? CC.adjustPayout(state.prize, state.bet, 'golden-boot') : state.prize);
     $('banner').textContent = state.phase === 'playing'
-      ? (state.streak >= 1 ? 'GOAL! Heat Check — shoot again or cash out ' + money(state.prize) : 'Pick a quadrant and shoot!')
+      ? (state.streak >= 1 ? 'GOAL! Heat Check — shoot again or cash out ' + money(CC ? CC.adjustPayout(state.prize, state.bet, 'golden-boot') : state.prize) : 'Pick a quadrant and shoot!')
       : 'Press & Hold Ball to Aim. Release to Shoot & Bet.';
     var locked = busy || state.phase === 'playing' || !!auto;
     ['minBtn', 'maxBtn', 'betDown', 'betUp'].forEach(function (id) { $(id).disabled = locked; });
@@ -107,7 +110,10 @@
     var res = S.shoot(state, qid, rng);
     if (!res.ok) {
       if (res.error === 'insufficient-balance') {
-        if (state.balance <= 0) { state.balance = 1000; pop('REFILL $1,000'); }
+        if (CC) { var v = parseFloat(prompt('Load wallet — enter amount to add:', '1000'));
+          if (v > 0) { CC.addWallet(v); state.balance = CC.wallet(); pop('LOADED ' + money(v)); }
+          else pop('LOW BALANCE', true); }
+        else if (state.balance <= 0) { state.balance = 1000; pop('REFILL $1,000'); }
         else pop('LOW BALANCE', true);
         render();
       }
@@ -200,6 +206,11 @@
     el.addEventListener('dblclick', function () { selected = null; render(); });
   });
   $('shootBtn').addEventListener('click', function () { if (selected) doShoot(selected); });
+  $('balanceVal').addEventListener('click', function () {
+    if (!CC || busy || auto || state.phase === 'playing') return;
+    var v = parseFloat(prompt('Load wallet — enter amount to add:', '1000'));
+    if (v > 0) { CC.addWallet(v); state.balance = CC.wallet(); pop('LOADED ' + money(v)); render(); }
+  });
   $('cashBtn').addEventListener('click', function () {
     var res = S.cashOut(state);
     if (res.ok) { snd('cash'); pop('CASHED ' + money(res.paid)); $('winVal').textContent = 'WIN ' + money(res.paid); render(); }

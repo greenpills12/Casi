@@ -19,12 +19,29 @@ function pickCorner(rng) {
 function isTop(corner) { return corner.y > 1.2; }
 /* One shot. force: {corner: index, caught: bool} for deterministic
  * tests, same hook shape as window.__shoot(force) in the bundle. */
+/* CasiControl integration (guarded - absent in node tests): no money in
+ * this game, so no wallet/payout; a save is the "win". Admin win-frequency
+ * forces/biases the save chance, each shot records one round
+ * (bet 0, paid 1 per save as a score unit). Mirrors index.html bundle. */
+function cc() {
+  return (typeof window !== 'undefined' && window.CasiControl) ||
+    (typeof globalThis !== 'undefined' && globalThis.CasiControl) || null;
+}
+if (cc()) cc().markIntegrated('goalkeeper-catch');
 function decideShot(rng, force) {
   rng = rng || Math.random;
   force = force || {};
   var corner = force.corner !== undefined ? CORNERS[force.corner] : pickCorner(rng);
   if (!corner) throw new Error('bad corner index: ' + force.corner);
-  var caught = force.caught !== undefined ? !!force.caught : rng() < SAVE_PROBABILITY;
+  var caught;
+  if (force.caught !== undefined) caught = !!force.caught;
+  else {
+    var c = cc(), f = c ? c.shouldForceWin('goalkeeper-catch') : null;
+    caught = f !== null ? f
+      : rng() < (c ? c.biasProbability(SAVE_PROBABILITY, 'goalkeeper-catch')
+                   : SAVE_PROBABILITY);
+    if (c) c.recordRound('goalkeeper-catch', 0, caught ? 1 : 0);
+  }
   return {
     corner: corner,
     caught: caught,

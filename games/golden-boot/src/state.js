@@ -16,6 +16,10 @@
   var MAX_STREAK = 5;
   var HEAT_STEP = 0.05; // +5% multiplier per Heat Check level (streak already banked)
   var BET_STEPS = [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100];
+  /* CasiControl (admin wallet/payout/win-frequency); guarded for node tests. */
+  var CC_ID = 'golden-boot';
+  function cc() { return (typeof window !== 'undefined' && window.CasiControl) || null; }
+  function ccSync(v) { var c = cc(); if (c) c.syncBalance(v); }
 
   function heatFactor(streak) { return 1 + HEAT_STEP * streak; }
   function effectiveMultiplier(qid, streak) {
@@ -25,7 +29,7 @@
 
   function createState(balance) {
     return {
-      balance: balance == null ? 1000 : balance,
+      balance: balance == null ? (cc() ? cc().initialBalance(1000) : 1000) : balance,
       bet: 1,
       phase: 'idle', // idle | playing | over
       streak: 0,
@@ -47,9 +51,12 @@
   function shoot(state, qid, rng) {
     if (!QUADRANTS[qid]) return { ok: false, error: 'invalid-quadrant' };
     if (state.phase === 'over') return { ok: false, error: 'round-over' };
-    if (state.phase === 'idle') {
+    var firstShot = state.phase === 'idle';
+    if (firstShot) {
       if (state.balance < state.bet) return { ok: false, error: 'insufficient-balance' };
       state.balance = round2(state.balance - state.bet);
+      ccSync(state.balance);
+      state._ccForce = cc() ? cc().shouldForceWin(CC_ID) : null;
       state.atRisk = state.bet;
       state.prize = 0;
       state.streak = 0;
@@ -57,7 +64,11 @@
     }
     var q = QUADRANTS[qid];
     var roll = (rng || Math.random)();
-    var goal = roll < q.prob;
+    var prob = cc() ? cc().biasProbability(q.prob, CC_ID) : q.prob;
+    var goal = roll < prob;
+    /* forced win/lose decides the first shot of the round */
+    if (firstShot && state._ccForce !== null && state._ccForce !== undefined)
+      goal = state._ccForce;
     var mult = effectiveMultiplier(qid, state.streak);
     if (goal) {
       state.streak += 1;
@@ -77,13 +88,18 @@
     state.phase = 'over';
     state.prize = 0;
     state.atRisk = 0;
+    ccSync(state.balance);
+    if (cc()) cc().recordRound(CC_ID, state.bet, 0);
     return { ok: true, goal: false, lost: lost, streak: state.streak };
   }
 
   function cashOut(state) {
     if (state.phase !== 'playing' || state.streak < 1) return { ok: false, error: 'nothing-to-cash' };
     var paid = state.prize;
+    if (cc()) paid = cc().adjustPayout(paid, state.bet, CC_ID);
     state.balance = round2(state.balance + paid);
+    ccSync(state.balance);
+    if (cc()) cc().recordRound(CC_ID, state.bet, paid);
     state.phase = 'over';
     state.lastResult = { cashOut: true, paid: paid, streak: state.streak };
     state.prize = 0;

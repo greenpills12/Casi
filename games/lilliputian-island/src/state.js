@@ -2,6 +2,44 @@
 // Local-demo authority: outcomes decided here; animation only shows them.
 (function (root) {
   'use strict';
+  // CasiControl integration: shared wallet + admin payout/win-frequency.
+  // Guarded - absent in node tests, so honest math/logic runs untouched.
+  var CC_ID = 'lilliputian-island';
+  function cc() { return root.CasiControl || null; }
+  if (cc()) cc().markIntegrated(CC_ID);
+  function ccForce(forced) { var c = cc(); return (!forced && c) ? c.shouldForceWin(CC_ID) : null; }
+  // Resample outcome toward forced win/lose (max 40 draws, first match wins,
+  // else best/worst seen). gen() must be side-effect free.
+  function ccPick(gen, force) {
+    var best = gen(), t, r;
+    if (force === null || force === undefined) return best;
+    for (t = 1; t < 40; t++) {
+      if (force ? best.totalWin > 0 : best.totalWin === 0) break;
+      r = gen();
+      if (force ? r.totalWin > best.totalWin : r.totalWin < best.totalWin) best = r;
+    }
+    return best;
+  }
+  // Adjust payout before credit/display; record the round once.
+  function ccSettle(res, bet, inFS) {
+    var c = cc(); if (!c) return res;
+    var raw = res.totalWin, paid = c.adjustPayout(raw, bet, CC_ID);
+    res.rawWin = raw;
+    if (paid !== raw) {
+      var k = raw > 0 ? paid / raw : 0;
+      ['lineWin', 'scatterWin', 'baseWin', 'digWin'].forEach(function (f) {
+        if (typeof res[f] === 'number') res[f] = Math.round(res[f] * k * 100) / 100; });
+      if (res.feature && typeof res.feature.featureWin === 'number')
+        res.feature.featureWin = Math.round(res.feature.featureWin * k * 100) / 100;
+      if (res.wins) res.wins.forEach(function (w) { w.amount = Math.round(w.amount * k * 100) / 100; });
+      res.totalWin = paid;
+    }
+    c.recordRound(CC_ID, inFS ? 0 : bet, paid);
+    return res;
+  }
+  function ccSync(game) { var c = cc(); if (c) c.syncBalance(game.balance); }
+  function ccInitial(def) { var c = cc(); return c ? c.initialBalance(def) : def; }
+
   var SYMBOLS = ['wild','scatter','king','queen','soldier','ship','castle','rope','coin','egg'];
   var WEIGHTS = { wild:3, scatter:3, king:5, queen:6, soldier:8, ship:9, castle:9, rope:11, coin:13, egg:13 };
   // Pays are multiples of TOTAL bet for 3/4/5 of a kind on a line (left to right).
@@ -82,7 +120,7 @@
       freeSpinsAwarded: triggered ? FREE_SPINS : 0 };
   }
   function createGame(balance) {
-    return { balance: balance == null ? 1000 : balance, betIndex: 1,
+    return { balance: balance == null ? ccInitial(1000) : balance, betIndex: 1,
       freeSpinsLeft: 0, fsMultiplier: 1, fsTotalWin: 0, lastWin: 0 };
   }
   // Applies a spin to game state. Returns result or {error}.
@@ -91,9 +129,11 @@
     var inFS = game.freeSpinsLeft > 0;
     if (!inFS && game.balance < bet) return { error: 'insufficient' };
     if (!inFS) game.balance -= bet; else game.freeSpinsLeft--;
-    var res = spin(rng, { bet: bet, freeSpin: inFS,
-      multiplier: inFS ? game.fsMultiplier : 1, forcedGrid: forcedGrid });
-    game.balance += res.totalWin;
+    var res = ccPick(function () { return spin(rng, { bet: bet, freeSpin: inFS,
+      multiplier: inFS ? game.fsMultiplier : 1, forcedGrid: forcedGrid }); },
+      ccForce(forcedGrid));
+    ccSettle(res, bet, inFS);
+    game.balance += res.totalWin; ccSync(game);
     game.lastWin = res.totalWin;
     var ladderUp = false;
     if (inFS) {

@@ -1,6 +1,25 @@
 'use strict';
 (function(){
- var S=window.LimboState, game=S.createGame({balance:1000,betIndex:1});
+ var S=window.LimboState;
+ /* CasiControl: shared wallet + admin control (guarded if absent). */
+ var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+ var CC_ID = 'limbo';
+ if (CC) CC.markIntegrated(CC_ID);
+ function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+ function ccSync(v) { if (CC) CC.syncBalance(v); }
+ function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+ function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+ function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+ function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+   return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+ function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+   if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+ function ccRefill(current, defAmt) { var amt = defAmt;
+   if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+     if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+   amt = Math.round(amt * 100) / 100;
+   if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+ var game=S.createGame({balance:ccInit(1000),betIndex:1});
  var $=function(id){return document.getElementById(id);};
  var rolling=false, auto=false, turbo=false, sound=true, autoTimer=null;
  function fmt(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});}
@@ -13,6 +32,7 @@
  function barPos(m){ /* log scale 1..100 */
    var v=Math.min(100,Math.max(1,m)); return (Math.log(v)/Math.log(100)*100); }
  function render(){
+   ccSync(game.state.balance);
    $('balanceVal').textContent=fmt(game.state.balance);
    $('betVal').textContent=fmt(game.bet());
    $('targetVal').textContent=fmt2(game.state.target)+'×';
@@ -43,7 +63,15 @@
    if(game.state.balance<game.bet()){ $('message').textContent='Tap BALANCE to refill!'; stopAuto(); beep(160,.25,'square'); return; }
    rolling=true; $('rollBtn').disabled=true; $('winBanner').hidden=true;
    $('resultVal').className=''; $('message').textContent='Rolling… how low can it go?';
-   var r; try{ r=game.roll(); }catch(e){ rolling=false; $('rollBtn').disabled=false; return; }
+   var ccF=ccDecision(S.winChance(game.state.target)), ccU;
+   if(ccF===true){ ccU=1-S.RTP/(game.state.target*(1.05+Math.random()*0.95)+0.02); }
+   else if(ccF===false){ var ccWant=Math.max(0.97,Math.min(game.state.target-0.02,
+     0.97+Math.random()*Math.max(0,game.state.target-0.99))); ccU=1-S.RTP/ccWant; }
+   var r; try{ r=game.roll(ccU); }catch(e){ rolling=false; $('rollBtn').disabled=false; return; }
+   if(r.payout>0){ var ccAdj=ccAdjust(r.payout,r.bet);
+     game.state.balance=Math.round((game.state.balance+ccAdj-r.payout)*100)/100;
+     r.payout=ccAdj; r.profit=Math.round((ccAdj-r.bet)*100)/100; game.state.lastWin=ccAdj; }
+   ccRecord(r.bet,r.payout); ccSync(game.state.balance);
    var dur=turbo?260:760, start=performance.now();
    beep(520,.12,'triangle');
    function tick(now){
@@ -82,7 +110,9 @@
  $('targetPlus').addEventListener('click',function(){targetStep(1);});
  document.querySelectorAll('#presets button').forEach(function(b){
    b.addEventListener('click',function(){game.setTarget(parseFloat(b.dataset.target));beep(640,.08);render();});});
- $('balancePlaque').addEventListener('click',function(){game.refill(1000);$('message').textContent='+1,000 coins refilled!';beep(880,.15,'triangle');render();});
+ $('balancePlaque').addEventListener('click',function(){var nb=ccRefill(game.state.balance,1000);
+   if(nb===null)return;var added=nb-game.state.balance;game.state.balance=nb;
+   $('message').textContent='+'+fmt(added)+' coins refilled!';beep(880,.15,'triangle');render();});
  $('autoBtn').addEventListener('click',function(){
    if(auto){stopAuto();return;}
    auto=true; this.classList.add('on'); this.innerHTML='AUTO <b>ON</b>'; doRoll(); });

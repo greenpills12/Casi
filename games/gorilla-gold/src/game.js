@@ -2,7 +2,7 @@
 /* Gorilla Gold UI: renders outcomes decided by src/state.js. */
 (function () {
   var S = window.GorillaGoldState;
-  var game = S.createGame(1000);
+  var game = S.createGame();
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
   var spinning = false, autoLeft = 0, turbo = false, sound = true;
@@ -277,7 +277,7 @@
     game.betIndex = Math.min(S.BETS.length - 1, game.betIndex + 1); updateHud(); blip(392, 0.07);
   });
   $('balancePlaque').addEventListener('click', function () {
-    game.balance += 1000; updateHud(); setBanner('+1,000 coins!'); blip(880, 0.15);
+    game.balance = window.CasiControl ? window.CasiControl.addWallet(1000) : game.balance + 1000; updateHud(); setBanner('+1,000 coins!'); blip(880, 0.15);
   });
   $('infoBtn').addEventListener('click', function () { $('helpOverlay').hidden = false; });
   $('helpClose').addEventListener('click', function () { $('helpOverlay').hidden = true; });

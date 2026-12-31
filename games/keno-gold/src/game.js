@@ -1,7 +1,14 @@
 'use strict';
 (function () {
   var K = window.KenoGold;
-  var balance = 1000, betIdx = 1, picks = new Set(), drawnSet = new Set(), hitSet = new Set();
+  var CC=window.CasiControl||null, CID='keno-gold';
+  function ccSync(){ if(CC) CC.syncBalance(balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+  var balance = CC?CC.initialBalance(1000):1000, betIdx = 1, picks = new Set(), drawnSet = new Set(), hitSet = new Set();
   var drawing = false, soundOn = true, lastWin = 0, audioCtx = null;
   var $ = function (id) { return document.getElementById(id); };
   var board = $('board'), cells = {};
@@ -51,7 +58,7 @@
     $('payRows').innerHTML = rows;
   }
   function render() {
-    $('balance').textContent = fmt(balance);
+    $('balance').textContent = fmt(balance); ccSync();
     $('win').textContent = fmt(lastWin);
     $('bet').textContent = fmt(bet());
     $('pickInfo').textContent = picks.size === 0 ? 'PICK UP TO 10 NUMBERS'
@@ -81,10 +88,20 @@
   function draw() {
     if (drawing || picks.size === 0) return;
     if (balance < bet()) { setMessage('Tap balance + for coins!'); return; }
-    drawing = true; lastWin = 0; balance -= bet(); clearDraw();
+    drawing = true; lastWin = 0; var betAmt = bet(); balance -= betAmt; clearDraw(); ccSync();
     setMessage('Gold balls dropping…'); render();
-    var drawn = K.drawNumbers();
-    var result = K.settle(Array.from(picks), drawn, bet());
+    /* outcome bias: resample the draw until profit/no-profit matches the controller */
+    function comb(n,k){ if(k<0||k>n) return 0; k=Math.min(k,n-k); var r=1;
+      for(var i=0;i<k;i++) r=r*(n-i)/(i+1); return r; }
+    var pWin=0;
+    for(var h=0;h<=picks.size;h++) if(K.multiplierFor(picks.size,h)>1)
+      pWin+=comb(picks.size,h)*comb(80-picks.size,20-h)/comb(80,20);
+    var force=ccForce(pWin), drawn, result;
+    for(var tries=0;;tries++){
+      drawn = K.drawNumbers();
+      result = K.settle(Array.from(picks), drawn, betAmt);
+      if(force===null||tries>=800||(result.win>betAmt)===force) break;
+    }
     var idx = 0;
     var timer = setInterval(function () {
       var num = drawn[idx++];
@@ -98,7 +115,8 @@
       render();
       if (idx >= 20) {
         clearInterval(timer);
-        drawing = false; lastWin = result.win; balance += result.win;
+        drawing = false; var paid = result.win>0?ccAdjust(result.win,betAmt):0;
+        lastWin = paid; balance += paid; ccRecord(betAmt,paid); result.win = paid;
         if (result.win > 0) {
           beep(1046, 0.3); setTimeout(function () { beep(1318, 0.35); }, 140);
           flyCoins();

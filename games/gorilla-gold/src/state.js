@@ -2,6 +2,44 @@
 // Local-demo authority: outcomes decided here; animation only shows them.
 (function (root) {
   'use strict';
+  // CasiControl integration: shared wallet + admin payout/win-frequency.
+  // Guarded - absent in node tests, so honest math/logic runs untouched.
+  var CC_ID = 'gorilla-gold';
+  function cc() { return root.CasiControl || null; }
+  if (cc()) cc().markIntegrated(CC_ID);
+  function ccForce(forced) { var c = cc(); return (!forced && c) ? c.shouldForceWin(CC_ID) : null; }
+  // Resample outcome toward forced win/lose (max 40 draws, first match wins,
+  // else best/worst seen). gen() must be side-effect free.
+  function ccPick(gen, force) {
+    var best = gen(), t, r;
+    if (force === null || force === undefined) return best;
+    for (t = 1; t < 40; t++) {
+      if (force ? best.totalWin > 0 : best.totalWin === 0) break;
+      r = gen();
+      if (force ? r.totalWin > best.totalWin : r.totalWin < best.totalWin) best = r;
+    }
+    return best;
+  }
+  // Adjust payout before credit/display; record the round once.
+  function ccSettle(res, bet, inFS) {
+    var c = cc(); if (!c) return res;
+    var raw = res.totalWin, paid = c.adjustPayout(raw, bet, CC_ID);
+    res.rawWin = raw;
+    if (paid !== raw) {
+      var k = raw > 0 ? paid / raw : 0;
+      ['lineWin', 'scatterWin', 'baseWin', 'digWin'].forEach(function (f) {
+        if (typeof res[f] === 'number') res[f] = Math.round(res[f] * k * 100) / 100; });
+      if (res.feature && typeof res.feature.featureWin === 'number')
+        res.feature.featureWin = Math.round(res.feature.featureWin * k * 100) / 100;
+      if (res.wins) res.wins.forEach(function (w) { w.amount = Math.round(w.amount * k * 100) / 100; });
+      res.totalWin = paid;
+    }
+    c.recordRound(CC_ID, inFS ? 0 : bet, paid);
+    return res;
+  }
+  function ccSync(game) { var c = cc(); if (c) c.syncBalance(game.balance); }
+  function ccInitial(def) { var c = cc(); return c ? c.initialBalance(def) : def; }
+
   var SYMBOLS = ['leopard','lemur','toucan','pangolin','A','K','Q','J','10','wild','banana'];
   var WEIGHTS = { leopard:55, lemur:70, toucan:85, pangolin:95, A:105, K:115,
                   Q:125, J:135, '10':145, wild:35, banana:88 };
@@ -142,16 +180,18 @@
       totalWin:totalWin };
   }
   function createGame(balance) {
-    return { balance: balance == null ? 1000 : balance, betIndex:1, lastWin:0 };
+    return { balance: balance == null ? ccInitial(1000) : balance, betIndex:1, lastWin:0 };
   }
   function playSpin(game, rng, forced) {
     var bet = BETS[game.betIndex];
     if (game.balance < bet) return { error:'insufficient' };
     game.balance -= bet;
     forced = forced || {};
-    var res = spin(rng, { bet:bet, forcedGrid:forced.grid,
-      forcedBananas:forced.bananas, forcedLandings:forced.landings });
-    game.balance += res.totalWin;
+    var res = ccPick(function () { return spin(rng, { bet:bet, forcedGrid:forced.grid,
+      forcedBananas:forced.bananas, forcedLandings:forced.landings }); },
+      ccForce(forced.grid));
+    ccSettle(res, bet, false);
+    game.balance += res.totalWin; ccSync(game);
     game.lastWin = res.totalWin;
     res.bet = bet; res.balance = game.balance;
     return res;

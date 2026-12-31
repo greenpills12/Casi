@@ -2,6 +2,44 @@
 // Local-demo authority: outcomes decided here; animation only shows them.
 (function (root) {
   'use strict';
+  // CasiControl integration: shared wallet + admin payout/win-frequency.
+  // Guarded - absent in node tests, so honest math/logic runs untouched.
+  var CC_ID = 'kim-jong-wung';
+  function cc() { return root.CasiControl || null; }
+  if (cc()) cc().markIntegrated(CC_ID);
+  function ccForce(forced) { var c = cc(); return (!forced && c) ? c.shouldForceWin(CC_ID) : null; }
+  // Resample outcome toward forced win/lose (max 40 draws, first match wins,
+  // else best/worst seen). gen() must be side-effect free.
+  function ccPick(gen, force) {
+    var best = gen(), t, r;
+    if (force === null || force === undefined) return best;
+    for (t = 1; t < 40; t++) {
+      if (force ? best.totalWin > 0 : best.totalWin === 0) break;
+      r = gen();
+      if (force ? r.totalWin > best.totalWin : r.totalWin < best.totalWin) best = r;
+    }
+    return best;
+  }
+  // Adjust payout before credit/display; record the round once.
+  function ccSettle(res, bet, inFS) {
+    var c = cc(); if (!c) return res;
+    var raw = res.totalWin, paid = c.adjustPayout(raw, bet, CC_ID);
+    res.rawWin = raw;
+    if (paid !== raw) {
+      var k = raw > 0 ? paid / raw : 0;
+      ['lineWin', 'scatterWin', 'baseWin', 'digWin'].forEach(function (f) {
+        if (typeof res[f] === 'number') res[f] = Math.round(res[f] * k * 100) / 100; });
+      if (res.feature && typeof res.feature.featureWin === 'number')
+        res.feature.featureWin = Math.round(res.feature.featureWin * k * 100) / 100;
+      if (res.wins) res.wins.forEach(function (w) { w.amount = Math.round(w.amount * k * 100) / 100; });
+      res.totalWin = paid;
+    }
+    c.recordRound(CC_ID, inFS ? 0 : bet, paid);
+    return res;
+  }
+  function ccSync(game) { var c = cc(); if (c) c.syncBalance(game.balance); }
+  function ccInitial(def) { var c = cc(); return c ? c.initialBalance(def) : def; }
+
   var SYMBOLS = ['leader','rocket','launcher','medal','watch','tank','flag',
                  'star','cheese','ace','wild','scatter'];
   var WEIGHTS = { leader:34, rocket:48, launcher:62, medal:74, watch:84,
@@ -76,7 +114,7 @@
       scatterWin: scatterWin, totalWin: Math.round(lineTotal + scatterWin) };
   }
   function createGame(balance) {
-    return { balance: balance == null ? 1000 : balance, betIndex: 4,
+    return { balance: balance == null ? ccInitial(1000) : balance, betIndex: 4,
       freeSpinsLeft: 0, fsTotalWin: 0, lastWin: 0, multiplier: 1 };
   }
   // forcedGrid / forcedMultiplier are test hooks only.
@@ -85,12 +123,18 @@
     var inFS = game.freeSpinsLeft > 0;
     if (!inFS && game.balance < bet) return { error: 'insufficient' };
     if (!inFS) game.balance -= bet; else game.freeSpinsLeft--;
-    var mult = inFS ? (forcedMultiplier != null ? forcedMultiplier : drawRocket(rng)) : 1;
+    // gen() is side-effect free so ccPick can resample; chosen outcome applied once.
+    var picked = ccPick(function () {
+      var m = inFS ? (forcedMultiplier != null ? forcedMultiplier : drawRocket(rng)) : 1;
+      var g = forcedGrid || drawGrid(rng);
+      var e = evaluate(g, bet, m);
+      return { mult: m, grid: g, ev: e, totalWin: e.totalWin };
+    }, ccForce(forcedGrid));
+    var mult = picked.mult, grid = picked.grid, ev = picked.ev;
     game.multiplier = mult;
-    var grid = forcedGrid || drawGrid(rng);
-    var ev = evaluate(grid, bet, mult);
     var awarded = ev.scatterCount >= 3 ? FREE_SPINS : 0;
-    game.balance += ev.totalWin;
+    ccSettle(ev, bet, inFS); // adjusts ev.totalWin before credit/display
+    game.balance += ev.totalWin; ccSync(game);
     game.lastWin = ev.totalWin;
     if (inFS) {
       game.fsTotalWin += ev.totalWin;
@@ -101,7 +145,7 @@
     }
     return { grid: grid, wins: ev.wins, lineWin: ev.lineWin,
       scatterCount: ev.scatterCount, scatterCells: ev.scatterCells,
-      scatterWin: ev.scatterWin, totalWin: ev.totalWin,
+      scatterWin: ev.scatterWin, totalWin: ev.totalWin, rawWin: ev.rawWin,
       multiplier: mult, rocketLaunched: inFS && mult > 1,
       freeSpinsAwarded: awarded, bet: bet, inFreeSpins: inFS,
       balance: game.balance, freeSpinsLeft: game.freeSpinsLeft,

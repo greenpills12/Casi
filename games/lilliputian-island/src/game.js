@@ -8,11 +8,13 @@
   var NAMES = { wild:'Gulliver (Wild)', scatter:'Treasure Chest', king:'King', queen:'Queen',
     soldier:'Soldier', ship:'Ship', castle:'Castle', rope:'Ropes', coin:'Gold Coin', egg:'Egg' };
 
-  var game = S.createGame(1000);
+  var game = S.createGame();
   try {
     var saved = JSON.parse(localStorage.getItem('lilliputian-island') || 'null');
     if (saved && typeof saved.balance === 'number') {
-      game.balance = saved.balance; game.betIndex = saved.betIndex || 1;
+      // Shared wallet (CasiControl, via createGame) wins over per-game saved balance.
+      if (!window.CasiControl) game.balance = saved.balance;
+      game.betIndex = saved.betIndex || 1;
     }
   } catch (e) { /* fresh start */ }
   var soundOn = true, turbo = false, spinning = false;
@@ -252,7 +254,7 @@
   $('backBtn').addEventListener('click', function () {
     if (window.GamePackageAdapter) window.GamePackageAdapter.exitToLobby(); });
   $('refillBtn').addEventListener('click', function () {
-    game.balance += 1000; message('The islanders gift you 1,000 coins.'); render(); });
+    game.balance = window.CasiControl ? window.CasiControl.addWallet(1000) : game.balance + 1000; message('The islanders gift you 1,000 coins.'); render(); });
 
   // paytable modal content from the same PAY table the logic pays with
   var pt = $('paytable');

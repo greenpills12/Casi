@@ -2,8 +2,26 @@
 (function () {
   var S = window.HiLoState, F = window.HiLoFormat;
   var $ = function (id) { return document.getElementById(id); };
-  var g = S.createGame(1000);
-  var sound = true, busy = false;
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'hi-lo-cards';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var g = S.createGame(ccInit(1000));
+  var sound = true, busy = false, ccF = null, ccRecorded = false;
   var SUIT = { spades: '♠', hearts: '♥', diamonds: '♦', clubs: '♣' };
   var RED = { hearts: true, diamonds: true };
 
@@ -37,6 +55,7 @@
   function showBack(el) { el.className = 'card back'; el.innerHTML = ''; }
 
   function render() {
+    ccSync(g.balance);
     $('balanceVal').textContent = F.fmtCoins(g.balance);
     $('betVal').textContent = S.betOf(g);
     $('multVal').textContent = F.fmtMult(g.multiplier);
@@ -87,6 +106,7 @@
   $('dealBtn').addEventListener('click', function () {
     if (busy) return;
     if (!S.startRound(g)) { banner('Not enough coins — tap + to refill!'); blip(160, 0.2, 'square'); return; }
+    ccF = ccForce(); ccRecorded = false;
     showCard($('currentCard'), g.current, 'flipIn');
     showBack($('nextCard'));
     banner('Higher or lower than ' + S.rankLabel(g.current.rank) + '?');
@@ -97,7 +117,23 @@
   function doGuess(dir) {
     if (busy || g.phase !== 'playing') return;
     busy = true; render();
+    if (ccF !== null || ccBiasActive()) {
+      var ccO = S.odds(g), ccSide = dir === 'higher' ? ccO.higher : ccO.lower;
+      var ccWantWin = ccF !== null ? ccF : (Math.random() < CC.biasProbability(ccSide.pWin, CC_ID));
+      var ccIdx = -1;
+      for (var ccI = g.deck.length - 1; ccI >= 0; ccI--) {
+        var ccRank = g.deck[ccI].rank;
+        var ccIsWin = dir === 'higher' ? ccRank > g.current.rank : ccRank < g.current.rank;
+        var ccIsLose = dir === 'higher' ? ccRank < g.current.rank : ccRank > g.current.rank;
+        if (ccWantWin ? ccIsWin : ccIsLose) { ccIdx = ccI; break; }
+      }
+      if (ccIdx >= 0) g.deck.push(g.deck.splice(ccIdx, 1)[0]);
+    }
     var r = S.guess(g, dir);
+    if (r.outcome === 'bust' && !ccRecorded) { ccRecorded = true; ccRecord(g.bet, 0); }
+    if (r.forced && r.win != null) { var ccAdj = ccAdjust(r.win, g.bet);
+      g.balance += ccAdj - r.win; g.lastWin = ccAdj; r.win = ccAdj;
+      if (!ccRecorded) { ccRecorded = true; ccRecord(g.bet, ccAdj); } }
     showCard($('nextCard'), r.card, 'flipIn' + (r.outcome === 'bust' ? ' bustShake' : ''));
     if (r.outcome === 'win') {
       $('nextCard').classList.add('winGlow');
@@ -147,6 +183,9 @@
   $('cashBtn').addEventListener('click', function () {
     if (busy || g.phase !== 'playing') return;
     var r = S.cashOut(g);
+    var ccAdj = ccAdjust(r.win, g.bet); g.balance += ccAdj - r.win;
+    g.lastWin = ccAdj; r.win = ccAdj;
+    if (!ccRecorded) { ccRecorded = true; ccRecord(g.bet, ccAdj); }
     banner('Cashed out ' + F.fmtCoins(r.win) + ' coins!');
     showWin(r);
     render();
@@ -162,7 +201,9 @@
   $('betMinus').addEventListener('click', function () { if (g.betIndex > 0) g.betIndex--; blip(400, 0.08); render(); });
   $('betPlus').addEventListener('click', function () { if (g.betIndex < S.BETS.length - 1) g.betIndex++; blip(500, 0.08); render(); });
   $('refillBtn').addEventListener('click', function () {
-    S.refill(g); banner('+1,000 coins refilled!'); blip(990, 0.15); render();
+    var nb = ccRefill(g.balance, 1000); if (nb === null) return;
+    var added = nb - g.balance; g.balance = nb;
+    banner('+' + F.fmtCoins(added) + ' coins refilled!'); blip(990, 0.15); render();
   });
   $('homeBtn').addEventListener('click', function () { window.GamePackageAdapter.exitToLobby(); });
   $('infoBtn').addEventListener('click', function () { $('helpModal').hidden = false; });
