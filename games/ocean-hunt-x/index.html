@@ -272,6 +272,18 @@ const state={
   cannonLv:6,cannonProg:68,
   tweak:{fishSpeed:100,catchRate:100,payout:100,bulletSpeed:100,fishCount:100},
 };
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='ocean-hunt-x';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.balance);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.balance=CC.wallet();}return true;};
+if(CC)state.balance=CC.initialBalance(258680);
+
 
 /* ============ layers ============ */
 const bgLayer=new PIXI.Container(),fishLayer=new PIXI.Container(),
@@ -294,6 +306,8 @@ uiLayer.addChild(panel(964+DX,24,236,52,26,0x0a1e3d,C.edge,0.92));
 const balCoin=sprite(TEX.coinGreen,994+DX,50,38,38);uiLayer.addChild(balCoin);
 const balText=txt(fmt2(state.balance),22);balText.anchor.set(0,0.5);
 balText.position.set(1020+DX,51);uiLayer.addChild(balText);
+balText.eventMode='static';balText.cursor='pointer';
+balText.on('pointertap',()=>{if(ccRefill()){ccSync();refreshUI();}});
 const gearBtn=button(1208+DX,24,48,48,'',0x0a2a4d,C.edge,20);uiLayer.addChild(gearBtn);
 gearBtn.addChild(sprite(TEX.iconSettings,24,24,32,30));
 const infoBtn=button(908+DX,24,48,48,'',0x0a2a4d,C.edge,22);uiLayer.addChild(infoBtn);
@@ -529,7 +543,7 @@ function shootAt(target){
   const cost=shotCost();
   if(state.balance<cost){banner('NOT ENOUGH BALANCE');return;}
   lastShot=now;
-  state.balance-=cost;
+  state.balance-=cost;ccSync();
   const tx=target?target.x:cannonBase.x,ty=target?target.y:120;
   // aim from the cannon pivot; the bullet leaves from the actual barrel tip
   const ang=Math.atan2(ty-cannonBase.y,tx-cannonBase.x);
@@ -542,12 +556,14 @@ function shootAt(target){
   b.rotation=clamp+Math.PI/2;
   const bs=760*(state.tweak.bulletSpeed/100);
   b._vx=Math.cos(clamp)*bs;b._vy=Math.sin(clamp)*bs;b._dead=false;
+  b._cost=cost;b._force=ccForce();
   fxLayer.addChild(b);bullets.push(b);
   refreshUI();
 }
-function catchFish(f){
-  const payout=Math.round(state.bet*POWERS[state.power]*f._kind.mult*
-    (state.tweak.payout/100));
+function catchFish(f,cost){
+  cost=cost||shotCost();
+  const payout=ccAdj(Math.round(cost*f._kind.mult*
+    (state.tweak.payout/100)),cost);
   explode(f.x,f.y,f._kind.mult>=4);
   floater(f.x,f.y-46,'+'+fmt2(payout),0xffd94d,f._kind.mult>=4?34:24);
   // coins fly to balance
@@ -556,16 +572,22 @@ function catchFish(f){
     c._t=-i*0.05;fxLayer.addChild(c);coinFly.push(c);}
   state.balance+=payout;
   state.cannonProg+=2+f._kind.mult;
+  let bonusPaid=0;
   if(state.cannonProg>=100){state.cannonProg-=100;
-    const bonus=state.bet*10;state.balance+=bonus;
-    banner('CANNON BONUS +'+fmt2(bonus));}
+    bonusPaid=ccAdj(state.bet*10,cost);state.balance+=bonusPaid;
+    banner('CANNON BONUS +'+fmt2(bonusPaid));}
+  ccSync();ccRecord(cost,payout+bonusPaid);
   removeFish(f);
   refreshUI();
 }
-function hitFish(f){
+function hitFish(f,b){
+  const cost=(b&&b._cost)||shotCost();
   const p=Math.min(0.95,(0.9/f._kind.mult)*(state.tweak.catchRate/100));
-  if(Math.random()<p)catchFish(f);
-  else{f._shake=0.35;explode(f.x,f.y,false);}
+  const force=b?b._force:null;
+  const caught=force!==null&&force!==undefined?force
+    :Math.random()<(CC?CC.biasProbability(p,CC_ID):p);
+  if(caught)catchFish(f,cost);
+  else{f._shake=0.35;explode(f.x,f.y,false);ccRecord(cost,0);}
 }
 
 /* ============ UI refresh ============ */
@@ -691,11 +713,12 @@ app.ticker.add(()=>{try{
   // bullets
   bullets=bullets.filter(b=>{if(b._dead||b.destroyed)return false;
     b.x+=b._vx*dt;b.y+=b._vy*dt;
-    if(b.x<-40||b.x>W+40||b.y<-40||b.y>H+40){safeDestroy(b);return false;}
+    if(b.x<-40||b.x>W+40||b.y<-40||b.y>H+40){
+      ccRecord(b._cost||0,0);safeDestroy(b);return false;}
     for(const f of fishes.slice()){
       if(f._dead||f.destroyed)continue;
       if(Math.abs(b.x-f.x)<f._w*0.44&&Math.abs(b.y-f.y)<f._h*0.52){
-        safeDestroy(b);hitFish(f);return false;}}
+        safeDestroy(b);hitFish(f,b);return false;}}
     return true;});
 
   // hold to fire continuously (water or BET & SHOOT button)
