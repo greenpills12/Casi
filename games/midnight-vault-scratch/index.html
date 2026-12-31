@@ -631,6 +631,18 @@ const LAYOUTS={
 const distinctSpots=t=>t.brand==='VX'?CROSSWORD.spots:t.brand==='NM'?NEO_GAMES[t.price].spots:VR_GAMES[t.price].spots;
 const lay=()=>LAYOUTS[state.ticket?state.ticket.type.brand:'MV'];
 const state={balance:500,packs:{},ticket:null,lastType:null};
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='midnight-vault-scratch';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.balance);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.balance=CC.wallet();}return true;};
+if(CC)state.balance=CC.initialBalance(500);
+
 TYPES.forEach(t=>{
   state.packs[t.id]={packId:String(1000+Math.floor(Math.random()*9000)),
     next:Math.floor(Math.random()*Math.max(1,t.pack-10)),size:t.pack};
@@ -881,6 +893,21 @@ function genDistinct(t){
 }
 /* ===== ticket generation (real pack behavior) ===== */
 function genTicket(t){
+  /* CasiControl win-frequency: resample ticket toward win/lose */
+  const force=ccForce();
+  if(force!==null){
+    const pack=state.packs[t.id],savedNext=pack.next,savedId=pack.packId;
+    let tk=null;
+    for(let i=0;i<200;i++){
+      pack.next=savedNext;pack.packId=savedId;
+      tk=genTicketOnce(t);
+      if((tk.totalWin>0)===force)break;
+    }
+    return tk;
+  }
+  return genTicketOnce(t);
+}
+function genTicketOnce(t){
   const pack=state.packs[t.id];
   if(pack.next>=pack.size){ // pack sold out -> new pack rolls in
     pack.packId=String(1000+Math.floor(Math.random()*9000));pack.next=0;
@@ -986,8 +1013,12 @@ function savePending(){
     totalWin:tk.totalWin,balance:state.balance});
 }
 function buy(t){
-  if(state.balance<t.price){$('msg').textContent='Not enough balance for a $'+t.price+' ticket.';return;}
-  state.balance-=t.price;state.lastType=t;
+  if(state.balance<t.price){
+    if(ccRefill()){ccSync();renderSlots();
+      $('msg').textContent='Wallet loaded — tap BUY again.';}
+    else $('msg').textContent='Not enough balance for a $'+t.price+' ticket.';
+    return;}
+  state.balance-=t.price;state.lastType=t;ccSync();
   state.ticket=genTicket(t);
   sfx.vend();
 savePending();renderSlots();showTicket(true);openTicketMode();
@@ -1297,7 +1328,9 @@ bindScratch($('barcodeScratch'),20,final=>{
 function payOut(){
   const tk=state.ticket;
   if(tk.paid)return;tk.paid=true;store.del('casi-pending-ticket');
-  state.balance+=tk.totalWin;renderSlots();syncTicketMode();
+  tk.totalWin=ccAdj(tk.totalWin,tk.type.price);
+  state.balance+=tk.totalWin;ccSync();ccRecord(tk.type.price,tk.totalWin);
+  renderSlots();syncTicketMode();
 }
 function resultMsg(prefix){
   setTimeout(syncTicketMode,0);
@@ -1318,11 +1351,12 @@ function finishPlay(){
 function checkBarcode(){
   const tk=state.ticket;if(!tk||tk.checked)return;tk.checked=true;
   const c=$('barcodeScratch');c.getContext('2d').clearRect(0,0,c.width,c.height);
+  payOut(); /* adjusts totalWin before stamp/msg display it */
   const stamp=$('checkStamp');
   stamp.textContent=tk.totalWin>0?('WIN '+fmt(tk.totalWin)):'NO WIN';
   stamp.style.color=tk.totalWin>0?'#0a7a2a':'#b02020';
   stamp.style.display='flex';
-  payOut();resultMsg('Barcode checked:');
+  resultMsg('Barcode checked:');
 }
 $('btnCheck').addEventListener('click',checkBarcode);
 $('btnAgain').addEventListener('click',()=>{
@@ -1379,7 +1413,9 @@ $('infoClose').addEventListener('click',()=>$('infoModal').classList.remove('ope
   const p=store.get('casi-pending-ticket');
   if(!p)return;
   store.del('casi-pending-ticket');
+  p.totalWin=ccAdj(p.totalWin,p.price);
   state.balance=(typeof p.balance==='number'?p.balance:state.balance)+p.totalWin;
+  ccSync();ccRecord(p.price,p.totalWin);
   renderSlots();
   $('receiptText').innerHTML=
     'Your last ticket was not finished before you left.<br><br>'+
@@ -1393,6 +1429,10 @@ $('infoClose').addEventListener('click',()=>$('infoModal').classList.remove('ope
 $('receiptOk').addEventListener('click',()=>$('receiptModal').classList.remove('open'));
 $('infoModal').addEventListener('click',e=>{
   if(e.target.id==='infoModal')$('infoModal').classList.remove('open');
+});
+$('balance').addEventListener('click',()=>{
+  if(ticketUnfinished())return;
+  if(ccRefill()){ccSync();renderSlots();}
 });
 renderSlots();
 </script></body></html>
