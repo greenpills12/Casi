@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Chicken Road</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <header>
+    <button id="homeBtn" class="medallion" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>
+    </button>
+    <div id="logo" role="img" aria-label="Chicken Road"></div>
+    <div class="plaque" id="balPlaque"><span class="plabel">BALANCE</span><span class="pval"><i class="coin"></i><b id="balance">1,000</b></span><button id="refillBtn" aria-label="Refill">+</button></div>
+    <button id="soundBtn" class="medallion" aria-label="Sound">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg>
+    </button>
+    <button id="infoBtn" class="medallion" aria-label="How to play"><span class="infoI">i</span></button>
+  </header>
+
+  <div id="scene">
+    <div id="world">
+      <div id="road"></div>
+      <div id="signs"></div>
+      <div id="cars"></div>
+      <div id="chicken"><div id="chickenImg"></div><div id="feathers"></div></div>
+      <div id="finishFlag"><span>FINISH</span></div>
+    </div>
+    <div id="banner">Cross the road, chicken!</div>
+    <div id="toast"></div>
+  </div>
+
+  <footer>
+    <div class="plaque" id="betPlaque">
+      <span class="plabel">BET</span>
+      <span class="stepper"><button id="betMinus" aria-label="Bet down">−</button><b id="betVal">100</b><button id="betPlus" aria-label="Bet up">+</button></span>
+    </div>
+    <div id="diffWrap">
+      <span class="plabel diffLabel">TRAFFIC</span>
+      <div id="diffRow">
+        <button class="diffBtn sel" data-diff="easy">EASY</button>
+        <button class="diffBtn" data-diff="medium">MEDIUM</button>
+        <button class="diffBtn" data-diff="hard">HARD</button>
+        <button class="diffBtn" data-diff="extreme">EXTREME</button>
+      </div>
+    </div>
+    <div class="plaque" id="multPlaque"><span class="plabel" id="multLabel">NEXT LANE</span><span class="pval"><b id="multVal">×1.01</b></span><span class="psub" id="chanceVal">96% safe</span></div>
+    <button id="goBtn"><span id="goText">GO!</span></button>
+    <button id="cashBtn" disabled><span class="cashLabel">CASH OUT</span><span class="cashVal"><i class="coin"></i><b id="cashVal">0</b></span></button>
+  </footer>
+
+  <div id="helpOverlay" hidden>
+    <div id="helpCard">
+      <h2>HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="hstep"><div class="hicon hChicken"></div><p>Tap GO!<br>Chicken hops a lane</p></div>
+        <div class="hstep"><div class="hicon hCar"></div><p>Dodge the cars!<br>Crash = lose bet</p></div>
+        <div class="hstep"><div class="hicon hMult">×7.97</div><p>Every lane<br>bigger multiplier</p></div>
+        <div class="hstep"><div class="hicon hCash"><i class="coin"></i></div><p>Cash out anytime<br>or cross all 20!</p></div>
+      </div>
+      <div id="helpOdds"></div>
+      <p id="helpFine">Each lane is an independent chance. Multiplier = 97% ÷ (safe chance)<sup>lanes</sup>, so every cash-out point returns 97% on average (RTP 97%). Harder traffic = lower safe chance, much bigger multipliers.</p>
+      <button id="helpClose">CLOSE</button>
+    </div>
+  </div>
+  <div id="winOverlay" hidden>
+    <div id="winCard">
+      <div id="winChicken"></div>
+      <h2 id="winTitle">YOU MADE IT!</h2>
+      <div id="winAmt"><i class="coin"></i><b id="winVal">0</b></div>
+      <button id="winClose">COLLECT</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+<script src="ui/layout.js"></script>
+</body>
+</html>

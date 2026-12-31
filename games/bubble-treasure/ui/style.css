@@ -1,0 +1,79 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#032a3d;font-family:'Baloo 2',sans-serif}
+#stage{position:absolute;width:918px;height:426px;left:50%;top:50%;transform-origin:center;overflow:hidden}
+#bg{position:absolute;inset:0;background:var(--bg) center/cover no-repeat}
+#bubblesBg{position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background:radial-gradient(circle at 12% 78%,transparent 0 9px,rgba(190,245,255,.5) 10px,transparent 12px),
+ radial-gradient(circle at 88% 66%,transparent 0 7px,rgba(190,245,255,.45) 8px,transparent 10px),
+ radial-gradient(circle at 78% 22%,transparent 0 5px,rgba(190,245,255,.4) 6px,transparent 8px);
+ animation:rise 7s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(8px)}to{transform:translateY(-14px)}}
+#homeBtn{position:absolute;left:14px;top:12px;width:46px;height:46px;background:var(--home) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,20,40,.55));z-index:30}
+#logo{position:absolute;left:66px;top:4px;width:150px;height:62px;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(0,20,40,.5));z-index:5}
+#helpBtn,#soundBtn{position:absolute;top:12px;width:46px;height:46px;border-radius:50%;border:3px solid #f6c453;
+ background:radial-gradient(circle at 32% 28%,#7ff3ff,#0a7fa8 58%,#064e6e);color:#fff8dc;
+ font-family:'Luckiest Guy';font-size:22px;text-shadow:0 2px 0 #04374d;box-shadow:0 4px 8px rgba(0,20,40,.5),inset 0 2px 4px #fff9;cursor:pointer;z-index:30}
+#helpBtn{right:14px}#soundBtn{right:70px}
+.plaque{background:linear-gradient(180deg,rgba(4,74,96,.94),rgba(3,44,66,.96));border:3px solid #f6c453;border-radius:20px;
+ box-shadow:0 6px 14px rgba(0,15,35,.55),inset 0 0 0 2px rgba(127,243,255,.35),inset 0 2px 6px rgba(255,255,255,.25)}
+#leftPanel{position:absolute;left:16px;top:78px;width:176px;padding:16px 18px 14px;z-index:10}
+#rightPanel{position:absolute;right:16px;top:78px;width:164px;padding:14px 16px;text-align:center;z-index:10}
+.stat{margin-bottom:9px;text-align:center}
+.label{display:block;font-family:'Luckiest Guy';font-size:13px;letter-spacing:1.5px;color:#8ff4ff;text-shadow:0 2px 0 #04374d}
+.label.center{text-align:center}
+.value{display:flex;align-items:center;gap:7px;justify-content:center;margin-top:1px}
+.value b{font-family:'Luckiest Guy';font-size:23px;font-weight:400;color:#fff3c4;text-shadow:0 2px 0 #7a4a00,0 0 10px rgba(246,196,83,.45)}
+.coin{display:inline-block;width:24px;height:24px;background:var(--coin) center/contain no-repeat;flex:none}
+.coin.sm{width:17px;height:17px;vertical-align:-3px}
+#progressWrap{height:14px;border-radius:8px;background:#022638;border:2px solid #f6c453;overflow:hidden;margin:2px 0 11px}
+#progress{height:100%;width:0%;background:linear-gradient(90deg,#19d3a2,#ffe066);border-radius:6px;transition:width .35s}
+#nextBubble{width:62px;height:62px;margin:6px auto 10px;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 4px 6px rgba(0,20,40,.5))}
+.gemBtn{display:block;width:100%;margin:8px 0;padding:9px 6px;border-radius:15px;border:3px solid #f6c453;cursor:pointer;
+ background:linear-gradient(180deg,#ff7ac2,#d63384 60%,#a4135f);color:#fff8dc;font-family:'Luckiest Guy';font-size:16px;letter-spacing:1px;
+ text-shadow:0 2px 0 #6d0a3d;box-shadow:0 4px 8px rgba(0,15,35,.5),inset 0 2px 4px #fff8}
+.gemBtn:active{transform:scale(.96)}
+.gemBtn.big{width:auto;margin:12px auto 2px;padding:11px 34px;font-size:19px}
+#entryNote{margin-top:10px;color:#d8fbff;font-weight:800;font-size:14px;line-height:1.45;text-shadow:0 1px 0 #032638}
+#boardWrap{position:absolute;left:224px;top:52px;width:470px;height:360px;z-index:8}
+#board{position:absolute;inset:0;border-radius:24px;border:4px solid rgba(246,196,83,.9);
+ background:linear-gradient(180deg,rgba(3,52,78,.58),rgba(2,34,56,.72));
+ box-shadow:inset 0 0 0 2px rgba(127,243,255,.3),inset 0 0 34px rgba(0,180,220,.25),0 8px 18px rgba(0,15,35,.5)}
+#aim{position:absolute;inset:0;z-index:12;pointer-events:none}
+#fx{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:visible}
+.bubble{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;background:center/contain no-repeat;
+ filter:drop-shadow(0 3px 4px rgba(0,20,40,.45));z-index:10}
+.bub-red{background-image:var(--red)}.bub-blue{background-image:var(--blue)}
+.bub-green{background-image:var(--green)}.bub-yellow{background-image:var(--yellow)}
+.bub-purple{background-image:var(--purple)}.bub-pink{background-image:var(--pink)}
+.bub-rainbow{background-image:var(--rainbow)}.bub-bomb{background-image:var(--bomb)}
+.bubble.pop{animation:pop .32s ease-out forwards}
+@keyframes pop{40%{transform:scale(1.45)}100%{transform:scale(0);opacity:0}}
+.bubble.drop{animation:drop .55s ease-in forwards}
+@keyframes drop{to{transform:translateY(190px) scale(.7);opacity:0}}
+#cannon{position:absolute;left:50%;bottom:30px;width:86px;height:72px;margin-left:-43px;background:var(--cannon) center/contain no-repeat;
+ transform-origin:50% 82%;filter:drop-shadow(0 5px 7px rgba(0,20,40,.55));z-index:14;pointer-events:none}
+#currentBubble{position:absolute;left:50%;bottom:92px;width:40px;height:40px;margin-left:-20px;background-position:center;background-size:contain;background-repeat:no-repeat;z-index:15;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,20,40,.5))}
+#banner{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:20;white-space:nowrap;
+ padding:6px 26px;border-radius:999px;border:3px solid #f6c453;
+ background:linear-gradient(180deg,rgba(6,94,120,.95),rgba(3,52,78,.97));
+ font-family:'Luckiest Guy';font-size:17px;letter-spacing:.6px;color:#fff3c4;text-shadow:0 2px 0 #04374d;
+ box-shadow:0 5px 12px rgba(0,15,35,.55),inset 0 2px 4px #fff6}
+.flyCoin{position:absolute;width:26px;height:26px;background:var(--coin) center/contain no-repeat;z-index:18;animation:fly .8s ease-in forwards}
+@keyframes fly{to{transform:translate(-250px,-300px) scale(.6);opacity:.2}}
+.scorePop{position:absolute;font-family:'Luckiest Guy';font-size:20px;color:#ffe066;text-shadow:0 2px 0 #7a4a00;z-index:18;animation:scoreUp .9s ease-out forwards}
+@keyframes scoreUp{to{transform:translateY(-46px);opacity:0}}
+.hidden{display:none!important}
+#overlay,#help{position:absolute;inset:0;z-index:40;background:rgba(1,24,40,.55);display:flex;align-items:center;justify-content:center}
+#overlayCard{width:420px;padding:26px 34px;text-align:center}
+#overlayTitle{font-family:'Luckiest Guy';font-size:36px;color:#ffe066;text-shadow:0 3px 0 #7a4a00,0 0 18px rgba(246,196,83,.6)}
+#overlayBody{margin-top:10px;color:#e8fdff;font-weight:800;font-size:18px;line-height:1.55}
+#helpCard{width:700px;padding:20px 30px 18px;text-align:center}
+#helpCard h2{font-family:'Luckiest Guy';font-weight:400;font-size:30px;letter-spacing:2px;color:#8ff4ff;text-shadow:0 3px 0 #04374d}
+.steps{display:flex;gap:14px;margin:14px 0 8px}
+.step{flex:1;background:rgba(2,40,62,.75);border:2px solid rgba(246,196,83,.75);border-radius:16px;padding:12px 8px}
+.stepIcon{display:block;width:58px;height:58px;margin:0 auto 6px;background-position:center;background-size:contain;background-repeat:no-repeat}
+.step p{color:#fff3c4;font-weight:800;font-size:15px}
+.fine{color:#c9f6ff;font-weight:700;font-size:13.5px;line-height:1.5;padding:0 18px}
+
+#leftArt{height:58px;margin-top:4px;background:var(--chest) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,20,40,.5))}
+#rightArt{height:52px;margin-top:8px;background:var(--shell) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,20,40,.5))}
