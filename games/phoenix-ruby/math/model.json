@@ -1,0 +1,91 @@
+{
+  "authority": "local-demo",
+  "currency": "LOCAL_COINS",
+  "exactComponents": "base line RTP 70.68% (exact: full 12^5 line-outcome enumeration x20 lines) + scatter RTP 2.96% (exact binomial, 15 cells), trigger probability 0.990% per base spin; free-spins value incl. rising multiplier is simulation-only",
+  "freeSpinFrequency": "~112 free spins per 1000 base spins (incl. retriggers), trigger ~10.1 per 1000; highest multiplier reached in sim x18",
+  "freeSpins": {
+    "count": 10,
+    "rebirthMultiplier": "starts x1; current multiplier multiplies LINE wins only (scatter pay never multiplied); after any free spin with a line win it rises +1x for the next free spin; survives retriggers, resets to x1 when the feature ends",
+    "retrigger": "+10, same bet"
+  },
+  "grid": "5x3, 20 fixed paylines, left to right, line pays are multiples of line bet (total bet / 20)",
+  "hitFrequency": "~29.8% of base spins return > 0",
+  "paytableXLineBet": {
+    "phoenix": [
+      100,
+      400,
+      2000
+    ],
+    "ruby": [
+      75,
+      300,
+      1000
+    ],
+    "crown": [
+      50,
+      200,
+      600
+    ],
+    "egg": [
+      40,
+      150,
+      400
+    ],
+    "ring": [
+      30,
+      100,
+      300
+    ],
+    "feather": [
+      20,
+      70,
+      175
+    ],
+    "lotus": [
+      15,
+      50,
+      125
+    ],
+    "ace": [
+      10,
+      40,
+      100
+    ],
+    "king": [
+      10,
+      30,
+      90
+    ],
+    "queen": [
+      10,
+      20,
+      60
+    ],
+    "wild": [
+      200,
+      1000,
+      5000
+    ]
+  },
+  "scatterPayXTotalBet": {
+    "3": 2,
+    "4": 10,
+    "5": 50
+  },
+  "simulatedRTP": "93.99% over 600,000 base spins incl. free spins (seeded mulberry32 sim of src/state.js playSpin, seed 987654321, bet 100; base line 70.2%, scatter 3.0%, free spins 20.7%)",
+  "weightsPerReel": {
+    "phoenix": 38,
+    "ruby": 52,
+    "crown": 68,
+    "egg": 78,
+    "ring": 88,
+    "feather": 98,
+    "lotus": 108,
+    "ace": 118,
+    "king": 128,
+    "queen": 139,
+    "wild": 35,
+    "scatter": 30
+  },
+  "wild": "substitutes for every symbol except scatter; pure wild run pays the wild row"
+}
