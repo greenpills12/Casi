@@ -1,8 +1,10 @@
-const CACHE = 'casi-casino-v32';
+const CACHE = 'casi-casino-v33';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './shared/casi-control.js',
+  './admin/index.html',
   './games/angry-bulls/index.html',
   './games/baccarat/index.html',
   './games/baccarat/ui/assets.css',

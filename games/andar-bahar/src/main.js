@@ -1,7 +1,14 @@
 'use strict';
 (function(){
 const S = window.AndarBaharState;
-const g = S.createGame(5000);
+  var CC=window.CasiControl||null, CID='andar-bahar';
+  function ccSync(){ if(CC) CC.syncBalance(g.balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+const g = S.createGame(CC?CC.initialBalance(5000):5000);
 const $ = id => document.getElementById(id);
 const SUIT = {spades:'♠', hearts:'♥', diamonds:'♦', clubs:'♣'};
 let timer = null, turbo = false, sound = true, audio = null;
@@ -22,7 +29,7 @@ function cardEl(card, match){
   return d;
 }
 function render(){
-  $('balance').textContent = fmt(g.balance);
+  $('balance').textContent = fmt(g.balance); ccSync();
   $('win').textContent = fmt(g.win);
   $('bet').textContent = fmt(S.betOf(g));
   document.querySelectorAll('.stakeVal').forEach(e=>e.textContent=fmt(S.sideStakeOf(g)));
@@ -48,8 +55,24 @@ function setMsg(t){ $('message').textContent = t; }
 function deal(){
   if(g.phase==='dealing') return;
   $('winBanner').hidden = true;
-  if(S.refill(g)) setMsg('Free refill! +5,000 coins');
-  const r = S.startRound(g);
+  if(g.balance < S.totalStakeOf(g)){ g.balance += 5000; setMsg('Free refill! +5,000 coins'); ccSync(); }
+  const roundStake = S.totalStakeOf(g);
+  /* outcome bias: resample the deck until profit/no-profit matches the controller */
+  const force = ccForce(g.side==='andar' ? S.P_ANDAR : S.P_BAHAR);
+  let deck = null;
+  if(force !== null){
+    const simWin = d => { const c=d.slice(), j=c.pop(); let n=0;
+      while(c.length){ const card=c.pop(); n++;
+        if(card.rank===j.rank){ const side=n%2===1?'andar':'bahar'; let w=0;
+          if(g.side===side) w+=Math.round(S.betOf(g)*S.PAY[side]);
+          if(g.sideFirst&&n===1) w+=Math.round(S.sideStakeOf(g)*S.PAY.first);
+          if(g.sideQuick&&n<=5) w+=Math.round(S.sideStakeOf(g)*S.PAY.quick);
+          return w; } }
+      return 0; };
+    for(let tries=0;tries<600;tries++){ deck=S.shuffle(S.buildDeck());
+      if((simWin(deck)>roundStake)===force) break; }
+  }
+  const r = S.startRound(g, null, deck || undefined);
   if(r.error){ setMsg('Not enough coins for that bet!'); beep(160,.2); render(); return; }
   $('andarPile').innerHTML = ''; $('baharPile').innerHTML = '';
   const jc = $('jokerCard'); jc.className = 'card' + ((r.joker.suit==='hearts'||r.joker.suit==='diamonds')?' red':'');
@@ -66,6 +89,8 @@ function deal(){
         ' — hunting ' + S.RANKS[g.joker.rank-1] + '…');
       render(); timer = setTimeout(step, turbo ? 130 : 460);
     } else {
+      if(g.win>0){ const adj=ccAdjust(g.win,roundStake); g.balance+=adj-g.win; g.win=adj; }
+      ccRecord(roundStake,g.win);
       const won = g.win > 0;
       setMsg(d.winner.toUpperCase() + ' matches in ' + d.cards + ' cards!' + (won ? ' You win ' + fmt(g.win) + '!' : ''));
       $('winTitle').textContent = d.winner.toUpperCase() + ' WINS!';
