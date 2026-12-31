@@ -11,7 +11,7 @@ for everything except SCATTER shell. Category Slots, landscape, local coins
 Serve the repo root and open `games/mermaid-love/`, or open `index.html`
 directly. No build step, no network needed; generated art
 (`ui/assets.css`: --bg/--logo/--frame/--plaque/--medallion/--spin/--home/
---coin + --sym-* vars), Ritik's green coin and the subset Cinzel Decorative /
+--coin + --sym-* vars), Ritik's green coin and the subset Pacifico / Fredoka /
 Baloo 2 fonts (OFL) are embedded as data URIs.
 
 ## Round walkthrough

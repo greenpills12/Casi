@@ -43,7 +43,7 @@ const style = fs.readFileSync(path.join(root, 'ui', 'style.css'), 'utf8');
  '--sym-gateway', '--sym-lotus', '--sym-peacock', '--sym-wild',
  '--sym-scatter'].forEach(v => ok(style.includes('var(' + v), 'style uses ' + v));
 const type = fs.readFileSync(path.join(root, 'ui', 'type.css'), 'utf8');
-ok(type.includes('Cinzel Decorative') && type.includes('Baloo 2') &&
+ok(type.includes('Righteous') && type.includes('Baloo 2') &&
    type.includes('data:font/woff2;base64,'), 'bundled embedded fonts, offline');
 
 // No binary files anywhere in the game folder (art/fonts are data URIs)

@@ -12,7 +12,7 @@ Serve the repo root and open `games/mohenjo-daro/`, or open `index.html`
 directly. No build step, no network needed; generated art
 (`ui/assets.css`: --bg/--logo/--frame/--plaque/--plaque-wide/--spin/
 --round-btn/--home/--coin/--sym-*), Ritik's green coin fallback and the
-subset Cinzel Decorative / Baloo 2 fonts (OFL) are embedded as data URIs.
+subset Righteous / Baloo 2 fonts (OFL) are embedded as data URIs.
 
 ## Round walkthrough
 Pick a bet (20–1,000, default 100) with the −/+ stepper, press SPIN:

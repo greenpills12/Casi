@@ -1,4 +1,4 @@
-/* Medusa — layout + carved emerald-temple typography over generated art.
+/* Medusa — layout + chunky Greek display typography over generated art.
    Art variables/classes come from ui/assets.css (--bg,--logo,--frame,
    --plaque,--medallion,--spinBtn,--homeIcon, .sym-*), loaded AFTER this
    file so real art overrides the gradient placeholders below. Design stage
@@ -23,14 +23,14 @@ button:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){#embers,.flame{display:none}}
 #stage{position:fixed;left:50%;top:50%;width:918px;height:426px;transform-origin:center;z-index:2}
 
-/* Carved temple lettering: Cinzel Decorative, gradient fill + emboss + glow,
+/* Display lettering: Titan One, gradient fill + emboss + glow,
    sized to sit inside plaque clear interiors with breathing room. */
 .carved{
-  font-family:'Cinzel Decorative','Baloo 2',serif;font-weight:700;
+  font-family:'Titan One','Baloo 2',sans-serif;font-weight:400;
   background:linear-gradient(180deg,#f2fff6 5%,#ffe3a1 38%,#7de8b0 62%,#eafff2 96%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(4,24,15,.92)) drop-shadow(0 0 7px rgba(60,230,150,.45));
-  letter-spacing:.05em;line-height:1.08;white-space:nowrap}
+  letter-spacing:.03em;line-height:1.08;white-space:nowrap}
 .carved.gold{
   background:linear-gradient(180deg,#fffbe8 5%,#ffe27a 40%,#2fbf71 68%,#fff0b0 98%);
   -webkit-background-clip:text;background-clip:text;
@@ -266,3 +266,6 @@ body.inFS .sideMedallion{animation:snakeSway 1.6s ease-in-out infinite,medallion
 .modalTitle{top:20px;font-size:24px}
 #settingsCard{padding:62px 88px 22px}
 .settingRow{padding:0}
+
+/* Titan One fit: title clear of Greek-key border */
+#helpTitle,.modalTitle{font-size:22px}

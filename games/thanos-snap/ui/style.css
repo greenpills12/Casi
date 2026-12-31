@@ -7,7 +7,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#12042a;font-family:
 @keyframes rise{to{transform:translate(var(--drift),-110vh) scale(.4);opacity:0}}
 #stage{position:fixed;left:50%;top:50%;width:918px;height:426px;transform:translate(-50%,-50%)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.carved{font-family:'Cinzel Decorative','Baloo 2',serif;font-weight:900;letter-spacing:.06em;
+.carved{font-family:'Bungee','Baloo 2',sans-serif;font-weight:400;letter-spacing:.02em;
   background:linear-gradient(180deg,#fffbe9 8%,#ffe9a8 42%,#f5b942 72%,#b97a12);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 1px rgba(40,16,0,.9)) drop-shadow(0 0 7px rgba(192,132,252,.45))}
 .carved.gold{background:linear-gradient(180deg,#fff8dc,#ffd968 48%,#e79b13 78%,#9a5b06);-webkit-background-clip:text;background-clip:text}
@@ -186,3 +186,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .flyCoin{position:absolute;width:27px;height:27px;background:var(--coin) center/contain no-repeat;
   transition:transform .85s cubic-bezier(.3,.7,.4,1),opacity .85s}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* Bungee fit: calmer tracking on wide display lettering */
+#bannerText{letter-spacing:.04em}
+.modalTitle,#helpTitle{letter-spacing:.1em}
+.closeBtn span{letter-spacing:.12em;margin-left:.12em}
+#winTitle{letter-spacing:.14em;margin-left:.14em}
+#snapTitle{letter-spacing:.12em;margin-left:.12em}

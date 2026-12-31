@@ -33,14 +33,14 @@ button:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){#dust{display:none}}
 #stage{position:fixed;left:50%;top:50%;width:918px;height:426px;transform-origin:center;z-index:2}
 
-/* Carved Indus lettering: Cinzel Decorative, gradient fill + emboss + glow,
+/* Carved Indus lettering: Righteous, gradient fill + emboss + glow,
    sized to sit inside plaque clear interiors with breathing room. */
 .carved{
-  font-family:'Cinzel Decorative','Baloo 2',serif;font-weight:700;
+  font-family:'Righteous','Baloo 2',sans-serif;font-weight:400;
   background:linear-gradient(180deg,#fff8e2 5%,#ffe3a1 38%,#f0a24e 62%,#fff0c4 96%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(32,18,6,.92)) drop-shadow(0 0 7px rgba(240,170,80,.4));
-  letter-spacing:.05em;line-height:1.08;white-space:nowrap}
+  letter-spacing:.02em;line-height:1.08;white-space:nowrap}
 .carved.gold{
   background:linear-gradient(180deg,#fffbe8 5%,#ffe27a 40%,#ff9d2e 68%,#fff0b0 98%);
   -webkit-background-clip:text;background-clip:text;
@@ -89,7 +89,7 @@ button:disabled{cursor:default}
 #digMedallion{left:44px}
 #fsMedallion{right:44px}
 #digVal,#fsVal{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:31px;line-height:1}
-.medallionLabel{font-size:9.5px;letter-spacing:.08em;text-indent:.08em;padding:2px 8px;border-radius:999px;
+.medallionLabel{font-size:9.5px;letter-spacing:.04em;text-indent:.04em;padding:2px 8px;border-radius:999px;
   color:#ffe9c4;-webkit-text-fill-color:#ffe9c4;background:rgba(20,32,28,.88);
   box-shadow:inset 0 0 0 1.5px rgba(255,205,110,.75)}
 body.inFS .sideMedallion{animation:medallionGlow 1.4s ease-in-out infinite}
@@ -151,8 +151,8 @@ body.inFS .sideMedallion{animation:medallionGlow 1.4s ease-in-out infinite}
   background:var(--plaque,var(--plaque-fallback)) center/100% 100% no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   padding:12px 26px;filter:drop-shadow(0 5px 10px rgba(12,8,3,.6))}
-.plaqueLabel{font-size:12.5px;letter-spacing:.12em;text-indent:.12em}
-.plaqueSub{font-size:10px;letter-spacing:.14em;text-indent:.14em}
+.plaqueLabel{font-size:12px;letter-spacing:.08em;text-indent:.08em}
+.plaqueSub{font-size:10px;letter-spacing:.08em;text-indent:.08em}
 .amountRow{display:flex;align-items:center;gap:7px}
 #balancePlaque{width:152px}
 #balancePlaque .amount{font-size:26px;line-height:1.05}
@@ -163,7 +163,7 @@ body.inFS .sideMedallion{animation:medallionGlow 1.4s ease-in-out infinite}
 #betPlaque{width:214px;padding:13px 36px 11px;gap:3px}
 #betTopRow{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 2px}
 #winRow{display:flex;align-items:center;gap:5px}
-.winLabel{font-size:10.5px;letter-spacing:.12em}
+.winLabel{font-size:10.5px;letter-spacing:.07em}
 #winVal{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;min-width:18px}
 #betRow{display:flex;align-items:center;gap:11px}
 .stepBtn{width:33px;height:33px;border-radius:50%;flex:none;display:grid;place-items:center;
@@ -173,9 +173,9 @@ body.inFS .sideMedallion{animation:medallionGlow 1.4s ease-in-out infinite}
 #betVal{font-size:25px;line-height:1;min-width:56px;text-align:center}
 #linesPlaque{width:116px}
 #linesPlaque .amount{font-size:28px;line-height:1}
-#linesPlaque .plaqueLabel{font-size:11.5px}
+#linesPlaque .plaqueLabel{font-size:11px}
 .actionPlaque{width:128px;gap:3px}
-.actionPlaque .carved:first-child{font-size:14px;letter-spacing:.04em;text-indent:.04em}
+.actionPlaque .carved:first-child{font-size:13.5px;letter-spacing:.02em;text-indent:.02em}
 #turboBtn{width:104px}
 .actionPlaque.on{filter:drop-shadow(0 0 15px rgba(255,190,80,.95)) brightness(1.22)}
 
@@ -187,8 +187,8 @@ body.inFS .sideMedallion{animation:medallionGlow 1.4s ease-in-out infinite}
 @keyframes spinPulse{50%{filter:drop-shadow(0 7px 24px rgba(255,190,80,.95)) brightness(1.12)}}
 /* --spin art carries baked SPIN lettering; live label only appears as a
    FREE pill during free spins, covering the baked word. */
-#spinLabel{font-size:21px;letter-spacing:.09em;text-indent:.09em;opacity:0}
-body.inFS #spinLabel{opacity:1;font-size:19px;padding:4px 13px 6px;border-radius:999px;
+#spinLabel{font-size:19px;letter-spacing:.05em;text-indent:.05em;opacity:0}
+body.inFS #spinLabel{opacity:1;font-size:17px;padding:4px 13px 6px;border-radius:999px;
   background:rgba(20,32,28,.94);-webkit-background-clip:border-box;background-clip:border-box;
   color:#ffe27a;-webkit-text-fill-color:#ffe27a;filter:none;
   box-shadow:inset 0 0 0 2px rgba(255,205,110,.9),0 3px 8px rgba(0,0,0,.55)}
@@ -202,7 +202,7 @@ body.inFS #spinLabel{opacity:1;font-size:19px;padding:4px 13px 6px;border-radius
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
   filter:drop-shadow(0 12px 28px rgba(10,6,2,.8));animation:winPop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes winPop{from{transform:scale(.7);opacity:0}}
-#winTitle{font-size:27px}
+#winTitle{font-size:25px}
 #winAmountRow{display:flex;align-items:center;gap:12px}
 #winAmount{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:48px;line-height:1.05}
 #winChips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
@@ -222,7 +222,7 @@ body.inFS #spinLabel{opacity:1;font-size:19px;padding:4px 13px 6px;border-radius
 #helpCard{width:824px;height:408px;padding:44px 68px 12px;position:relative;
   background:var(--plaque,var(--plaque-fallback)) center/100% 100% no-repeat;
   display:flex;flex-direction:column;gap:6px;filter:drop-shadow(0 14px 34px rgba(10,6,2,.85))}
-#helpTitle,.modalTitle{position:absolute;top:11px;left:0;right:0;text-align:center;font-size:30px}
+#helpTitle,.modalTitle{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:27px}
 #helpSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;
   padding:6px 8px;border-radius:16px;background:rgba(20,32,28,.9);
@@ -242,12 +242,12 @@ body.inFS #spinLabel{opacity:1;font-size:19px;padding:4px 13px 6px;border-radius
 .closeBtn{align-self:center;width:238px;height:38px;flex:none;display:grid;place-items:center;
   background:var(--plaque,var(--plaque-fallback)) center/100% 100% no-repeat;
   filter:drop-shadow(0 5px 12px rgba(10,6,2,.65))}
-.closeBtn .carved{font-size:19px;padding-top:2px}
+.closeBtn .carved{font-size:17px;padding-top:2px}
 #settingsCard{width:430px;height:252px;padding:58px 68px 22px;position:relative;
   background:var(--plaque,var(--plaque-fallback)) center/100% 100% no-repeat;
   display:flex;flex-direction:column;gap:14px;filter:drop-shadow(0 14px 34px rgba(10,6,2,.85))}
 .settingRow{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
-.settingLabel{font-size:19px;letter-spacing:.1em}
+.settingLabel{font-size:17px;letter-spacing:.06em}
 .toggle{width:104px;height:40px;border-radius:999px;position:relative;flex:none;
   background:rgba(20,32,28,.94);box-shadow:inset 0 0 0 2px rgba(255,205,110,.8),inset 0 2px 6px rgba(0,0,0,.6);
   display:grid;place-items:center}

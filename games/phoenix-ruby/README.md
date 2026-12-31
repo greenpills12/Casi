@@ -11,7 +11,7 @@ Serve the repo root and open `games/phoenix-ruby/`, or open `index.html`
 directly. No build step, no network needed; generated art
 (`ui/assets.css`: --bg/--logo/--frame/--plaque/--medallion/--spinBtn/
 --homeIcon + .sym-* classes), Ritik's green coin and the subset
-Cinzel Decorative / Baloo 2 fonts (OFL) are embedded as data URIs.
+Luckiest Guy / Baloo 2 fonts (OFL) are embedded as data URIs.
 
 ## Round walkthrough
 Pick a bet (20–1,000, default 100) with the −/+ stepper, press the ruby

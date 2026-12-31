@@ -23,14 +23,14 @@ button:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){#bubbles,.coralGlow{display:none}}
 #stage{position:fixed;left:50%;top:50%;width:918px;height:426px;transform-origin:center;z-index:2}
 
-/* Carved temple lettering: Cinzel Decorative, gradient fill + emboss + glow,
+/* Display lettering: Fredoka, gradient fill + emboss + glow,
    sized to sit inside plaque clear interiors with breathing room. */
 .carved{
-  font-family:'Cinzel Decorative','Baloo 2',serif;font-weight:700;
+  font-family:'Fredoka','Baloo 2',sans-serif;font-weight:600;
   background:linear-gradient(180deg,#ffffff 5%,#ffe3ef 38%,#ffb7d1 62%,#fff6ea 96%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(4,34,46,.92)) drop-shadow(0 0 7px rgba(255,150,190,.5));
-  letter-spacing:.05em;line-height:1.08;white-space:nowrap}
+  letter-spacing:.04em;line-height:1.08;white-space:nowrap}
 .carved.gold{
   background:linear-gradient(180deg,#fffbe8 5%,#ffe9a8 40%,#f7b733 68%,#fff3c4 98%);
   -webkit-background-clip:text;background-clip:text;
@@ -274,3 +274,10 @@ body.inFS .coralGlow i{animation-duration:.3s}
 #balancePlaque .amount{font-size:24px}
 #banner{top:298px}
 #winCard{padding:44px 64px 26px}
+
+/* Pacifico script headings (labels stay Fredoka via .carved) */
+#helpTitle,.modalTitle,#winTitle{font-family:'Pacifico','Fredoka','Baloo 2',cursive;font-weight:400;letter-spacing:.01em}
+#helpTitle{font-size:27px;top:15px}
+.modalTitle{font-size:27px}
+#winTitle{font-size:30px}
+#spinLabel{font-size:20px;letter-spacing:.05em;text-indent:.05em}
