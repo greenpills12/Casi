@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Blackjack 21</title>
+<link rel="stylesheet" href="ui/assets.css"><link rel="stylesheet" href="ui/type.css"><link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="bg"></div><div id="sparkles"></div>
+  <header>
+    <button id="homeBtn" class="medallion" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg></button>
+    <div id="logo" role="img" aria-label="Blackjack 21"></div>
+    <div class="headRight">
+      <button id="soundBtn" class="medallion" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8c1.6 1.2 1.6 6.8 0 8M18.5 5.5c3 2.6 3 10.4 0 13" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="infoBtn" class="medallion" aria-label="How to play"><span class="infoI">i</span></button>
+    </div>
+  </header>
+
+  <section id="leftPanel">
+    <div class="plaque"><div class="plabel">BALANCE</div>
+      <div class="pvalue"><i class="coin"></i><span id="balanceVal">1,000</span><button id="refillBtn" aria-label="Refill">+</button></div></div>
+    <div class="plaque"><div class="plabel">BET</div>
+      <div class="pvalue"><i class="coin"></i><span id="betVal">0</span></div></div>
+    <div class="plaque"><div class="plabel">WIN</div>
+      <div class="pvalue"><i class="coin"></i><span id="winVal">0</span></div></div>
+    <div id="rulesStrip">BJ pays 3:2 · Dealer stands 17</div>
+  </section>
+
+  <section id="table">
+    <div class="handZone" id="dealerZone">
+      <div class="zoneLabel">DEALER <span class="totalBadge" id="dealerTotal">?</span></div>
+      <div class="cards" id="dealerCards"></div>
+    </div>
+    <div id="banner">Place your chips and DEAL!</div>
+    <div class="handZone" id="playerZone">
+      <div class="cards" id="playerHands"></div>
+      <div class="zoneLabel">YOU <span class="totalBadge" id="playerTotal"></span></div>
+    </div>
+  </section>
+
+  <section id="rightPanel">
+    <div id="chipRow">
+      <button class="chip c10" data-chip="10">10</button>
+      <button class="chip c25" data-chip="25">25</button>
+      <button class="chip c50" data-chip="50">50</button>
+      <button class="chip c100" data-chip="100">100</button>
+      <button class="chip c500" data-chip="500">500</button>
+    </div>
+    <button id="clearBtn" class="actBtn dark">CLEAR</button>
+    <button id="dealBtn" class="actBtn gold big">DEAL</button>
+    <div id="playBtns" hidden>
+      <button id="hitBtn" class="actBtn green">HIT</button>
+      <button id="standBtn" class="actBtn red">STAND</button>
+      <button id="doubleBtn" class="actBtn purple">DOUBLE</button>
+      <button id="splitBtn" class="actBtn blue">SPLIT</button>
+      <button id="surrenderBtn" class="actBtn dark">SURRENDER</button>
+    </div>
+    <div id="insuranceBtns" hidden>
+      <div class="insLabel">INSURANCE?<span>Dealer Ace · pays 2:1</span></div>
+      <button id="insYes" class="actBtn gold">YES · <span id="insAmt">0</span></button>
+      <button id="insNo" class="actBtn dark">NO</button>
+    </div>
+  </section>
+  <div id="coinLayer"></div>
+
+  <div id="helpModal" class="modal" hidden><div class="modalCard">
+    <h2>HOW TO PLAY</h2>
+    <div class="steps">
+      <div class="step"><div class="stepIcon">🪙</div><b>1 · Chip in</b><span>Tap chips, then DEAL</span></div>
+      <div class="step"><div class="stepIcon cardsIcon">A♠ K♥</div><b>2 · Get 21</b><span>Beat the dealer, don't bust</span></div>
+      <div class="step"><div class="stepIcon">👆</div><b>3 · Hit or stand</b><span>Double, split, surrender too</span></div>
+      <div class="step"><div class="stepIcon">🏆</div><b>4 · Blackjack!</b><span>Ace + 10 pays 3:2</span></div>
+    </div>
+    <div class="rulesBox">
+      <span>🂡 6-deck shoe</span><span>Dealer stands on all 17s</span><span>Blackjack pays 3:2</span>
+      <span>Double any first two</span><span>Split pairs to 4 hands</span><span>Insurance pays 2:1</span>
+      <span>Late surrender: half back</span><span>RTP ≈ 99.6% basic strategy</span>
+    </div>
+    <button id="helpClose" class="actBtn gold closeBtn">CLOSE</button>
+  </div></div>
+</div>
+<script src="src/state.js"></script><script src="integration/adapter.js"></script>
+<script src="src/main.js"></script><script src="ui/layout.js"></script>
+</body></html>
