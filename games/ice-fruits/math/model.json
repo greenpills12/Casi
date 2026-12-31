@@ -1,0 +1,18 @@
+{
+  "authority": "local-demo",
+  "currency": "LOCAL_COINS",
+  "grid": "5x3, 50 fixed paylines, left to right, line pays are multiples of line bet (total bet / 50)",
+  "weightsPerReel": { "cherries":120, "lemon":110, "grapes":110, "watermelon":110,
+    "orange":120, "blueberry":143, "bell":90, "seven":70, "wild":40, "scatter":30 },
+  "paytableXLineBet": {
+    "seven":[65,215,650], "bell":[35,100,260], "grapes":[25,70,170],
+    "watermelon":[20,50,130], "orange":[15,45,85], "lemon":[15,30,65],
+    "cherries":[10,20,50], "blueberry":[5,15,40], "wild":[125,650,2500] },
+  "wild": "substitutes for every symbol except scatter; pure wild run pays the wild row",
+  "scatterPayXTotalBet": { "3":2, "4":10, "5":50 },
+  "freeSpins": { "count": 10, "retrigger": "+10, same bet, no multiplier" },
+  "exactRTP": "93.65% (exact: full 10^5 line-outcome enumeration x50 lines + binomial scatter EV, free-spin retrigger series E/(1-10t))",
+  "simulatedRTP": "93.52% over 1,000,000 base spins incl. free spins (seeded mulberry32 sim of src/state.js playSpin, seed 987654321, bet 100)",
+  "hitFrequency": "~32.0% of base spins return > 0",
+  "freeSpinFrequency": "~125 free spins per 1000 base spins (incl. retriggers), trigger ~11.2 per 1000"
+}

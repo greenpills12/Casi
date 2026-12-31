@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ice Fruits</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/chrome.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="snow" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" class="roundBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"><span class="homeIcon"></span></a>
+  <div id="logo" role="img" aria-label="Ice Fruits"></div>
+  <button id="soundBtn" class="roundBtn" aria-label="Sound on/off">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="#eaf7ff"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#eaf7ff" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" stroke="#ffd75e" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play"><span class="infoGlyph carved">i</span></button>
+
+  <div id="frame">
+    <div id="reels" aria-label="Reels"></div>
+  </div>
+  <div id="banner"><span id="bannerText" class="carved">FROSTY FRUITS AWAIT — SPIN!</span></div>
+
+  <footer id="controls">
+    <button id="balancePlaque" class="plaque" aria-label="Balance, tap to refill 1000 coins">
+      <span class="plaqueLabel carved">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount carved">1,000</span></span>
+      <span id="refillBadge" aria-hidden="true">+</span>
+    </button>
+    <div id="betPlaque" class="plaque">
+      <span class="plaqueLabel carved">BET</span>
+      <div id="betRow">
+        <button id="betMinus" class="stepBtn" aria-label="Decrease bet"><span class="carved">−</span></button>
+        <span id="betVal" class="amount carved">100</span>
+        <button id="betPlus" class="stepBtn" aria-label="Increase bet"><span class="carved">+</span></button>
+      </div>
+      <span id="winRow"><span class="winLabel carved">WIN</span><span class="coin small"></span><span id="winVal" class="carved gold">0</span></span>
+    </div>
+    <div id="linesPlaque" class="plaque">
+      <span class="amount carved gold">50</span>
+      <span class="plaqueLabel carved">PAYLINES</span>
+    </div>
+    <button id="autoBtn" class="plaque actionPlaque"><span id="autoLabel" class="carved">AUTOPLAY</span></button>
+    <button id="turboBtn" class="plaque actionPlaque" aria-pressed="false"><span class="carved">TURBO</span></button>
+    <button id="spinBtn" aria-label="Spin"><span id="spinLabel" class="carved">SPIN</span></button>
+  </footer>
+
+  <div id="winOverlay" hidden>
+    <div id="winCard">
+      <div id="winTitle" class="carved">WIN</div>
+      <div id="winAmountRow"><span class="coin big"></span><span id="winAmount" class="carved gold">0</span></div>
+      <div id="winChips"></div>
+    </div>
+  </div>
+
+  <div id="helpOverlay" hidden>
+    <div id="helpCard" role="dialog" aria-label="How to play">
+      <h2 id="helpTitle" class="carved">HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon sym-seven"></span><p>Match 3+ left to right!</p></div>
+        <div class="step"><span class="stepIcon sym-wild"></span><p>WILD replaces fruits!</p></div>
+        <div class="step"><span class="stepIcon sym-scatter"></span><p>3+ = 10 FREE SPINS!</p></div>
+        <div class="step"><span class="stepIcon sym-cherries"></span><p>50 frosty paylines!</p></div>
+      </div>
+      <div id="paytable"></div>
+      <p id="helpNote">Line pays × line bet (total bet ÷ 50). Scatter pays 3 = 2×, 4 = 10×, 5 = 50× total bet + 10 free spins. RTP ≈ 93.6% (simulated). Local demo coins, no real money.</p>
+      <button id="helpClose"><span class="carved gold">CLOSE</span></button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

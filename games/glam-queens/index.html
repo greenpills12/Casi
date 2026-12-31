@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Glam Queens — Casi</title>
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head><body>
+<div id="stage">
+  <div id="bg"></div><div id="sparkles"></div>
+  <header>
+    <button id="homeBtn" class="round" aria-label="Home — back to lobby"></button>
+    <div id="logo" aria-label="Glam Queens"></div>
+    <div id="fsBanner" hidden>FREE SPINS <span id="fsLeft">0</span> · QUEEN ×<span id="fsMult">1</span></div>
+    <div class="headBtns">
+      <button id="gearBtn" class="round" aria-label="Settings"></button>
+      <button id="soundBtn" class="round" aria-label="Sound on or off"></button>
+      <button id="infoBtn" class="round" aria-label="How to play and paytable"></button>
+    </div>
+  </header>
+  <main>
+    <aside id="leftPanel">
+      <div class="plaque"><span class="pLabel">BALANCE</span><span class="pValue"><i class="coin"></i><strong id="balVal">1,000</strong></span></div>
+      <div class="plaque"><span class="pLabel">WIN</span><span class="pValue"><i class="coin"></i><strong id="winVal">0</strong></span></div>
+      <button id="refillBtn" hidden>REFILL 1,000</button>
+    </aside>
+    <section id="frameWrap" aria-label="Slot reels">
+      <div id="frame"></div>
+      <div id="reels"></div>
+      <div id="winBanner" hidden>
+        <div class="wbMain"><i class="coin big"></i><span id="wbText">WIN 0</span></div>
+        <div id="wbChips"></div>
+      </div>
+    </section>
+    <aside id="rightPanel">
+      <div class="plaque msg"><span id="message">Shine bright,<br>Queen! Spin!</span></div>
+      <button id="spinBtn" aria-label="Spin"></button>
+      <div class="betRow">
+        <button id="betMinus" class="round small" aria-label="Decrease bet"></button>
+        <div class="plaque bet"><span class="pLabel">BET</span><strong id="betVal">20</strong></div>
+        <button id="betPlus" class="round small" aria-label="Increase bet"></button>
+      </div>
+      <div class="toggles">
+        <button id="autoBtn" class="toggle">AUTO</button>
+        <button id="turboBtn" class="toggle">TURBO</button>
+      </div>
+    </aside>
+  </main>
+  <div id="coins"></div>
+
+  <div class="modal" id="helpModal" hidden><div class="card helpCard">
+    <h2 class="script">How to Play</h2>
+    <button class="wideBtn closeBtn" data-close="helpModal">CLOSE</button>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><i class="sym lipstick"></i><span>Match 3+ glam!</span></div>
+      <div class="step"><b class="num">2</b><i class="sym wild"></i><span>Crown is WILD!</span></div>
+      <div class="step"><b class="num">3</b><i class="sym scatter"></i><span>3 roses = 10 free spins!</span></div>
+      <div class="step"><b class="num">4</b><i class="sym queen"></i><span>Queen pays most!</span></div>
+    </div>
+    <div class="payGrid" id="payGrid"></div>
+    <p class="fine">20 paylines, left to right. Pays shown × total bet. WILD crown substitutes for all except the rose.
+    3+ roses anywhere pay 2× / 10× / 50× and award 10 free spins; in free spins a WILD on reel 3 expands to fill the reel,
+    every winning free spin raises the multiplier by +1×, and 3+ roses retrigger +10. RTP ≈ 94% (simulated, local demo coins).</p>
+  </div></div>
+
+  <div class="modal" id="settingsModal" hidden><div class="card setCard">
+    <h2 class="script">Settings</h2>
+    <div class="setRow"><span>Sound</span><button id="setSound" class="toggle on">ON</button></div>
+    <div class="setRow"><span>Turbo spins</span><button id="setTurbo" class="toggle">OFF</button></div>
+    <button class="wideBtn closeBtn done" data-close="settingsModal">DONE</button>
+  </div></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body></html>
