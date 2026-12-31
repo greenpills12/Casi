@@ -260,6 +260,18 @@ const state={
   phase:'idle',wave:0,hp:100,maxHp:100,shields:2,missiles:1,shieldT:0,
   tweak:{enemyHp:100,enemySpeed:100,enemyFire:100,playerFire:100,payout:100},
 };
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='space-battle-x';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.balance);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.balance=CC.wallet();}return true;};
+if(CC)state.balance=CC.initialBalance(2430);
+let roundCoins=0;
 
 /* ============ layers ============ */
 const bgLayer=new PIXI.Container(),gameLayer=new PIXI.Container(),
@@ -292,7 +304,9 @@ const balCoin=sprite(TEX.coin,1047+DX,48,36,36);uiLayer.addChild(balCoin);
 const balText=txt(fmt(state.balance),20);balText.anchor.set(0,0.5);
 balText.position.set(1074+DX,49);uiLayer.addChild(balText);
 const balPlus=button(1156+DX,30,36,36,'+',0x3a1470,C.neon,22);uiLayer.addChild(balPlus);
-balPlus.on('pointertap',()=>{if(state.phase!=='playing'){state.balance+=1000;refreshUI();}});
+balPlus.on('pointertap',()=>{if(state.phase==='playing')return;
+  if(ccRefill())ccSync();else{state.balance+=1000;ccSync();}
+  refreshUI();});
 const gearBtn=button(1208+DX,24,48,48,'',0x241448,C.neon,20);uiLayer.addChild(gearBtn);
 gearBtn.addChild(sprite(TEX.iconSettings,24,24,32,32));
 
@@ -543,7 +557,7 @@ function currentMult(){
 function startRound(){
   if(state.phase==='playing')return;
   if(state.balance<state.bet){banner('NOT ENOUGH BALANCE');return;}
-  state.balance-=state.bet;roundBet=state.bet;roundId++;
+  state.balance-=state.bet;ccSync();roundBet=state.bet;roundCoins=0;roundId++;
   state.hp=state.maxHp;state.shields=2;state.missiles=1;state.shieldT=0;
   clearField();state.phase='playing';setPanels(false);
   player.position.set(640+CX,540);
@@ -557,8 +571,9 @@ function clearField(){
 }
 function endRound(won,mult){
   state.phase='idle';waveActive=false;
-  const payout=won?Math.round(roundBet*mult):0;
+  const payout=won?ccAdj(Math.round(roundBet*mult),roundBet):0;
   if(won)state.balance+=payout;
+  ccSync();ccRecord(roundBet,payout+roundCoins);
   explode(player.x,player.y,!won);
   ovTitle.text=won?'YOU WIN!':'SHIP DOWN';
   ovTitle.style.fill=gradFill(won?0x2fe66b:0xff2b47);fitText(ovTitle,340);
@@ -739,7 +754,8 @@ app.ticker.add(()=>{try{
     const d=Math.hypot(c.x-player.x,c.y-player.y);
     if(d<140){c.x+=(player.x-c.x)*dt*7;c.y+=(player.y-c.y)*dt*7;}
     if(d<50){
-      if(c._kind==='coin'){state.balance+=5;floater(c.x,c.y-24,'+5');}
+      if(c._kind==='coin'){state.balance+=5;roundCoins+=5;ccSync();
+        floater(c.x,c.y-24,'+5');}
       else if(c._kind==='shield'){state.shields++;floater(c.x,c.y-24,'+SHIELD',0x19d3ff);}
       else{state.missiles++;floater(c.x,c.y-24,'+MISSILE',0xff9f1c);}
       refreshUI();safeDestroy(c);return false;}
