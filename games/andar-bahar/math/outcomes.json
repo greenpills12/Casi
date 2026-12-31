@@ -1,0 +1,12 @@
+{
+  "id": "andar-bahar",
+  "authority": "local-demo",
+  "outcomeSource": "src/state.js (client-side demo) unless model.json says otherwise",
+  "adminController": "shared/casi-control.js may bias win frequency/payout when enabled in /admin; default OFF leaves honest math untouched",
+  "rtp": {
+    "andar": 0.9785,
+    "bahar": 0.97,
+    "firstCardMatch": 0.9412,
+    "quickMatchWithin5": 0.9487
+  }
+}

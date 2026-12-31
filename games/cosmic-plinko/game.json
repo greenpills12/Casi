@@ -18,8 +18,11 @@
     "model": "math/model.json"
   },
   "lobby": {
-    "tile": "lobby/tile.png",
-    "icon": "lobby/icon.png"
+    "tile": "lobby/tile.webp",
+    "icon": "lobby/icon.webp",
+    "banner": "lobby/banner.webp",
+    "preview": "lobby/preview.webp"
   },
-  "testMode": true
+  "testMode": true,
+  "structureVersion": "expanded-2026-12-31"
 }

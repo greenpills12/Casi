@@ -14,6 +14,6 @@ ok(adapter.HOME_URL==='https://greenpills12.github.io/Casi/','adapter home');
 /* no binary files in game folder */
 function walk(d){ return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]); }
 const files=walk(root);
-ok(!files.some(f=>/\.(png|jpe?g|webp|gif|ico)$/i.test(f)),'no binary files');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))),'no binary files');
 ok(files.length>=12,'file count '+files.length);
 console.log('integration PASS ('+n+' assertions)');

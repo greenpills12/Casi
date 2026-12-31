@@ -1,1 +1,30 @@
-{"id":"balloon-cash","name":"Balloon Cash","type":"casino-arcade","home":"https://greenpills12.github.io/Casi/"}
+{
+  "id": "balloon-cash",
+  "name": "Balloon Cash",
+  "type": "casino-arcade",
+  "home": "https://greenpills12.github.io/Casi/",
+  "lobby": {
+    "tile": "lobby/tile.webp",
+    "icon": "lobby/icon.webp",
+    "banner": "lobby/banner.webp",
+    "preview": "lobby/preview.webp"
+  },
+  "structureVersion": "expanded-2026-12-31",
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "category": "Casino",
+  "entry": "index.html",
+  "orientation": "landscape",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "testMode": true,
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  }
+}

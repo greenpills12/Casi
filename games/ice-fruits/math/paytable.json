@@ -1,0 +1,60 @@
+{
+  "id": "ice-fruits",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXLineBet": {
+      "seven": [
+        65,
+        215,
+        650
+      ],
+      "bell": [
+        35,
+        100,
+        260
+      ],
+      "grapes": [
+        25,
+        70,
+        170
+      ],
+      "watermelon": [
+        20,
+        50,
+        130
+      ],
+      "orange": [
+        15,
+        45,
+        85
+      ],
+      "lemon": [
+        15,
+        30,
+        65
+      ],
+      "cherries": [
+        10,
+        20,
+        50
+      ],
+      "blueberry": [
+        5,
+        15,
+        40
+      ],
+      "wild": [
+        125,
+        650,
+        2500
+      ]
+    },
+    "scatterPayXTotalBet": {
+      "3": 2,
+      "4": 10,
+      "5": 50
+    }
+  }
+}

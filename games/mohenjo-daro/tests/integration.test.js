@@ -51,7 +51,7 @@ const BINARY = /\.(png|jpe?g|webp|gif|woff2?|ttf|otf|mp3|wav|mp4)$/i;
 (function walk(dir) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(e => {
     if (e.isDirectory()) walk(path.join(dir, e.name));
-    else ok(!BINARY.test(e.name), 'no binary repo file: ' + e.name);
+    else ok(!BINARY.test(e.name) || /^(tile|icon|banner|preview)\.webp$/i.test(e.name), 'no binary repo file (lobby webp exempt): ' + e.name);
   });
 })(root);
 

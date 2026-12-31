@@ -1,1 +1,28 @@
-{"category":"Arcade","currencies":["LOCAL_COINS"],"entry":"index.html","id":"bubble-treasure","integration":{"adapter":"integration/adapter.js","extensions":[]},"math":{"authority":"local-demo","model":"math/model.json"},"name":"Bubble Treasure","orientation":"landscape","schemaVersion":"1.0","testMode":true,"version":"1.0.0"}
+{
+  "category": "Arcade",
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "entry": "index.html",
+  "id": "bubble-treasure",
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  },
+  "name": "Bubble Treasure",
+  "orientation": "landscape",
+  "schemaVersion": "1.0",
+  "testMode": true,
+  "version": "1.0.0",
+  "lobby": {
+    "tile": "lobby/tile.webp",
+    "icon": "lobby/icon.webp",
+    "banner": "lobby/banner.webp",
+    "preview": "lobby/preview.webp"
+  },
+  "structureVersion": "expanded-2026-12-31"
+}

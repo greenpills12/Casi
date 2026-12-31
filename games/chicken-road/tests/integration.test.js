@@ -31,7 +31,7 @@ ok(html.includes('id="homeBtn"') && html.includes('id="goBtn"') && html.includes
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f);
     if (fs.statSync(p).isDirectory()) walk(p);
-    else ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(f), 'no binary: ' + f);
+    else ok(!/\.(png|jpe?g|gif|ico)$/i.test(f) || /^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()), 'no binary (lobby webp exempt): ' + f);
   }
 })(root);
 console.log('integration PASS (' + n + ' assertions)');

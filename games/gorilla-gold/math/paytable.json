@@ -1,0 +1,60 @@
+{
+  "id": "gorilla-gold",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXLineBet": {
+      "leopard": [
+        64,
+        200,
+        640
+      ],
+      "lemur": [
+        48,
+        144,
+        440
+      ],
+      "toucan": [
+        40,
+        120,
+        360
+      ],
+      "pangolin": [
+        32,
+        96,
+        280
+      ],
+      "A": [
+        24,
+        80,
+        224
+      ],
+      "K": [
+        24,
+        64,
+        192
+      ],
+      "Q": [
+        16,
+        56,
+        160
+      ],
+      "J": [
+        16,
+        48,
+        128
+      ],
+      "10": [
+        16,
+        40,
+        112
+      ],
+      "wild": [
+        120,
+        480,
+        1600
+      ]
+    }
+  }
+}

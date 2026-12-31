@@ -1,0 +1,9 @@
+{
+  "id": "hi-lo-cards",
+  "name": "Hi-Lo Cards",
+  "category": "Arcade",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": "97% expected value per guess (3% house edge per guess): pWin*factor + pEqual = 0.97 exactly for every card and direction",
+  "authority": "local-demo"
+}

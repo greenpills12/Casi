@@ -31,6 +31,6 @@ ok(html.includes('20') && html.includes('PAYLINES'), '20 paylines shown in UI');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const files = walk(path.join(__dirname, '..'));
-ok(!files.some(f => /\.(png|jpe?g|webp|gif|ico)$/i.test(f)), 'no binary files');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))), 'no binary files');
 
 function finish() { console.log('integration.test.js PASS (' + n + ' assertions)'); }

@@ -17,6 +17,6 @@ const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8')
 ok(/99\.6/.test(model.rtp)&&/3:2/.test(model.rules),'math documented');
 function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)])}
 const files=walk(root);
-ok(!files.some(f=>/\.(png|jpe?g|webp|gif|ico)$/i.test(f)),'no binary files');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))),'no binary files');
 ok(files.every(f=>{try{fs.readFileSync(f,'utf8');return true}catch(e){return false}}),'all utf8 text');
 console.log('integration PASS ('+n+' assertions)');

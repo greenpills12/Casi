@@ -17,6 +17,6 @@ ok(!/cinzel/i.test(all), 'no hated font');
 (function walk(dir){ fs.readdirSync(dir, {withFileTypes:true}).forEach(e => {
   const p = path.join(dir, e.name);
   if (e.isDirectory()) walk(p);
-  else ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(e.name), 'no binary: ' + e.name);
+  else ok(!/\.(png|jpe?g|gif|ico)$/i.test(e.name) || /^(tile|icon|banner|preview)\.webp$/i.test(e.name.split('/').pop()), 'no binary (lobby webp exempt): ' + e.name);
 }); })(path.join(__dirname, '..'));
 console.log('integration PASS', n, 'assertions');

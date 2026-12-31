@@ -17,5 +17,12 @@
     "authority": "local-demo",
     "model": "math/model.json"
   },
-  "testMode": true
+  "testMode": true,
+  "lobby": {
+    "tile": "lobby/tile.webp",
+    "icon": "lobby/icon.webp",
+    "banner": "lobby/banner.webp",
+    "preview": "lobby/preview.webp"
+  },
+  "structureVersion": "expanded-2026-12-31"
 }

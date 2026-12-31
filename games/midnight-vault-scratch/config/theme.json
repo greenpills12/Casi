@@ -1,0 +1,22 @@
+{
+  "id": "midnight-vault-scratch",
+  "name": "Midnight Vault Scratch",
+  "rules": [
+    "theme pure everywhere",
+    "shiny glossy generated graphics",
+    "playful bundled theme font fitted to container",
+    "never the hated font",
+    "green coin for amounts",
+    "text/graphics never touch container boundaries"
+  ],
+  "designSizes": [
+    [
+      918,
+      426
+    ],
+    [
+      800,
+      360
+    ]
+  ]
+}

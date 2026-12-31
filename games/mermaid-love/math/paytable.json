@@ -1,0 +1,65 @@
+{
+  "id": "mermaid-love",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXLineBet": {
+      "mermaid": [
+        100,
+        400,
+        2000
+      ],
+      "prince": [
+        75,
+        300,
+        1000
+      ],
+      "pearl": [
+        50,
+        200,
+        600
+      ],
+      "heart": [
+        40,
+        150,
+        400
+      ],
+      "seahorse": [
+        30,
+        100,
+        300
+      ],
+      "starfish": [
+        20,
+        70,
+        175
+      ],
+      "chest": [
+        15,
+        50,
+        125
+      ],
+      "dolphin": [
+        10,
+        40,
+        100
+      ],
+      "gem": [
+        10,
+        20,
+        60
+      ],
+      "wild": [
+        200,
+        1000,
+        5000
+      ]
+    },
+    "scatterPayXTotalBet": {
+      "3": 2,
+      "4": 10,
+      "5": 50
+    }
+  }
+}

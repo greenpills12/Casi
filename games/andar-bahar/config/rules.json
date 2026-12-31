@@ -1,0 +1,14 @@
+{
+  "id": "andar-bahar",
+  "name": "Andar Bahar",
+  "category": "Casino",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": {
+    "andar": 0.9785,
+    "bahar": 0.97,
+    "firstCardMatch": 0.9412,
+    "quickMatchWithin5": 0.9487
+  },
+  "authority": "local-demo"
+}

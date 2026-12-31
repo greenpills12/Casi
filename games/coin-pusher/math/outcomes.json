@@ -1,0 +1,7 @@
+{
+  "id": "coin-pusher",
+  "authority": "local-demo",
+  "outcomeSource": "src/state.js (client-side demo) unless model.json says otherwise",
+  "adminController": "shared/casi-control.js may bias win frequency/payout when enabled in /admin; default OFF leaves honest math untouched",
+  "rtp": "No fixed RTP: return depends on aim, timing and shelf state. Gutters are the house edge. Demo coins only."
+}

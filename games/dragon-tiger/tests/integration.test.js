@@ -16,7 +16,7 @@ const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8')
 ok(model.rtp.dragon.includes('96.15'),'model RTP honest');
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
 const files=walk(root);
-ok(!files.some(f=>/\.(png|jpe?g|webp|gif|ico)$/i.test(f)),'no binary files');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))),'no binary files');
 const all=files.map(f=>fs.readFileSync(f,'utf8')).join('\n');
 ok(!new RegExp('cin'+'zel','i').test(all),'no hated font');
 ok(all.includes('https://greenpills12.github.io/Casi/'),'home URL in code');

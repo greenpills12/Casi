@@ -1,0 +1,66 @@
+{
+  "id": "kim-jong-wung",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paylines": 20,
+    "paytableLineBetMultiples": {
+      "leader": [
+        120,
+        500,
+        2500
+      ],
+      "rocket": [
+        80,
+        300,
+        1200
+      ],
+      "launcher": [
+        60,
+        200,
+        700
+      ],
+      "medal": [
+        45,
+        160,
+        450
+      ],
+      "watch": [
+        35,
+        120,
+        350
+      ],
+      "tank": [
+        25,
+        90,
+        250
+      ],
+      "flag": [
+        20,
+        70,
+        200
+      ],
+      "star": [
+        15,
+        55,
+        150
+      ],
+      "cheese": [
+        12,
+        40,
+        110
+      ],
+      "ace": [
+        10,
+        30,
+        90
+      ],
+      "wild": [
+        200,
+        1000,
+        5000
+      ]
+    }
+  }
+}

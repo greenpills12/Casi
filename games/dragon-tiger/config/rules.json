@@ -1,0 +1,13 @@
+{
+  "id": "dragon-tiger",
+  "name": "Dragon Tiger",
+  "category": "Table",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": {
+    "dragon": "96.15% exact: (6/13)*2 + (1/13)*0.5",
+    "tie": "92.31% exact: (1/13)*12",
+    "tiger": "96.15% exact"
+  },
+  "authority": "local-demo"
+}

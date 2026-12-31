@@ -1,0 +1,9 @@
+{
+  "id": "neon-brick-breaker",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "prize": "Clear level before lives end: 2x entry plus 1 coin per 100 score points. Free mode: score coins only. Lose all lives: entry not refunded, score coins still paid."
+  }
+}

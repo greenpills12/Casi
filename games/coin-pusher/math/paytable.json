@@ -1,0 +1,11 @@
+{
+  "id": "coin-pusher",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": "No fixed RTP: return depends on aim, timing and shelf state. Gutters are the house edge. Demo coins only.",
+  "paytable": {
+    "prizeRideInChance": 0.07,
+    "gemMultiplier": 5,
+    "chipMultiplier": 2
+  }
+}

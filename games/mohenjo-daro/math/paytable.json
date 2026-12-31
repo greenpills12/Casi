@@ -1,0 +1,65 @@
+{
+  "id": "mohenjo-daro",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXLineBet": {
+      "bull": [
+        25,
+        90,
+        300
+      ],
+      "dancing": [
+        70,
+        300,
+        1500
+      ],
+      "gateway": [
+        10,
+        35,
+        110
+      ],
+      "lotus": [
+        8,
+        25,
+        75
+      ],
+      "necklace": [
+        15,
+        45,
+        150
+      ],
+      "peacock": [
+        6,
+        18,
+        60
+      ],
+      "pot": [
+        20,
+        65,
+        210
+      ],
+      "priest": [
+        45,
+        180,
+        600
+      ],
+      "unicorn": [
+        35,
+        120,
+        420
+      ],
+      "wild": [
+        150,
+        600,
+        3000
+      ]
+    },
+    "scatterPayXTotalBet": {
+      "3": 2,
+      "4": 10,
+      "5": 50
+    }
+  }
+}

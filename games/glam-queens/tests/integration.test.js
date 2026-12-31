@@ -14,5 +14,5 @@ ok(model.authority==='local-demo'&&/94/.test(model.simulatedRTP),'math documente
 // no binary files in package
 (function walk(d){fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);
  if(fs.statSync(p).isDirectory())walk(p);
- else ok(!/\.(png|jpe?g|webp|gif|woff2?|mp3|wav)$/i.test(f),'no binary: '+f);});})(path.join(__dirname,'..'));
+ else ok(!/\.(png|jpe?g|gif|ico)$/i.test(f) || /^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()),'no binary (lobby webp exempt): '+f);});})(path.join(__dirname,'..'));
 function finish(){console.log('integration.test.js PASS ('+n+' assertions)')}

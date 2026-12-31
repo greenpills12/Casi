@@ -1,0 +1,10 @@
+{
+  "id": "crash-rocket",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "multiplierGrowth": "multiplier = e^(0.22 * seconds), so 2.00x at ~3.15s, 10.00x at ~10.47s",
+    "payout": "floor(bet x cash-out multiplier) whole coins; cashing at exactly the crash point is too late"
+  }
+}

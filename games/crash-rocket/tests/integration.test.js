@@ -63,8 +63,10 @@ let files = [];
   });
 })(root);
 files.forEach(f => {
-  ok(!/\.(png|jpe?g|webp|gif|woff2?|ttf|otf|mp3|wav)$/i.test(f),
-     'no binary repo file: ' + path.relative(root, f));
+  const lobbyWebp = /(tile|icon|banner|preview)\.webp$/i.test(f);
+  ok(lobbyWebp || !/\.(png|jpe?g|webp|gif|woff2?|ttf|otf|mp3|wav)$/i.test(f),
+     'no binary repo file (lobby webp exempt): ' + path.relative(root, f));
+  if (lobbyWebp) return;
   const text = fs.readFileSync(f, 'utf8');
   ok(!new RegExp('cin' + 'zel', 'i').test(text), 'no hated font in ' + path.relative(root, f));
   ok(!text.includes('\uFFFD'), 'valid utf8 text: ' + path.relative(root, f));

@@ -1,0 +1,9 @@
+{
+  "id": "coin-pusher",
+  "name": "Coin Pusher",
+  "category": "Arcade",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": "No fixed RTP: return depends on aim, timing and shelf state. Gutters are the house edge. Demo coins only.",
+  "authority": "local-demo"
+}

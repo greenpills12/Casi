@@ -1,0 +1,16 @@
+{
+  "id": "baccarat",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "payouts": {
+      "player": 1,
+      "banker": 0.95,
+      "bankerCommission": 0.05,
+      "tie": 8,
+      "playerPair": 11,
+      "bankerPair": 11
+    }
+  }
+}

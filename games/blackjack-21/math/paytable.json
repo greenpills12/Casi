@@ -1,0 +1,15 @@
+{
+  "id": "blackjack-21",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": "approx 99.6% with perfect basic strategy (house edge approx 0.4%) under these rules; worse play lowers RTP. Insurance is a separate side bet with its own house edge and is not counted in main-game RTP.",
+  "paytable": {
+    "payouts": {
+      "win": "1:1 profit",
+      "blackjack": "3:2 profit",
+      "push": "stake returned",
+      "surrender": "half stake returned",
+      "insurance": "2:1 profit"
+    }
+  }
+}

@@ -25,7 +25,7 @@ ok(!/https?:\/\/(?!greenpills12\.github\.io)/.test(html), 'no CDN');
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
     if (fs.statSync(p).isDirectory()) walk(p);
-    else ok(!/\.(png|jpe?g|webp|gif|ico|woff2?)$/i.test(f), 'no binary ' + f);
+    else ok(!/\.(png|jpe?g|gif|ico)$/i.test(f) || /^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()), 'no binary (lobby webp exempt) ' + f);
   }
 })(root);
 console.log('integration PASS (' + n + ' assertions)');

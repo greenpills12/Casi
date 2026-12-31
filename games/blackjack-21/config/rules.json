@@ -1,0 +1,9 @@
+{
+  "id": "blackjack-21",
+  "name": "Blackjack 21",
+  "category": "Casino",
+  "orientation": "landscape",
+  "help": "Visual icon-led How to Play inside the game; honest probability/RTP shown in help when the admin controller is OFF (fair).",
+  "rtp": "approx 99.6% with perfect basic strategy (house edge approx 0.4%) under these rules; worse play lowers RTP. Insurance is a separate side bet with its own house edge and is not counted in main-game RTP.",
+  "authority": "local-demo"
+}

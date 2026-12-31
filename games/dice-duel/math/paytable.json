@@ -1,0 +1,9 @@
+{
+  "id": "dice-duel",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "multiplier": "98 / winChancePercent, floored to 4 decimals; gross payout = bet x multiplier"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "medusa",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXLineBet": {
+      "medusa": [
+        125,
+        520,
+        2600
+      ],
+      "snake": [
+        98,
+        380,
+        1300
+      ],
+      "statue": [
+        66,
+        270,
+        870
+      ],
+      "shield": [
+        55,
+        220,
+        660
+      ],
+      "trident": [
+        44,
+        165,
+        500
+      ],
+      "olive": [
+        33,
+        110,
+        330
+      ],
+      "column": [
+        27,
+        88,
+        250
+      ],
+      "gem": [
+        22,
+        66,
+        190
+      ],
+      "ace": [
+        13,
+        44,
+        120
+      ],
+      "king": [
+        13,
+        38,
+        110
+      ],
+      "queen": [
+        11,
+        33,
+        88
+      ],
+      "helmet": [
+        11,
+        27,
+        76
+      ],
+      "wild": [
+        260,
+        1300,
+        6200
+      ]
+    },
+    "scatterPayXTotalBet": {
+      "3": 2,
+      "4": 10,
+      "5": 50
+    }
+  }
+}

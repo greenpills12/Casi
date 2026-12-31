@@ -1,0 +1,65 @@
+{
+  "id": "glam-queens",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": null,
+  "paytable": {
+    "paytableXTotalBet": {
+      "queen": [
+        3,
+        15,
+        90
+      ],
+      "gun": [
+        2.2,
+        11,
+        55
+      ],
+      "perfume": [
+        1.6,
+        8,
+        40
+      ],
+      "handbag": [
+        1.4,
+        7,
+        32
+      ],
+      "heel": [
+        1.1,
+        5.5,
+        27
+      ],
+      "lipstick": [
+        0.9,
+        4.3,
+        22
+      ],
+      "pepper": [
+        0.7,
+        3.2,
+        16
+      ],
+      "ring": [
+        0.55,
+        2.7,
+        14
+      ],
+      "nail": [
+        0.45,
+        2.2,
+        11
+      ],
+      "shades": [
+        0.45,
+        2.2,
+        11
+      ]
+    },
+    "scatterPayXTotalBet": {
+      "3": 2,
+      "4": 10,
+      "5": 50
+    }
+  }
+}

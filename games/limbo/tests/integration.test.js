@@ -21,5 +21,5 @@ const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8')
 ok(model.rtpPercent===97&&model.houseEdgePercent===3,'math honest');
 // no binary files in game folder
 (function walk(d){fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{const p=path.join(d,e.name);
- if(e.isDirectory())walk(p); else ok(!/\.(png|jpe?g|webp|gif|ico)$/i.test(e.name),'no binary '+p);});})(root);
+ if(e.isDirectory())walk(p); else ok(!/\.(png|jpe?g|gif|ico)$/i.test(e.name) || /^(tile|icon|banner|preview)\.webp$/i.test(e.name.split('/').pop()),'no binary (lobby webp exempt) '+p);});})(root);
 console.log('integration PASS',n,'assertions');

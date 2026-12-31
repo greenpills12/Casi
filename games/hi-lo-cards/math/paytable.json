@@ -1,0 +1,10 @@
+{
+  "id": "hi-lo-cards",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": "97% expected value per guess (3% house edge per guess): pWin*factor + pEqual = 0.97 exactly for every card and direction",
+  "paytable": {
+    "odds": "exact counts from remaining deck, shown on both buttons before every guess",
+    "multiplierStep": "(0.97 - pEqual) / pWin, capped so total multiplier max x1000"
+  }
+}

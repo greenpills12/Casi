@@ -22,7 +22,7 @@ const all = [];
   const p = path.join(d, f);
   if (fs.statSync(p).isDirectory()) walk(p); else all.push(p);
 }); })(root);
-ok(!all.some(p => /\.(png|jpe?g|webp|gif|ico)$/i.test(p)), 'no binary files in repo');
+ok(!all.some(p => /\.(png|jpe?g|gif|ico)$/i.test(p)||(/\.webp$/i.test(p)&&!/^(tile|icon|banner|preview)\.webp$/i.test(p.split('/').pop()))), 'no binary files in repo');
 const text = all.map(p => fs.readFileSync(p, 'utf8')).join('\n');
 ok(!new RegExp('cin'+'zel','i').test(text), 'no hated font');
 function finish() { console.log('integration.test.js PASS (' + n + ' assertions)'); }

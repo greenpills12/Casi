@@ -1,0 +1,7 @@
+{
+  "id": "blackjack-21",
+  "authority": "local-demo",
+  "outcomeSource": "src/state.js (client-side demo) unless model.json says otherwise",
+  "adminController": "shared/casi-control.js may bias win frequency/payout when enabled in /admin; default OFF leaves honest math untouched",
+  "rtp": "approx 99.6% with perfect basic strategy (house edge approx 0.4%) under these rules; worse play lowers RTP. Insurance is a separate side bet with its own house edge and is not counted in main-game RTP."
+}

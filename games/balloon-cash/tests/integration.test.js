@@ -5,7 +5,7 @@ assert(html.includes('https://greenpills12.github.io/Casi/'),'home url');
 assert(html.includes('BALLOON')&&html.includes('PUMP')||html.includes('START'));
 const all=[];(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);
   fs.statSync(p).isDirectory()?walk(p):all.push(p);}})(root);
-assert(!all.some(f=>/\.(png|jpg|jpeg|webp|gif|ico)$/i.test(f)),'no binaries');
+assert(!all.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))),'no binaries');
 const css=all.filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(f,'utf8')).join('');
 assert(!/cinzel/i.test(css+html),'no cinzel');
 assert(css.includes('@font-face'),'bundled fonts');

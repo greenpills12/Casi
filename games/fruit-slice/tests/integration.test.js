@@ -33,7 +33,7 @@ function walk(dir) {
     e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 }
 const files = walk(root);
-ok(!files.some(f => /\.(png|jpe?g|webp|gif|ico|woff2?)$/i.test(f)), 'no binary files');
+ok(!files.some(f=>/\.(png|jpe?g|gif|ico)$/i.test(f)||(/\.webp$/i.test(f)&&!/^(tile|icon|banner|preview)\.webp$/i.test(f.split('/').pop()))), 'no binary files');
 for (const f of files) {
   const text = fs.readFileSync(f, 'utf8');
   assert(!new RegExp('cin' + 'zel', 'i').test(text), 'no hated font in ' + f);

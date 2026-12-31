@@ -1,0 +1,7 @@
+{
+  "id": "golden-boot",
+  "authority": "local-demo",
+  "outcomeSource": "src/state.js (client-side demo) unless model.json says otherwise",
+  "adminController": "shared/casi-control.js may bias win frequency/payout when enabled in /admin; default OFF leaves honest math untouched",
+  "rtp": null
+}

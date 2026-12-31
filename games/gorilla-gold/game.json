@@ -6,8 +6,23 @@
   "category": "Slots",
   "entry": "index.html",
   "orientation": "landscape",
-  "integration": { "adapter": "integration/adapter.js", "extensions": [] },
-  "currencies": ["LOCAL_COINS"],
-  "math": { "authority": "local-demo", "model": "math/model.json" },
-  "testMode": true
+  "integration": {
+    "adapter": "integration/adapter.js",
+    "extensions": []
+  },
+  "currencies": [
+    "LOCAL_COINS"
+  ],
+  "math": {
+    "authority": "local-demo",
+    "model": "math/model.json"
+  },
+  "testMode": true,
+  "lobby": {
+    "tile": "lobby/tile.webp",
+    "icon": "lobby/icon.webp",
+    "banner": "lobby/banner.webp",
+    "preview": "lobby/preview.webp"
+  },
+  "structureVersion": "expanded-2026-12-31"
 }

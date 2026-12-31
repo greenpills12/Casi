@@ -1,0 +1,19 @@
+{
+  "id": "andar-bahar",
+  "source": "math/model.json",
+  "note": "Displayed paytable in-game must match this model; admin controller may adjust payouts at runtime (default OFF = fair).",
+  "rtp": {
+    "andar": 0.9785,
+    "bahar": 0.97,
+    "firstCardMatch": 0.9412,
+    "quickMatchWithin5": 0.9487
+  },
+  "paytable": {
+    "payoutsTotalReturn": {
+      "andar": 1.9,
+      "bahar": 2.0,
+      "firstCardMatch": 16,
+      "quickMatchWithin5": 3.5
+    }
+  }
+}

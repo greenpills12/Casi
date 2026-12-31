@@ -164,3 +164,17 @@ Block release for unresolved security, settlement or balance-integrity defects. 
 Start with one pilot. Keep existing web/games/<id>/<version>/ releases intact. Map the source package into the existing deployment format and verify parity before changing any live route. Flutter games can follow the same ownership and evidence rules while retaining Dart entry points.
 
 Every AI-generated change must list files changed, dependencies affected, behavior changed, tests actually run, remaining uncertainty and rollback steps. Update game documentation in the same change. Follow AGENTS.md and the existing platform contracts wherever this proposal differs.
+
+## 8. Expanded structure adopted 2026-12-31
+
+Every Casi game package now also carries the expanded tree: `src/controls.js`,
+`renderer.js`, `animation.js`, `audio.js`, `utils.js`; `ui/menu.js`,
+`dialogs.js`, `components/`; `assets/images|icons|sprites|animations|models|
+fonts|music|sfx/`; `config/controls.json`, `theme.json`; `math/paytable.json`,
+`outcomes.json`, `validation.js`; `integration/session.js`, `connector.js`;
+`lobby/tile.webp`, `icon.webp`, `banner.webp`, `preview.webp`;
+`tests/unit|functional|integration|mathematical|performance|visual|fixtures/`;
+`docs/mechanics.md`, `dependencies.md`, `known-issues.md`.
+`tools/validate-packages.py` enforces this baseline. Binary WebP lobby art is
+generated in each package; the live lobby tile stays embedded in the root
+index.html because the GitHub push route is UTF-8 text only.
