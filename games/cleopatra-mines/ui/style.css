@@ -1,8 +1,60 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Lesson 1 (Ritik): text a bit playful, not stiff. Rounded font stack only —
+   no external font download, falls back gracefully on every device. */
+:root{--font-playful:'Baloo 2','Fredoka',ui-rounded,'SF Pro Rounded',
+  'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 html,body{margin:0;height:100%;overflow:hidden;background:#160a33;
-  font-family:Georgia,'Times New Roman',serif;color:#fff}
+  font-family:var(--font-playful);color:#fff}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;
   background:var(--bg-art) center/cover no-repeat #160a33}
+/* Lesson 1 (Ritik): flames must burn, not sit frozen in the bg art.
+   This layer is sized exactly like background-size:cover for the 1280x720
+   art (width/height max() pair, centred), so the overlay flames stay locked
+   onto the baked-in braziers at any landscape size instead of drifting.
+   Bowl centres measured in the art: x 8.4% / 91.5%, flame base y 68.2%. */
+#flameLayer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100vw,177.78vh);height:max(100vh,56.25vw);
+  pointer-events:none;z-index:0;overflow:hidden}
+.brazier{position:absolute;bottom:31.8%;width:9%;height:15.5%;
+  transform:translateX(-50%);pointer-events:none}
+.brazier-left{left:8.4%}
+.brazier-right{left:91.5%}
+/* warm halo so the bowl area glows as it burns */
+.brazier::before{content:'';position:absolute;left:50%;bottom:-12%;
+  width:170%;height:120%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 78%,rgba(255,150,30,.42),
+    rgba(255,90,0,.16) 55%,transparent 72%);
+  mix-blend-mode:screen;animation:flameGlow 1.6s ease-in-out infinite alternate}
+.flame{position:absolute;bottom:0;left:50%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  transform-origin:50% 100%;mix-blend-mode:screen;pointer-events:none}
+.flame.f1{width:82%;height:100%;margin-left:-41%;filter:blur(7px);opacity:.62;
+  background:radial-gradient(ellipse at 50% 88%,rgba(255,214,90,.95),
+    rgba(255,120,10,.75) 52%,rgba(230,60,0,0) 78%);
+  animation:flameFlicker 1.15s ease-in-out infinite alternate}
+.flame.f2{width:56%;height:78%;margin-left:-38%;filter:blur(5px);opacity:.72;
+  background:radial-gradient(ellipse at 50% 90%,rgba(255,244,180,.98),
+    rgba(255,170,40,.8) 55%,rgba(255,90,0,0) 80%);
+  animation:flameFlicker .85s ease-in-out -.35s infinite alternate-reverse}
+.flame.f3{width:52%;height:66%;margin-left:-14%;filter:blur(5px);opacity:.66;
+  background:radial-gradient(ellipse at 50% 90%,rgba(255,230,140,.95),
+    rgba(255,140,20,.78) 55%,rgba(240,70,0,0) 80%);
+  animation:flameFlicker 1.35s ease-in-out -.7s infinite alternate}
+@keyframes flameFlicker{
+  0%{transform:scaleY(.96) scaleX(1.02) skewX(-2.2deg)}
+  45%{transform:scaleY(1.05) scaleX(.97) skewX(1.4deg)}
+  100%{transform:scaleY(1.1) scaleX(.94) skewX(2.6deg)}}
+@keyframes flameGlow{from{opacity:.72}to{opacity:1}}
+.ember{position:absolute;bottom:16%;width:4px;height:4px;border-radius:50%;
+  background:#ffd76a;box-shadow:0 0 6px 2px rgba(255,160,40,.85);
+  mix-blend-mode:screen;opacity:0;pointer-events:none;
+  animation:emberRise 2.6s linear infinite}
+.ember.e1{left:38%;animation-delay:0s}
+.ember.e2{left:56%;width:3px;height:3px;animation-delay:.9s}
+.ember.e3{left:47%;width:3px;height:3px;animation-delay:1.7s}
+@keyframes emberRise{
+  0%{transform:translate(0,0);opacity:0}
+  18%{opacity:.95}
+  100%{transform:translate(7px,-86px);opacity:0}}
 header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 .spacer{flex:1}
 .round-btn{width:42px;height:42px;border:0;background:transparent center/contain no-repeat;cursor:pointer;flex:none}
@@ -14,38 +66,48 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 #titleWrap{width:190px;margin-top:-2px;pointer-events:none}
 #title{height:52px;background:var(--asset-title) center/contain no-repeat}
 #minesRibbon{height:30px;margin-top:-16px;background:var(--asset-mines-ribbon) center/contain no-repeat}
-#balPill{display:flex;align-items:center;gap:7px;margin-top:4px;padding:7px 16px 7px 10px;
+/* Lesson 1 (Ritik): amount pill must align straight with the other header
+   buttons — exactly the same 42px height, top edge and centreline as
+   .round-btn (was margin-top:4px with an unfixed height, so it sat low). */
+#balPill{display:flex;align-items:center;gap:7px;height:42px;margin-top:0;
+  padding:0 16px 0 10px;flex:none;
   border-radius:999px;border:2px solid #d9a441;cursor:pointer;
   background:linear-gradient(180deg,#3a1c6e,#1d0b42);box-shadow:0 3px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,160,.5)}
-#balPill b{font-size:19px;color:#ffe9a8;letter-spacing:.5px}
+#balPill b{font-size:18px;line-height:1;color:#ffe9a8;letter-spacing:.5px}
 .coin{width:20px;height:20px;border-radius:50%;flex:none;
   background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc93c 55%,#b97e10);
   box-shadow:inset 0 0 0 2px #8a5c08,0 1px 3px rgba(0,0,0,.6)}
 
 #stage{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;
-  padding:16px 14px 2px;min-height:0}
+  padding:16px 14px 2px;min-height:0;position:relative;z-index:2}
 .stone{border:26px solid transparent;border-image:var(--asset-stone-panel) 19% fill / 26px / 0 stretch;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
 #leftPanel{width:208px;padding:0 4px 2px;text-align:center;flex:none}
+/* Lesson 1 (Ritik): text must not be tight in its container — horizontal
+   padding + slightly smaller size so CASH OUT never touches the button's
+   decorative edges. Button height unchanged to keep the panel layout. */
 #playBtn{width:100%;height:44px;border:0;cursor:pointer;position:relative;
+  padding:0 20px;white-space:nowrap;line-height:1;
   background:var(--asset-play-btn) center/100% 100% no-repeat;
-  font-family:inherit;font-weight:900;font-size:21px;letter-spacing:1px;color:#123d05;
+  font-family:inherit;font-weight:800;font-size:20px;letter-spacing:.8px;color:#123d05;
   text-shadow:0 1px 0 rgba(255,255,220,.65)}
 #playBtn:active{transform:scale(.97)}
 #playBtn.cashout{filter:hue-rotate(248deg) saturate(1.6);color:#fff;
-  text-shadow:0 2px 3px rgba(90,0,30,.8);font-size:16.5px;letter-spacing:.4px}
+  text-shadow:0 2px 3px rgba(90,0,30,.8);font-size:15px;letter-spacing:.5px}
 #playBtn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
-.ctlLabel{margin:5px 0 1px;font-size:15px;font-weight:900;letter-spacing:1px;color:#5a3405}
+.ctlLabel{margin:6px 0 2px;padding:0 8px;font-size:14px;font-weight:800;
+  line-height:1.25;letter-spacing:.8px;color:#5a3405}
 .stepper{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
-.stepper b{font-size:25px;color:#4a2a04;min-width:64px}
+.stepper b{font-size:24px;line-height:1.15;padding:0 6px;color:#4a2a04;min-width:64px}
 .step-btn{width:36px;height:36px;border:0;background:transparent center/contain no-repeat;cursor:pointer;flex:none}
 .step-btn.plus{background-image:var(--asset-plus-btn)}
 .step-btn.minus{background-image:var(--asset-minus-btn)}
 .step-btn:active{transform:scale(.9)}
 .step-btn:disabled{filter:grayscale(.9) brightness(.65);cursor:default}
-#leftStats{margin-top:6px;border-top:2px solid rgba(122,78,16,.45);padding-top:6px;
-  font-size:12.5px;font-weight:700;letter-spacing:.6px;color:#6a3f06;line-height:1.4}
-#leftStats b{display:block;font-size:19px;color:#4a2a04}
+#leftStats{margin-top:6px;border-top:2px solid rgba(122,78,16,.45);
+  padding:7px 8px 2px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;color:#6a3f06;line-height:1.35}
+#leftStats b{display:block;font-size:18px;line-height:1.3;padding-top:1px;color:#4a2a04}
 
 #boardWrap{position:relative;flex:none}
 #board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
@@ -61,29 +123,31 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 .tile.mine{background-image:var(--asset-tile-mine);animation:shake .5s ease}
 .tile.dim{filter:brightness(.45) saturate(.6)}
 .tile .badge{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
-  background:linear-gradient(180deg,#2a3fd6,#101d7a);color:#fff;font-weight:900;
-  font-size:10.5px;padding:0 6px;border-radius:999px;border:1.5px solid #ffd76a;
+  background:linear-gradient(180deg,#2a3fd6,#101d7a);color:#fff;font-weight:800;
+  font-size:10.5px;line-height:1.3;padding:1px 8px;border-radius:999px;border:1.5px solid #ffd76a;
   box-shadow:0 2px 5px rgba(0,0,0,.55);white-space:nowrap}
 @keyframes pop{0%{transform:scale(.6) rotateY(90deg)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 #banner{position:absolute;left:50%;top:-36px;transform:translateX(-50%);z-index:2;
-  padding:4px 18px;border-radius:999px;white-space:nowrap;font-weight:900;font-size:14.5px;
+  padding:6px 22px;border-radius:999px;white-space:nowrap;font-weight:800;
+  line-height:1.25;font-size:14px;letter-spacing:.3px;
   color:#ffe9a8;background:linear-gradient(180deg,#4a2385,#220c4e);
   border:2px solid #d9a441;box-shadow:0 4px 12px rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
 #banner.show{opacity:1}
 #banner.win{color:#b6ff9e}#banner.lose{color:#ffb0b0}
 
 #rightPanel{display:flex;flex-direction:column;gap:12px;width:158px;flex:none}
-.stat{text-align:center;padding:0 2px}
-.statLabel{font-size:15px;font-weight:900;letter-spacing:1px;color:#5a3405}
-.stat b{display:block;font-size:23px;color:#4a2a04;min-height:29px}
+.stat{text-align:center;padding:2px 10px 4px}
+.statLabel{font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:.7px;color:#5a3405}
+.stat b{display:block;font-size:22px;line-height:1.25;padding-top:2px;color:#4a2a04;min-height:28px}
 
 #modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
   background:rgba(8,2,26,.72)}
 #modal[hidden]{display:none}
 #modalCard{width:min(560px,92vw);max-height:92vh;overflow:auto;text-align:center;padding:2px 10px 8px}
 #modalCard h2{margin:2px 0 6px;color:#5a3405;letter-spacing:2px;font-size:24px}
-#modalBody{font-family:Arial,sans-serif;font-size:14.5px;line-height:1.45;color:#3d2404;text-align:left}
+#modalBody{font-family:var(--font-playful);font-size:14.5px;line-height:1.55;
+  padding:0 6px;color:#3d2404;text-align:left}
 #modalBody p{margin:7px 0}
 #modalClose{margin-top:8px;padding:10px 38px;border:2px solid #8a5c08;border-radius:999px;cursor:pointer;
   font-family:inherit;font-weight:900;font-size:17px;color:#123d05;
@@ -100,9 +164,10 @@ html.portrait #leftPanel{width:min(92vw,360px)}
 html.portrait #rightPanel{flex-direction:row;width:min(92vw,420px)}
 html.portrait .stat{flex:1}
 html.portrait #titleWrap{width:150px}
-@media (prefers-reduced-motion:reduce){.tile.sphinx,.tile.mine{animation:none}}
-#infoBar{display:flex;justify-content:center;gap:44px;padding:3px 0 7px;position:relative;z-index:3;
-  font-size:14px;font-weight:900;letter-spacing:1.5px;color:#e8d9a8;
+@media (prefers-reduced-motion:reduce){.tile.sphinx,.tile.mine{animation:none}
+  .flame,.brazier::before{animation:none}.ember{display:none}}
+#infoBar{display:flex;justify-content:center;gap:40px;padding:3px 0 7px;position:relative;z-index:3;
+  font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:1.2px;color:#e8d9a8;
   text-shadow:0 2px 4px rgba(0,0,0,.8)}
 #infoBar b{color:#fff;font-size:17px;margin-left:6px}
 #payTable{overflow-x:auto;margin-top:6px}
@@ -110,7 +175,7 @@ html.portrait #titleWrap{width:150px}
 #payTable th,#payTable td{border:1px solid rgba(122,78,16,.5);padding:2px 4px;color:#3d2404}
 #payTable th{background:rgba(122,78,16,.25)}
 #infoBar{width:fit-content;margin:0 auto;border-radius:999px;
-  background:rgba(18,6,44,.78);padding:3px 26px 6px;border:1.5px solid rgba(217,164,65,.65)}
+  background:rgba(18,6,44,.78);padding:5px 30px 7px;border:1.5px solid rgba(217,164,65,.65)}
 html.portrait #stage{gap:6px;padding-top:8px;justify-content:flex-start}
 html.portrait #leftPanel{width:min(94vw,340px)}
 html.portrait #playBtn{height:40px}
