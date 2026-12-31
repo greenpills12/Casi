@@ -1,0 +1,1 @@
+{"bets": [10, 20, 50, 100, 200, 500, 1000], "defaultBetIndex": 1, "defaultTarget": 50, "defaultDir": "under", "maxTarget": 95, "minTarget": 5, "refillAmount": 1000, "soundDefault": true, "startBalance": 1000}

@@ -1,0 +1,7 @@
+'use strict';
+function mode(){return 'local-demo';}
+function exitToLobby(win){var w=win||(typeof window!=='undefined'?window:null);if(!w||!w.location)throw new Error('no window to navigate');w.location.href='https://greenpills12.github.io/Casi/';}
+function requestRound(){var e=new Error('no platform round service: local/demo game');e.code='unsupported';return Promise.reject(e);}
+var api={mode:mode,exitToLobby:exitToLobby,requestRound:requestRound};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.GamePackageAdapter=api;

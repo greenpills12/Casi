@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tower Climb</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="sparks" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"></a>
+  <div id="logo" role="img" aria-label="Tower Climb"></div>
+  <button id="soundBtn" class="roundBtn" aria-label="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe9b0" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2zm-2-7.5v2.1a6 6 0 0 1 0 10.8v2.1a8 8 0 0 0 0-15z"/></svg></button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play"><span class="infoGlyph carved">i</span></button>
+
+  <section id="leftPanel" class="plaque" aria-label="Controls">
+    <button id="balancePlaque" aria-label="Balance, tap to refill when broke">
+      <span class="plaqueLabel carved">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount carved gold">1,000</span></span>
+      <span id="refillBadge" aria-hidden="true">+</span>
+    </button>
+    <div id="betBox">
+      <span class="plaqueLabel carved">BET</span>
+      <div id="betRow">
+        <button id="betMinus" class="stepBtn" aria-label="Decrease bet"><span class="carved gold">−</span></button>
+        <span id="betVal" class="amount carved gold">100</span>
+        <button id="betPlus" class="stepBtn" aria-label="Increase bet"><span class="carved gold">+</span></button>
+      </div>
+    </div>
+    <div id="modeBox">
+      <span class="plaqueLabel carved">DIFFICULTY</span>
+      <div id="modeGrid">
+        <button class="modeBtn carved" data-mode="easy">EASY<span>4 tiles · 1 trap</span></button>
+        <button class="modeBtn carved" data-mode="normal">NORMAL<span>3 tiles · 1 trap</span></button>
+        <button class="modeBtn carved" data-mode="hard">HARD<span>2 tiles · 1 trap</span></button>
+        <button class="modeBtn carved" data-mode="extreme">EXTREME<span>3 tiles · 2 traps</span></button>
+      </div>
+    </div>
+    <button id="actionBtn"><span id="actionLabel" class="carved">START CLIMB</span><span id="actionSub" class="carved"></span></button>
+  </section>
+
+  <section id="towerWrap" aria-label="Tower">
+    <div id="towerTop"><span id="chestIcon"></span><span id="topPrize" class="carved gold">TOP 24.86x</span><span id="dragonIcon"></span></div>
+    <div id="tower"></div>
+    <div class="torch left" aria-hidden="true"><i></i></div>
+    <div class="torch right" aria-hidden="true"><i></i></div>
+  </section>
+
+  <section id="rightPanel" class="plaque" aria-label="Multipliers">
+    <span class="plaqueLabel carved">MULTIPLIER</span>
+    <div id="ladder"></div>
+    <div id="winBox">
+      <span class="plaqueLabel carved">WIN</span>
+      <span class="amountRow"><span class="coin"></span><span id="winVal" class="amount carved gold">0</span></span>
+    </div>
+  </section>
+
+  <div id="banner"><span id="bannerText" class="carved">PICK A TILE, CLIMB THE TOWER!</span></div>
+
+  <div id="winBanner" hidden>
+    <span id="winBannerTitle" class="carved gold">CASHED OUT!</span>
+    <span class="amountRow big"><span class="coin big"></span><span id="winBannerVal" class="carved gold">0</span></span>
+  </div>
+
+  <div id="helpModal" class="modal" hidden>
+    <div class="modalCard">
+      <h2 class="carved gold">HOW TO PLAY</h2>
+      <div class="steps">
+        <div class="step"><span class="stepIcon key"></span><p>Pick a tile!</p></div>
+        <div class="step"><span class="stepIcon knight"></span><p>Climb 8 floors!</p></div>
+        <div class="step"><span class="stepIcon trap"></span><p>Dodge the traps!</p></div>
+        <div class="step"><span class="stepIcon chest"></span><p>Cash out anytime!</p></div>
+      </div>
+      <div id="oddsTable"></div>
+      <p class="finePrint">Multiplier = 0.97 × (tiles ÷ safe tiles)<sup>floors cleared</sup>. Every cash-out point returns 97% RTP. Top floor pays automatically.</p>
+      <button class="closeBtn carved" data-close="helpModal">CLOSE</button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="src/game.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="src/main.js"></script>
+<script src="ui/layout.js"></script>
+</body>
+</html>

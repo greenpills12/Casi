@@ -1,0 +1,19 @@
+{
+ "game": "dice-duel",
+ "type": "casino dice roll under/over (slider)",
+ "roll": "uniform over 0.01..100.00 in 0.01 steps (10000 equally likely values)",
+ "winRule": "UNDER wins if roll <= target (chance = target%); OVER wins if roll > target (chance = 100-target)%",
+ "targetRange": [5, 95],
+ "multiplier": "98 / winChancePercent, floored to 4 decimals; gross payout = bet x multiplier",
+ "rtpPercent": 98,
+ "houseEdgePercent": 2,
+ "note": "Expected return is 98% of bet at every slider position before the negligible multiplier flooring shave; payout rounded to cents.",
+ "examples": [
+  {"target": 50, "dir": "under", "winChancePercent": 50, "multiplier": 1.96},
+  {"target": 25, "dir": "under", "winChancePercent": 25, "multiplier": 3.92},
+  {"target": 75, "dir": "over", "winChancePercent": 25, "multiplier": 3.92},
+  {"target": 10, "dir": "under", "winChancePercent": 10, "multiplier": 9.8},
+  {"target": 95, "dir": "over", "winChancePercent": 5, "multiplier": 19.6},
+  {"target": 95, "dir": "under", "winChancePercent": 95, "multiplier": 1.0315}
+ ]
+}

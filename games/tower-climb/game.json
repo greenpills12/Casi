@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tower-climb",
+  "name": "Tower Climb",
+  "version": "1.0.0",
+  "category": "Arcade",
+  "entry": "index.html",
+  "orientation": "landscape",
+  "integration": { "adapter": "integration/adapter.js", "extensions": [] },
+  "currencies": ["LOCAL_COINS"],
+  "math": { "authority": "local-demo", "model": "math/model.json" },
+  "testMode": true
+}
