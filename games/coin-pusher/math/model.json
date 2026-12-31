@@ -1,0 +1,1 @@
+{"game":"coin-pusher","model":"physics shelf: drop cost = coin value; collected coin pays 1x value, chip 2x, gem 5x; front-corner gutters pay 0; prize pieces ride in on ~7% of drops","rtp":"No fixed RTP: return depends on aim, timing and shelf state. Gutters are the house edge. Demo coins only.","gutterWidthPct":7,"prizeRideInChance":0.07,"gemMultiplier":5,"chipMultiplier":2}

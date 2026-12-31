@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('assert');const fs=require('fs');const path=require('path');
+const adapter=require('../integration/adapter.js');const events=require('../integration/events.js');
+let n=0;const ok=(c,m)=>{assert(c,m);n++};
+ok(adapter.mode()==='local-demo','local-demo');
+let href='';adapter.exitToLobby({location:{set href(v){href=v}}});
+ok(href==='https://greenpills12.github.io/Casi/','home URL exact');
+adapter.requestRound().then(()=>{throw new Error('must refuse')},e=>{ok(e.code==='unsupported','refuses');finish()});
+ok(events.validateEvent('deal-settled',{totalReturn:10}),'event ok');
+assert.throws(()=>events.validateEvent('nope',{}));n++;
+const root=path.join(__dirname,'..');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'game.json'),'utf8'));
+ok(manifest.id==='dragon-tiger','manifest id');
+ok(fs.existsSync(path.join(root,manifest.entry)),'entry exists');
+const model=JSON.parse(fs.readFileSync(path.join(root,'math/model.json'),'utf8'));
+ok(model.rtp.dragon.includes('96.15'),'model RTP honest');
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const files=walk(root);
+ok(!files.some(f=>/\.(png|jpe?g|webp|gif|ico)$/i.test(f)),'no binary files');
+const all=files.map(f=>fs.readFileSync(f,'utf8')).join('\n');
+ok(!new RegExp('cin'+'zel','i').test(all),'no hated font');
+ok(all.includes('https://greenpills12.github.io/Casi/'),'home URL in code');
+function finish(){console.log('integration PASS',n,'assertions');}

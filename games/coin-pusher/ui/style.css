@@ -1,0 +1,71 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#1d083f;font-family:'Baloo 2',system-ui,sans-serif}
+#bg{position:fixed;inset:0;background:var(--bg) center/cover no-repeat}
+#stage{position:absolute;left:50%;top:50%;width:918px;height:426px;transform:translate(-50%,-50%);overflow:hidden}
+.carved{font-family:'Bungee','Baloo 2',sans-serif;letter-spacing:.04em}
+.gold{background:linear-gradient(180deg,#fff6c9,#ffd94d 45%,#f59e0b 75%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(60,20,0,.85))}
+.cream{color:#fff3d6;text-shadow:0 2px 2px rgba(40,5,70,.9)}
+#homeBtn,#soundBtn,#infoBtn{position:absolute;top:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;z-index:6;
+ background:radial-gradient(circle at 32% 28%,#c084fc,#7c3aed 55%,#4c1d95);border:3px solid #fbbf24;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.45)}
+#homeBtn{left:14px}#soundBtn{right:70px}#infoBtn{right:14px}
+#homeBtn svg,#soundBtn svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.infoGlyph{font-size:24px;line-height:1}
+#logo{position:absolute;left:70px;top:8px;display:flex;gap:10px;font-size:34px;line-height:1;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.coinIcon{display:inline-block;width:22px;height:22px;background:var(--coin) center/contain no-repeat;flex:none}
+.coinIcon.big{width:40px;height:40px}
+.gemIcon{display:inline-block;width:20px;height:20px;flex:none;background:linear-gradient(135deg,#fda4af,#e11d48 55%,#881337);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.gemIcon.big{width:38px;height:38px}
+.chipIcon{display:inline-block;width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle,#a855f7 0 52%,#f8fafc 53% 62%,#7c3aed 63%);border:2px dashed #f8fafc;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+/* clear-interior plaques: decoration on rim only, text in safe area */
+.plaque{position:relative;border-radius:16px;padding:10px 14px;text-align:center;
+ background:linear-gradient(180deg,rgba(76,29,149,.92),rgba(46,16,101,.94));
+ border:3px solid #f59e0b;box-shadow:inset 0 0 0 2px rgba(255,217,77,.35),inset 0 10px 14px rgba(255,255,255,.10),0 4px 10px rgba(0,0,0,.5)}
+.plaque::before,.plaque::after{content:"◆";position:absolute;top:4px;color:#fbbf24;font-size:10px;text-shadow:0 1px 2px #000}
+.plaque::before{left:7px}.plaque::after{right:7px}
+.plabel{display:block;font-size:13px;margin-bottom:3px}
+.pvalue{display:flex;align-items:center;justify-content:center;gap:7px}
+.pvalue b,#shelfCount{font-size:26px;color:#fff;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.75);line-height:1.05}
+#leftPanel{position:absolute;left:14px;top:70px;width:158px;display:flex;flex-direction:column;gap:10px;z-index:5}
+#refillBtn{position:absolute;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;border:2px solid #fff3d6;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 70%);color:#451a03;font-size:18px;font-weight:800;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px}
+.stepper b{font-size:24px;color:#fff;min-width:52px;text-shadow:0 2px 3px rgba(0,0,0,.75)}
+.stepper button{width:32px;height:32px;border-radius:50%;border:2px solid #fbbf24;cursor:pointer;font-size:19px;font-weight:800;color:#fff3d6;
+ background:radial-gradient(circle at 35% 30%,#c084fc,#7c3aed 65%,#4c1d95);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.plaque.mini{padding:7px 12px}.plaque.mini b{font-size:20px}
+.prizeRow{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:19px;font-weight:800}
+#cabinet{position:absolute;left:186px;top:62px;width:546px;height:352px;z-index:4}
+#field{position:absolute;left:13px;top:6px;width:520px;height:308px;border-radius:14px;touch-action:none;cursor:pointer;
+ box-shadow:inset 0 0 0 3px rgba(251,191,36,.55),0 6px 18px rgba(0,0,0,.55)}
+#chute{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:44px;height:34px;display:grid;place-items:center;z-index:7;pointer-events:none;
+ background:linear-gradient(180deg,#fde68a,#f59e0b 60%,#b45309);border:2px solid #fff3d6;border-radius:8px 8px 14px 14px;box-shadow:0 3px 7px rgba(0,0,0,.55)}
+#chute .coinIcon{width:20px;height:20px}
+#banner{position:absolute;left:50%;bottom:2px;transform:translateX(-50%) rotate(-.6deg);white-space:nowrap;font-size:16px;padding:6px 22px;border-radius:999px;
+ background:linear-gradient(180deg,rgba(124,58,237,.92),rgba(76,29,149,.94));border:2px solid #fbbf24;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+#rightPanel{position:absolute;right:14px;top:86px;width:158px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5}
+#dropBtn{width:132px;height:132px;border-radius:50%;cursor:pointer;border:5px solid #fde68a;color:#451a03;
+ background:radial-gradient(circle at 34% 26%,#fff7cc,#ffd94d 38%,#f59e0b 68%,#b45309);
+ box-shadow:0 7px 18px rgba(0,0,0,.6),inset 0 4px 10px rgba(255,255,255,.65),inset 0 -10px 16px rgba(120,53,15,.55)}
+#dropBtn span{display:block;font-size:30px;line-height:1}
+#dropBtn small{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;margin-top:3px}
+#dropBtn:active{transform:scale(.96)}
+#dropBtn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
+.plaqueBtn{width:150px;padding:11px 8px;border-radius:16px;font-size:15px;cursor:pointer;
+ background:linear-gradient(180deg,rgba(76,29,149,.94),rgba(46,16,101,.96));border:3px solid #f59e0b;box-shadow:inset 0 0 0 2px rgba(255,217,77,.35),0 4px 10px rgba(0,0,0,.5)}
+.plaqueBtn.on{background:linear-gradient(180deg,#db2777,#9d174d);border-color:#fde68a}
+#prizePlaque{width:150px}
+#toast{position:absolute;left:50%;top:296px;transform:translateX(-50%);font-size:34px;z-index:9;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:translateX(-50%) scale(1.08)}
+#help{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(20,4,45,.72)}
+#help[hidden]{display:none}
+#helpCard{width:700px;padding:20px 26px 18px;border-radius:22px;text-align:center;
+ background:linear-gradient(180deg,#4c1d95,#2e1065);border:4px solid #f59e0b;box-shadow:inset 0 0 0 2px rgba(255,217,77,.4),0 12px 34px rgba(0,0,0,.7)}
+#helpCard h2{font-size:30px;margin-bottom:14px}
+#helpSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{padding:12px 8px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid rgba(251,191,36,.55)}
+.stepIcon{display:grid;place-items:center;height:46px;font-size:34px;color:#ffd94d;text-shadow:0 2px 3px rgba(0,0,0,.7)}
+.step p{color:#fff3d6;font-weight:700;font-size:15px;line-height:1.25;margin-top:5px}
+#helpNote{color:#e9d5ff;font-weight:600;font-size:14px;margin:13px 8px 12px}
+#closeHelp{padding:10px 44px;border-radius:999px;border:3px solid #fde68a;cursor:pointer;font-size:19px;color:#fff;
+ background:linear-gradient(180deg,#ec4899,#be185d);box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 2px 5px rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
