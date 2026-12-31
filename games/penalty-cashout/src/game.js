@@ -2,7 +2,15 @@
 (function(){
 var S=window.PenaltyState;
 var BETS=[20,50,100,200,500,1000];
-var g=S.createGame(1000); g.bet=100;
+var CC=window.CasiControl||null, CID='penalty-cashout';
+function ccSync(){ if(CC) CC.syncBalance(g.balance); }
+function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+if(CC) CC.markIntegrated(CID);
+var g=S.createGame(CC?CC.initialBalance(1000):1000); g.bet=100;
+var roundForce=null,roundBet=0,shotsTaken=0,roundRecorded=true;
 var busy=false, lastWin=0;
 var $=function(id){return document.getElementById(id);};
 var fmt=function(n){return Math.round(n).toLocaleString('en-US');};
@@ -27,7 +35,7 @@ for(var r=1;r<=10;r++){var d=document.createElement('div');d.className='rung';
 $('payRows').innerHTML=S.ZONES.map(function(z){
  return '<div><span>'+z.label+'</span><span>'+Math.round(z.p*100)+'% · x'+z.step.toFixed(2)+'</span></div>';}).join('');
 function render(){
- $('balVal').textContent=fmt(g.balance);$('winVal').textContent=fmt(lastWin);
+ $('balVal').textContent=fmt(g.balance); ccSync();$('winVal').textContent=fmt(lastWin);
  $('betVal').textContent=fmt(g.bet);
  $('streakVal').textContent=g.streak+' / 10';
  $('multVal').textContent='x'+g.multiplier.toFixed(2);
@@ -49,7 +57,14 @@ var ZONE_POS={'top-left':[68,40],'top-centre':[239,40],'top-right':[410,40],
 function shoot(z){
  if(busy||!g.active)return;busy=true;render();
  Object.keys(zoneBtns).forEach(function(id){zoneBtns[id].className='zone '+(S.ZONES.indexOf(S.zoneById(id))<3?'top':'bottom');});
- var res=S.shoot(g,z.id);
+ /* outcome bias: forced first shot, biased goal probability after */
+ var f=(shotsTaken===0)?roundForce:null;
+ if(f===null&&CC){var bp=CC.biasProbability(z.p,CID); if(bp!==z.p) f=Math.random()<bp;}
+ var res=(f===null)?S.shoot(g,z.id):S.shoot(g,z.id,function(){return f?0:0.999999;});
+ shotsTaken++;
+ if(res.autoCash){var adj=ccAdjust(res.paid,roundBet); g.balance+=adj-res.paid; res.paid=adj;
+   if(!roundRecorded){roundRecorded=true; ccRecord(roundBet,adj);}}
+ else if(!res.goal&&!roundRecorded){roundRecorded=true; ccRecord(roundBet,0);}
  // keeper dives: to chosen zone if saved, elsewhere if goal
  var keeperZone=z.id;
  if(res.goal){var others=S.ZONES.filter(function(o){return o.id!==z.id;});
@@ -77,13 +92,16 @@ function shoot(z){
 function showWin(title,amt){$('winTitle').textContent=title;$('winAmt').textContent=fmt(amt);$('winPop').hidden=false;}
 $('playBtn').onclick=function(){
  if(g.active||busy)return;
- try{S.startRound(g,g.bet);}catch(e){msg('Not enough balance — refill!');return;}
+ try{S.startRound(g,g.bet);}catch(e){msg('Not enough balance — tap REFILL!');return;}
+ roundBet=g.bet; shotsTaken=0; roundRecorded=false;
+ roundForce=CC?CC.shouldForceWin(CID):null; ccSync();
  lastWin=0;msg('Pick a corner. Beat the keeper!');render();
 };
 $('cashBtn').onclick=function(){
- if(busy)return;var r=S.cashOut(g);lastWin=r.paid;
+ if(busy)return;var r=S.cashOut(g);var adj=ccAdjust(r.paid,roundBet);g.balance+=adj-r.paid;lastWin=adj;
+ if(!roundRecorded){roundRecorded=true; ccRecord(roundBet,adj);}
  msg('Cashed out x'+r.multiplier.toFixed(2)+' after '+r.streak+' goals!');
- showWin('CASHED OUT!',r.paid);render();
+ showWin('CASHED OUT!',adj);render();
 };
 $('betMinus').onclick=function(){var i=BETS.indexOf(g.bet);if(i>0)g.bet=BETS[i-1];render();};
 $('betPlus').onclick=function(){var i=BETS.indexOf(g.bet);if(i<BETS.length-1)g.bet=BETS[i+1];render();};

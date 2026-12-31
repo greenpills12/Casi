@@ -8,7 +8,7 @@
   var NAMES = { phoenix:'Phoenix', ruby:'Ruby', crown:'Crown', egg:'Golden Egg',
     ring:'Ring', feather:'Feather', lotus:'Lotus', ace:'Ace', king:'King',
     queen:'Queen', wild:'WILD', scatter:'SCATTER' };
-  var game = S.createGame(1000);
+  var game = S.createGame();
   var spinning = false, autoplayLeft = 0, turbo = false, soundOn = true;
   var forcedGrid = null, audio = null;
 
@@ -200,7 +200,7 @@
     if (!spinning && game.freeSpinsLeft === 0) { game.betIndex = Math.min(S.BETS.length - 1, game.betIndex + 1); render(); beep(587,.07); }
   });
   $('balancePlaque').addEventListener('click', function () {
-    game.balance += 1000; render(); banner('REFILLED +1,000 COINS!'); beep(784,.15,'triangle',.07);
+    game.balance = window.CasiControl ? window.CasiControl.addWallet(1000) : game.balance + 1000; render(); banner('REFILLED +1,000 COINS!'); beep(784,.15,'triangle',.07);
   });
   $('autoBtn').addEventListener('click', function () {
     if (autoplayLeft > 0) { autoplayLeft = 0; render(); banner('AUTOPLAY STOPPED'); return; }

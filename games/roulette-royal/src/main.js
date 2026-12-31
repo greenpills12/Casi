@@ -2,7 +2,14 @@
 (function () {
   var S = window.RouletteState;
   var $ = function (id) { return document.getElementById(id); };
-  var balance = 1000, bets = {}, lastBets = null, chip = 25, spinning = false, sound = true;
+  var CC=window.CasiControl||null, CID='roulette-royal';
+  function ccSync(){ if(CC) CC.syncBalance(balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+  var balance = CC?CC.initialBalance(1000):1000, bets = {}, lastBets = null, chip = 25, spinning = false, sound = true;
   var history = [], wheelRot = 0;
 
   function fmt(n) { return n.toLocaleString('en-US'); }
@@ -103,7 +110,7 @@
   }
 
   function render() {
-    $('balanceVal').textContent = fmt(balance);
+    $('balanceVal').textContent = fmt(balance); ccSync();
     $('betVal').textContent = fmt(S.totalBet(bets));
     Object.keys(cellEls).forEach(function (k) {
       var el = cellEls[k], old = el.querySelector('.chipStack'); el.classList.toggle('hasBet', !!bets[k]);
@@ -146,13 +153,17 @@
     var total = S.totalBet(bets);
     if (spinning || !total || total > balance) return;
     spinning = true;
-    balance -= total;
+    balance -= total; ccSync();
     lastBets = JSON.parse(JSON.stringify(bets));
     $('winVal').textContent = '0';
     document.querySelectorAll('.winCell').forEach(function (e) { e.classList.remove('winCell'); });
     banner('No more bets… ball is rolling!');
     render();
-    var result = S.spin();
+    /* outcome bias: resample the pocket until profit/no-profit matches */
+    var pWin=0; for(var n=0;n<37;n++) if(S.settle(bets,n).back>total) pWin++;
+    var force=ccForce(pWin/37), result;
+    for(var tries=0;;tries++){ result=S.spin();
+      if(force===null||tries>=400||(S.settle(bets,result).back>total)===force) break; }
     var idx = S.ORDER.indexOf(result), seg = 360 / 37;
     /* winning pocket centre ends at the top pointer */
     var target = 360 * 6 - (idx * seg + seg / 2);
@@ -175,7 +186,8 @@
   function settle(result, total) {
     spinning = false;
     var r = S.settle(bets, result);
-    balance += r.back;
+    r.back = r.back>0?ccAdjust(r.back,total):0;
+    balance += r.back; ccRecord(total,r.back);
     $('winVal').textContent = fmt(r.back);
     history.unshift(result); history = history.slice(0, 8);
     $('history').innerHTML = history.map(function (n) {
