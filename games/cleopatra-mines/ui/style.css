@@ -82,7 +82,13 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
   padding:16px 14px 2px;min-height:0;position:relative;z-index:2}
 .stone{border:26px solid transparent;border-image:var(--asset-stone-panel) 19% fill / 26px / 0 stretch;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
-#leftPanel{width:208px;padding:0 4px 2px;text-align:center;flex:none}
+/* Boundary correction (Ritik): text must never touch the panel boundary.
+   Was padding:0 4px 2px — PLAY touched the top inner edge (0px) and the
+   bottom stats sat 4px from the ornate bottom edge. Now 8px top / 6px
+   sides / 6px bottom here, plus 6px inside #leftStats = 12px clear at the
+   bottom. Height reclaimed below (label/stats spacing) so the panel does
+   not grow into the info bar. */
+#leftPanel{width:208px;padding:8px 6px 6px;text-align:center;flex:none}
 /* Lesson 1 (Ritik): text must not be tight in its container — horizontal
    padding + slightly smaller size so CASH OUT never touches the button's
    decorative edges. Button height unchanged to keep the panel layout. */
@@ -95,7 +101,7 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 #playBtn.cashout{filter:hue-rotate(248deg) saturate(1.6);color:#fff;
   text-shadow:0 2px 3px rgba(90,0,30,.8);font-size:15px;letter-spacing:.5px}
 #playBtn:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
-.ctlLabel{margin:6px 0 2px;padding:0 8px;font-size:14px;font-weight:800;
+.ctlLabel{margin:4px 0 1px;padding:0 8px;font-size:14px;font-weight:800;
   line-height:1.25;letter-spacing:.8px;color:#5a3405}
 .stepper{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 .stepper b{font-size:24px;line-height:1.15;padding:0 6px;color:#4a2a04;min-width:64px}
@@ -104,10 +110,10 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 .step-btn.minus{background-image:var(--asset-minus-btn)}
 .step-btn:active{transform:scale(.9)}
 .step-btn:disabled{filter:grayscale(.9) brightness(.65);cursor:default}
-#leftStats{margin-top:6px;border-top:2px solid rgba(122,78,16,.45);
-  padding:7px 8px 2px;
-  font-size:12px;font-weight:700;letter-spacing:.5px;color:#6a3f06;line-height:1.35}
-#leftStats b{display:block;font-size:18px;line-height:1.3;padding-top:1px;color:#4a2a04}
+#leftStats{margin-top:4px;border-top:2px solid rgba(122,78,16,.45);
+  padding:5px 8px 6px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;color:#6a3f06;line-height:1.25}
+#leftStats b{display:block;font-size:18px;line-height:1.2;padding-top:0;color:#4a2a04}
 
 #boardWrap{position:relative;flex:none}
 #board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
@@ -136,15 +142,19 @@ header{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 0;z-index:3}
 #banner.show{opacity:1}
 #banner.win{color:#b6ff9e}#banner.lose{color:#ffb0b0}
 
-#rightPanel{display:flex;flex-direction:column;gap:12px;width:158px;flex:none}
-.stat{text-align:center;padding:2px 10px 4px}
-.statLabel{font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:.7px;color:#5a3405}
-.stat b{display:block;font-size:22px;line-height:1.25;padding-top:2px;color:#4a2a04;min-height:28px}
+/* Boundary correction (Ritik): right stats had the same touching mistake
+   (2px top / 4px bottom). Now 6px top / 10px sides / 8px bottom clear of
+   the ornate inner edge; height reclaimed via gap + line-height so the
+   column does not grow. */
+#rightPanel{display:flex;flex-direction:column;gap:6px;width:158px;flex:none}
+.stat{text-align:center;padding:6px 10px 8px}
+.statLabel{font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:.7px;color:#5a3405}
+.stat b{display:block;font-size:22px;line-height:1.15;padding-top:1px;color:#4a2a04;min-height:25px}
 
 #modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
   background:rgba(8,2,26,.72)}
 #modal[hidden]{display:none}
-#modalCard{width:min(560px,92vw);max-height:92vh;overflow:auto;text-align:center;padding:2px 10px 8px}
+#modalCard{width:min(560px,92vw);max-height:92vh;overflow:auto;text-align:center;padding:8px 12px 10px}
 #modalCard h2{margin:2px 0 6px;color:#5a3405;letter-spacing:2px;font-size:24px}
 #modalBody{font-family:var(--font-playful);font-size:14.5px;line-height:1.55;
   padding:0 6px;color:#3d2404;text-align:left}
@@ -189,3 +199,17 @@ html.portrait .statLabel{font-size:11.5px}
 html.portrait .stat b{font-size:17px;min-height:21px}
 html.portrait #rightPanel{gap:8px}
 html.portrait header{padding-top:4px}
+
+/* Boundary correction (Ritik), short landscape (height < 430px, e.g.
+   918x426): the stage content box is ~301px tall there, but the left panel
+   measured ~319px and the right column ~339px, so both overflowed toward
+   the header/info bar (BET pill overlapping the panel corner in Ritik's
+   crop). Thinner ornate frame (26px -> 20px, image width matched so art
+   does not paint over the padding) + tighter label spacing brings the
+   left panel to ~295px and the right column to ~289px — both inside the
+   stage with clear space, boundary padding above unchanged. */
+html.short:not(.portrait) .stone{border-width:20px;border-image-width:20px}
+html.short:not(.portrait) #playBtn{height:40px}
+html.short:not(.portrait) .ctlLabel{margin:2px 0 0}
+html.short:not(.portrait) .statLabel{font-size:12px}
+html.short:not(.portrait) .stat b{font-size:20px;min-height:23px}
