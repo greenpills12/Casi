@@ -2,12 +2,30 @@
 (function(){
 var S=window.NeonState,canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 var $=function(id){return document.getElementById(id)};
-var balance=+(localStorage.getItem('nbbBalance')||1000),best=+(localStorage.getItem('nbbBest')||0);
+/* CasiControl: shared wallet + admin control (guarded if absent). */
+var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+var CC_ID = 'neon-brick-breaker';
+if (CC) CC.markIntegrated(CC_ID);
+function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+function ccSync(v) { if (CC) CC.syncBalance(v); }
+function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+  return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+  if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+function ccRefill(current, defAmt) { var amt = defAmt;
+  if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+    if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+  amt = Math.round(amt * 100) / 100;
+  if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+var balance=ccInit(+(localStorage.getItem('nbbBalance')||1000)),best=+(localStorage.getItem('nbbBest')||0);
 var entry=0,level=1,score=0,lives=3,combo=1,state='ready',sound=true,last=0,shake=0;
 var paddle={x:235,w:90},balls=[],bricks=[],particles=[],powerups=[],lasers=[];
 var wideUntil=0,laserUntil=0,laserCooldown=0,breakSeed=0,paid=false,rewardPaid=false;
 function fmt(n){return n.toLocaleString('en-US')}
-function save(){localStorage.setItem('nbbBalance',balance);localStorage.setItem('nbbBest',best)}
+function save(){localStorage.setItem('nbbBalance',balance);localStorage.setItem('nbbBest',best);ccSync(balance)}
 function beep(f,d){if(!sound)return;try{var a=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+(d||.07));o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+(d||.07));}catch(e){}}
 function toast(t){var el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add('hidden')},1500)}
 function banner(t,p,show){$('bannerTitle').textContent=t;$('bannerText').textContent=p;$('banner').classList.toggle('hidden',!show)}
@@ -32,7 +50,7 @@ function start(){
 }
 function finish(cleared){
   if(rewardPaid)return;rewardPaid=true;state=cleared?'clear':'over';
-  var reward=S.coinReward(score,entry,cleared);balance+=reward;best=Math.max(best,score);save();
+  var reward=ccAdjust(S.coinReward(score,entry,cleared),entry);balance+=reward;ccRecord(entry,reward);best=Math.max(best,score);save();
   banner(cleared?'LEVEL CLEAR!':'GAME OVER',(cleared?'Prize ':'Score coins ')+reward+' coins · Tap START',true);
   burst(S.W/2,150,cleared?'#facc15':'#fb7185',70);beep(cleared?880:180,.25);update();
 }
@@ -104,7 +122,11 @@ document.querySelectorAll('.entry').forEach(function(b){b.onclick=function(){if(
 $('startBtn').onclick=start;
 $('pauseBtn').onclick=function(){if(state==='playing'){state='paused';banner('PAUSED','Tap RESUME',true)}else if(state==='paused')start();update()};
 $('laserBtn').onclick=fireLaser;
-$('restartBtn').onclick=function(){setup(1);toast('Fresh game!')};
+$('restartBtn').onclick=function(){if(paid&&!rewardPaid)ccRecord(entry,0);setup(1);toast('Fresh game!')};
+(function(){var bp=document.querySelector('.plaque.balance');if(!bp)return;bp.style.cursor='pointer';
+bp.title='Tap to load wallet';bp.onclick=function(){if(state==='playing')return;
+var nb=ccRefill(balance,1000);if(nb===null)return;var added=nb-balance;balance=nb;save();update();
+toast('+'+fmt(added)+' coins');beep(990,.15)};})();
 $('infoBtn').onclick=function(){$('help').classList.remove('hidden')};
 $('closeHelp').onclick=function(){$('help').classList.add('hidden')};
 $('soundBtn').onclick=function(){sound=!sound;$('soundBtn').textContent=sound?'♪':'×';toast(sound?'Sound ON':'Sound OFF')};

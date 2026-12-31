@@ -11,6 +11,44 @@
 // final free spin has no later spin to multiply.
 (function (root) {
   'use strict';
+  // CasiControl integration: shared wallet + admin payout/win-frequency.
+  // Guarded - absent in node tests, so honest math/logic runs untouched.
+  var CC_ID = 'mohenjo-daro';
+  function cc() { return root.CasiControl || null; }
+  if (cc()) cc().markIntegrated(CC_ID);
+  function ccForce(forced) { var c = cc(); return (!forced && c) ? c.shouldForceWin(CC_ID) : null; }
+  // Resample outcome toward forced win/lose (max 40 draws, first match wins,
+  // else best/worst seen). gen() must be side-effect free.
+  function ccPick(gen, force) {
+    var best = gen(), t, r;
+    if (force === null || force === undefined) return best;
+    for (t = 1; t < 40; t++) {
+      if (force ? best.totalWin > 0 : best.totalWin === 0) break;
+      r = gen();
+      if (force ? r.totalWin > best.totalWin : r.totalWin < best.totalWin) best = r;
+    }
+    return best;
+  }
+  // Adjust payout before credit/display; record the round once.
+  function ccSettle(res, bet, inFS) {
+    var c = cc(); if (!c) return res;
+    var raw = res.totalWin, paid = c.adjustPayout(raw, bet, CC_ID);
+    res.rawWin = raw;
+    if (paid !== raw) {
+      var k = raw > 0 ? paid / raw : 0;
+      ['lineWin', 'scatterWin', 'baseWin', 'digWin'].forEach(function (f) {
+        if (typeof res[f] === 'number') res[f] = Math.round(res[f] * k * 100) / 100; });
+      if (res.feature && typeof res.feature.featureWin === 'number')
+        res.feature.featureWin = Math.round(res.feature.featureWin * k * 100) / 100;
+      if (res.wins) res.wins.forEach(function (w) { w.amount = Math.round(w.amount * k * 100) / 100; });
+      res.totalWin = paid;
+    }
+    c.recordRound(CC_ID, inFS ? 0 : bet, paid);
+    return res;
+  }
+  function ccSync(game) { var c = cc(); if (c) c.syncBalance(game.balance); }
+  function ccInitial(def) { var c = cc(); return c ? c.initialBalance(def) : def; }
+
   var SYMBOLS = ['dancing','priest','unicorn','bull','pot','necklace',
                  'gateway','lotus','peacock','wild','scatter'];
   // Weights per reel (same every reel), tuned by seeded simulation
@@ -111,7 +149,7 @@
       freeSpinsAwarded: triggered ? FREE_SPINS : 0 };
   }
   function createGame(balance) {
-    return { balance: balance == null ? 1000 : balance, betIndex: 4, // default bet 100
+    return { balance: balance == null ? ccInitial(1000) : balance, betIndex: 4, // default bet 100
       freeSpinsLeft: 0, fsTotalWin: 0, lastWin: 0, digMultiplier: 1 };
   }
   // Applies a spin to game state. Returns result or {error}.
@@ -121,22 +159,28 @@
     var inFS = game.freeSpinsLeft > 0;
     if (!inFS && game.balance < bet) return { error: 'insufficient' };
     if (!inFS) game.balance -= bet; else game.freeSpinsLeft--;
-    var res = spin(rng, { bet: bet, forcedGrid: forcedGrid,
-                          multiplier: inFS ? game.digMultiplier : 1 });
-    // Excavation dig: one tile after every free spin.
-    res.dig = null; res.digWin = 0;
-    if (inFS) {
-      var tile = forcedDig || drawDig(rng);
-      res.dig = { type: tile.type, x: tile.x };
-      if (tile.type === 'coins') {
-        res.digWin = tile.x * bet;
-        res.totalWin += res.digWin;
-      } else {
-        game.digMultiplier += tile.x; // applies to later free spins
+    // gen() is side-effect free (dig tile not applied) so ccPick can resample;
+    // the chosen tile is applied exactly once below.
+    var digMultBefore = game.digMultiplier;
+    var res = ccPick(function () {
+      var r = spin(rng, { bet: bet, forcedGrid: forcedGrid,
+                          multiplier: inFS ? digMultBefore : 1 });
+      // Excavation dig: one tile after every free spin.
+      r.dig = null; r.digWin = 0; r.digTile = null;
+      if (inFS) {
+        var tile = forcedDig || drawDig(rng);
+        r.digTile = tile;
+        r.dig = { type: tile.type, x: tile.x };
+        if (tile.type === 'coins') { r.digWin = tile.x * bet; r.totalWin += r.digWin; }
       }
-      res.dig.multiplierAfter = game.digMultiplier;
-    }
-    game.balance += res.totalWin;
+      return r;
+    }, ccForce(forcedGrid));
+    if (inFS && res.digTile && res.digTile.type !== 'coins')
+      game.digMultiplier += res.digTile.x; // applies to later free spins
+    if (res.dig) res.dig.multiplierAfter = game.digMultiplier;
+    delete res.digTile;
+    ccSettle(res, bet, inFS);
+    game.balance += res.totalWin; ccSync(game);
     game.lastWin = res.totalWin;
     if (inFS) {
       game.fsTotalWin += res.totalWin;
