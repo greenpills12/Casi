@@ -1,0 +1,1 @@
+{"category":"Slots","currencies":["LOCAL_COINS"],"entry":"index.html","id":"mohenjo-daro","integration":{"adapter":"integration/adapter.js","extensions":[]},"math":{"authority":"local-demo","model":"math/model.json"},"name":"Mohenjo Daro","orientation":"landscape","schemaVersion":"1.0","testMode":true,"version":"1.0.0"}

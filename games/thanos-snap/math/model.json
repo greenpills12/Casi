@@ -1,0 +1,9 @@
+{"game":"thanos-snap","reels":"5x3","paylines":20,"lineBet":"total bet / 20",
+"weightsPerCell":{"eachGem":8,"gauntlet":6,"crown":12,"planet":20,"star":28,"wild":6,"scatter":5},
+"linePaysXLineBet":{"gems":[5,15,50],"gauntlet":[25,100,375],"crown":[15,50,150],"planet":[10,30,100],"star":[6,18,60]},
+"scatter":{"payXTotalBet":{"3":2,"4":10,"5":50},"freeSpins":10,"retrigger":true},
+"collection":{"gems":6,"collectChancePerMissingColourLanding":0.05,"paidSpinsOnly":true,
+"duplicatePayXTotalBetPerSymbol":0.01,"snapTopPrizeXTotalBet":10,"persists":"localStorage","resetsAfterSnap":true},
+"simulation":{"method":"seeded Monte Carlo with src/state.js logic, 3 x 500k paid spins incl free spins",
+"rtpPercent":[93.69,92.89,93.84],"lineHitPercent":39.0,"freeSpinsPer1000Paid":253,
+"gemsCollectedPer1000Paid":78.1,"snapCyclePaidSpins":76.8}}

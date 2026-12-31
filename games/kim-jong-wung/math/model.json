@@ -1,0 +1,23 @@
+{
+  "authority": "local-demo",
+  "game": "kim-jong-wung",
+  "reels": "5x3",
+  "paylines": 20,
+  "lineBet": "total bet / 20",
+  "weights": {"leader":34,"rocket":48,"launcher":62,"medal":74,"watch":84,"tank":94,"flag":104,"star":114,"cheese":126,"ace":138,"wild":30,"scatter":27},
+  "paytableLineBetMultiples": {
+    "leader":[120,500,2500],"rocket":[80,300,1200],"launcher":[60,200,700],
+    "medal":[45,160,450],"watch":[35,120,350],"tank":[25,90,250],
+    "flag":[20,70,200],"star":[15,55,150],"cheese":[12,40,110],
+    "ace":[10,30,90],"wild":[200,1000,5000]
+  },
+  "scatter": {"payTotalBetMultiples":{"3":2,"4":10,"5":50},"freeSpins":10,"retrigger":10},
+  "rocketLaunch": {
+    "description": "Each free spin may launch a rocket revealing a multiplier applied to that spin's line wins only; scatter pay is never multiplied. x1 = no launch.",
+    "tableMultiplierWeight": [[1,60],[2,20],[3,10],[5,6],[10,4]]
+  },
+  "simulatedRTP": "approx 93% (92.34% and 93.93% over two seeded 600k base-spin simulations including free spins)",
+  "hitFrequency": "approx 29.1%",
+  "freeSpinsPer1000BaseSpins": "approx 90",
+  "triggerFrequency": "approx 0.83% of base spins"
+}

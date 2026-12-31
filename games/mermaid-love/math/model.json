@@ -1,0 +1,84 @@
+{
+  "authority": "local-demo",
+  "currency": "LOCAL_COINS",
+  "grid": "5x3, 20 fixed paylines, left to right, line pays are multiples of line bet (total bet / 20)",
+  "weightsPerReel": {
+    "mermaid": 34,
+    "prince": 48,
+    "pearl": 64,
+    "heart": 76,
+    "seahorse": 92,
+    "starfish": 112,
+    "chest": 134,
+    "dolphin": 158,
+    "gem": 210,
+    "wild": 30,
+    "scatter": 26
+  },
+  "paytableXLineBet": {
+    "mermaid": [
+      100,
+      400,
+      2000
+    ],
+    "prince": [
+      75,
+      300,
+      1000
+    ],
+    "pearl": [
+      50,
+      200,
+      600
+    ],
+    "heart": [
+      40,
+      150,
+      400
+    ],
+    "seahorse": [
+      30,
+      100,
+      300
+    ],
+    "starfish": [
+      20,
+      70,
+      175
+    ],
+    "chest": [
+      15,
+      50,
+      125
+    ],
+    "dolphin": [
+      10,
+      40,
+      100
+    ],
+    "gem": [
+      10,
+      20,
+      60
+    ],
+    "wild": [
+      200,
+      1000,
+      5000
+    ]
+  },
+  "scatterPayXTotalBet": {
+    "3": 2,
+    "4": 10,
+    "5": 50
+  },
+  "wild": "substitutes for every symbol except scatter; pure wild run pays the wild row",
+  "freeSpins": {
+    "count": 10,
+    "retrigger": "+10, same bet",
+    "loveHearts": "Heart symbols landing in free spins are collected; every 5 collected hearts raise the LOVE multiplier +1x from the next free spin. Multiplier applies to LINE wins only (scatter pay never multiplied). Collection survives retriggers, resets when the feature ends."
+  },
+  "simulatedRTP": "94.78% over 400,000 base spins incl. free spins (seeded mulberry32 sim of src/state.js playSpin, seed 12345, bet 100; base line 81.84%, scatter 1.94%, free spins 11.00%; second seed 98765 gave 94.98%)",
+  "hitFrequency": "~36.8% of base spins return > 0",
+  "freeSpinFrequency": "~72.2 free spins per 1000 base spins (incl. retriggers), trigger ~6.7 per 1000; highest multiplier reached in sim x9"
+}

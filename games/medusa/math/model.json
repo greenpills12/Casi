@@ -1,0 +1,102 @@
+{
+  "authority": "local-demo",
+  "currency": "LOCAL_COINS",
+  "grid": "5x3, 20 fixed paylines, left to right, line pays are multiples of line bet (total bet / 20)",
+  "weightsPerReel": {
+    "medusa": 30,
+    "snake": 42,
+    "statue": 54,
+    "shield": 66,
+    "trident": 78,
+    "olive": 90,
+    "column": 102,
+    "gem": 114,
+    "ace": 126,
+    "king": 136,
+    "queen": 146,
+    "helmet": 156,
+    "wild": 32,
+    "scatter": 34
+  },
+  "paytableXLineBet": {
+    "medusa": [
+      125,
+      520,
+      2600
+    ],
+    "snake": [
+      98,
+      380,
+      1300
+    ],
+    "statue": [
+      66,
+      270,
+      870
+    ],
+    "shield": [
+      55,
+      220,
+      660
+    ],
+    "trident": [
+      44,
+      165,
+      500
+    ],
+    "olive": [
+      33,
+      110,
+      330
+    ],
+    "column": [
+      27,
+      88,
+      250
+    ],
+    "gem": [
+      22,
+      66,
+      190
+    ],
+    "ace": [
+      13,
+      44,
+      120
+    ],
+    "king": [
+      13,
+      38,
+      110
+    ],
+    "queen": [
+      11,
+      33,
+      88
+    ],
+    "helmet": [
+      11,
+      27,
+      76
+    ],
+    "wild": [
+      260,
+      1300,
+      6200
+    ]
+  },
+  "scatterPayXTotalBet": {
+    "3": 2,
+    "4": 10,
+    "5": 50
+  },
+  "wild": "substitutes for every symbol except scatter; pure wild run pays the wild row",
+  "freeSpins": {
+    "count": 10,
+    "retrigger": "+10, same bet",
+    "stoneTurn": "every free spin, 1-3 random non-scatter non-wild cells turn to stone WILDs before evaluation"
+  },
+  "simulatedRTP": "94.9% average over two 600,000 base-spin seeded simulations incl. free spins (mulberry32, seeds 987654321 RTP 95.18% and 424242 RTP 94.66%, bet 100, src/state.js playSpin)",
+  "hitFrequency": "~23.4% of base spins return > 0",
+  "freeSpinFrequency": "~87 free spins per 1000 base spins incl. retriggers, trigger ~8.1 per 1000"
+}

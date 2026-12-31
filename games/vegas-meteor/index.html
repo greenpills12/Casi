@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vegas Meteor</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/assets.css">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="meteors" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" class="roundBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"><span class="homeIcon"></span></a>
+  <div id="logo" role="img" aria-label="Vegas Meteor"></div>
+  <button id="gearBtn" class="roundBtn" aria-label="Settings"><span class="glyph neon">⚙</span></button>
+  <button id="soundBtn" class="roundBtn" aria-label="Sound on/off"><span class="glyph neon" id="soundGlyph">♪</span></button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play"><span class="glyph neon">i</span></button>
+
+  <div id="orbs" aria-label="Random features">
+    <div class="orb" id="orbMeteor">
+      <span class="orbLabel neon">METEOR SHOWER</span>
+      <span class="orbVal neon neonGold" id="meteorVal">ANY SPIN!</span>
+    </div>
+    <div class="orb" id="orbSpark">
+      <span class="orbLabel neon">FIRESPARK</span>
+      <span class="orbVal neon neonGold" id="sparkVal">0 / 50 · 60</span>
+    </div>
+    <div class="orb" id="orbHot">
+      <span class="orbLabel neon">HOT ZONE</span>
+      <span class="orbVal neon neonGold" id="hotVal">WIN ×2–×5</span>
+    </div>
+  </div>
+
+  <div id="jackpots" aria-label="Jackpots">
+    <div class="jp jpMega"><span class="jpLabel neon">MEGA</span><span class="jpAmt neon neonGold" id="jpMega">20,000</span></div>
+    <div class="jp jpMajor"><span class="jpLabel neon">MAJOR</span><span class="jpAmt neon neonGold" id="jpMajor">2,000</span></div>
+    <div class="jp jpMinor"><span class="jpLabel neon">MINOR</span><span class="jpAmt neon neonGold" id="jpMinor">100</span></div>
+    <div class="jp jpMini"><span class="jpLabel neon">MINI</span><span class="jpAmt neon neonGold" id="jpMini">40</span></div>
+  </div>
+  <div id="fireballMeter" class="plaque">
+    <span class="plaqueLabel neon">FIREBALLS</span>
+    <span class="amountRow"><span class="miniFireball"></span><span id="fireballCount" class="amount neon neonGold">0 / 6</span></span>
+  </div>
+
+  <div id="frame"><div id="reels" aria-label="Reels"></div>
+    <div id="hotZoneBox" hidden></div>
+    <div id="featureBar" hidden><span id="featureText" class="neon neonGold">HOLD &amp; WIN!</span></div>
+  </div>
+
+  <div id="rightRail">
+    <div id="banner"><span id="bannerText" class="neon">Light up the Strip!</span></div>
+    <button id="spinBtn" aria-label="Spin"><span id="spinLabel" class="neon">SPIN</span></button>
+    <div id="railToggles">
+      <button id="autoBtn" class="plaque actionPlaque"><span id="autoLabel" class="neon">AUTO</span></button>
+      <button id="turboBtn" class="plaque actionPlaque" aria-pressed="false"><span class="neon">TURBO</span></button>
+    </div>
+  </div>
+
+  <footer id="controls">
+    <button id="balancePlaque" class="plaque" aria-label="Balance, tap to refill 1000 coins">
+      <span class="plaqueLabel neon">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount neon">1,000</span></span>
+      <span id="refillBadge" aria-hidden="true">+</span>
+    </button>
+    <div id="betPlaque" class="plaque">
+      <span class="plaqueLabel neon">BET</span>
+      <div id="betRow">
+        <button id="betMinus" class="stepBtn" aria-label="Decrease bet"><span class="neon">−</span></button>
+        <span id="betVal" class="amount neon">20</span>
+        <button id="betPlus" class="stepBtn" aria-label="Increase bet"><span class="neon">+</span></button>
+      </div>
+    </div>
+    <div id="winPlaque" class="plaque">
+      <span class="plaqueLabel neon">WIN</span>
+      <span class="amountRow"><span class="coin"></span><span id="winVal" class="amount neon neonGold">0</span></span>
+    </div>
+    <div id="linesPlaque" class="plaque">
+      <span class="amount neon neonGold">40</span>
+      <span class="plaqueLabel neon">PAYLINES</span>
+    </div>
+    <button id="refillBtn" class="plaque actionPlaque" aria-label="Refill 1000 coins">
+      <span class="amountRow"><span class="coin"></span><span class="neon" id="refillLabel">+1,000</span></span>
+      <span class="plaqueLabel neon">REFILL</span>
+    </button>
+  </footer>
+
+  <div id="winOverlay" hidden>
+    <div id="winCard">
+      <div id="winTitle" class="neon">WIN</div>
+      <div id="winAmountRow"><span class="coin big"></span><span id="winAmount" class="neon neonGold">0</span></div>
+      <div id="winChips"></div>
+    </div>
+  </div>
+
+  <div id="helpOverlay" hidden>
+    <div id="helpCard" role="dialog" aria-label="How to play">
+      <h2 id="helpTitle" class="neon">HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon sym-martini"></span><p>Match 3+ left to right!</p></div>
+        <div class="step"><span class="stepIcon sym-wild"></span><p>WILD replaces symbols!</p></div>
+        <div class="step"><span class="stepIcon sym-fireball"></span><p>6+ fireballs = HOLD &amp; WIN!</p></div>
+        <div class="step"><span class="stepIcon orbIcon"></span><p>Meteors drop wilds + fireballs!</p></div>
+      </div>
+      <div id="paytable"></div>
+      <p id="helpNote">40 paylines, pays × line bet (bet ÷ 40). WILD never replaces a fireball. Fireballs carry cash or MINI 2× / MINOR 5× / MAJOR 100× / MEGA 1,000× bet; 6+ lock for 3 respins, new fireballs reset respins, full board = MEGA. Meteor Shower can strike any spin. Hot Zone: glowing 2×2 multiplies the line win ×2/×3/×5. FireSpark: 50 fireballs pay 3× bet (changing bet resets the counter). <span id="rtpNote">RTP ≈93.2% simulated.</span> Local demo coins.</p>
+      <button id="helpClose"><span class="neon neonGold">CLOSE</span></button>
+    </div>
+  </div>
+
+  <div id="settingsOverlay" hidden>
+    <div id="settingsCard" role="dialog" aria-label="Settings">
+      <h2 class="neon">SETTINGS</h2>
+      <div class="setRow"><span class="neon">SOUND</span><button id="setSound" class="plaque actionPlaque"><span class="neon" id="setSoundVal">ON</span></button></div>
+      <div class="setRow"><span class="neon">TURBO</span><button id="setTurbo" class="plaque actionPlaque"><span class="neon" id="setTurboVal">OFF</span></button></div>
+      <button id="settingsClose"><span class="neon neonGold">DONE</span></button>
+    </div>
+  </div>
+</div>
+<script src="src/state.js"></script>
+<script src="src/game.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

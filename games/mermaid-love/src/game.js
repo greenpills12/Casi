@@ -1,0 +1,247 @@
+'use strict';
+/* Mermaid Love controller: reels animation, controls, help, settings,
+ * win banner, flying coins. Outcomes come only from src/state.js;
+ * this file presents them. */
+(function () {
+  var S = window.MermaidLoveState;
+  var $ = function (id) { return document.getElementById(id); };
+  var NAMES = { mermaid:'Mermaid', prince:'Prince', pearl:'Pearl Shell',
+    heart:'Love Heart', seahorse:'Seahorse', starfish:'Starfish', chest:'Treasure',
+    dolphin:'Dolphin', gem:'Pink Gem', wild:'WILD', scatter:'SCATTER' };
+  var game = S.createGame(1000);
+  var spinning = false, autoplayLeft = 0, turbo = false, soundOn = true;
+  var forcedGrid = null, audio = null;
+
+  // Reel cells (reel-major to match state grid)
+  var reelsEl = $('reels'), cells = [];
+  for (var row = 0; row < 3; row++) for (var reel = 0; reel < 5; reel++) {
+    var d = document.createElement('div');
+    d.className = 'cell'; d.dataset.reel = reel; d.dataset.row = row;
+    reelsEl.appendChild(d); cells.push(d);
+  }
+  function cellAt(reel, row) { return cells[row * 5 + reel]; }
+  function showGrid(grid) {
+    for (var r = 0; r < 5; r++) for (var w = 0; w < 3; w++)
+      cellAt(r, w).className = 'cell sym-' + grid[r][w];
+  }
+  var OPENING = [
+    ['mermaid','gem','chest'], ['starfish','wild','prince'],
+    ['pearl','scatter','gem'], ['dolphin','mermaid','heart'],
+    ['seahorse','chest','starfish']
+  ];
+  showGrid(OPENING);
+
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function banner(msg) { $('bannerText').textContent = msg; }
+  function render() {
+    $('balanceVal').textContent = fmt(game.balance);
+    $('betVal').textContent = fmt(S.BETS[game.betIndex]);
+    $('winVal').textContent = fmt(game.lastWin);
+    $('multVal').textContent = 'x' + game.multiplier;
+    $('heartsVal').textContent = '♥ ' + (game.loveHearts % S.HEARTS_PER_STEP) + '/' + S.HEARTS_PER_STEP;
+    $('fsVal').textContent = game.freeSpinsLeft;
+    document.body.classList.toggle('inFS', game.freeSpinsLeft > 0);
+    $('spinLabel').textContent = game.freeSpinsLeft > 0 ? 'FREE' : 'SPIN';
+    $('autoLabel').textContent = autoplayLeft > 0 ? 'STOP ' + autoplayLeft : 'AUTOPLAY';
+    $('autoBtn').classList.toggle('on', autoplayLeft > 0);
+    $('turboBtn').classList.toggle('on', turbo);
+    $('turboBtn').setAttribute('aria-pressed', String(turbo));
+    syncToggle($('soundToggle'), soundOn);
+    syncToggle($('turboToggle'), turbo);
+  }
+  function syncToggle(el, on) {
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', String(on));
+    el.querySelector('.toggleText').textContent = on ? 'ON' : 'OFF';
+  }
+
+  function beep(freq, dur, type, gain) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(gain || 0.06, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + dur);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+    } catch (e) { /* sound is decorative */ }
+  }
+
+  // Flying green coins from the win card to the balance plaque.
+  function flyCoins() {
+    var layer = $('flyLayer'), stage = $('stage');
+    var sr = stage.getBoundingClientRect(), scale = sr.width / 918;
+    var from = $('winCard').getBoundingClientRect();
+    var to = $('balancePlaque').getBoundingClientRect();
+    var fx = (from.left + from.width / 2 - sr.left) / scale;
+    var fy = (from.top + from.height / 2 - sr.top) / scale;
+    var tx = (to.left + to.width / 2 - sr.left) / scale;
+    var ty = (to.top + to.height / 2 - sr.top) / scale;
+    for (var i = 0; i < 14; i++) {
+      var c = document.createElement('div');
+      c.className = 'flyCoin';
+      c.style.left = (fx - 13) + 'px'; c.style.top = (fy - 13) + 'px';
+      layer.appendChild(c);
+      var dx = tx - fx + (Math.random() * 60 - 30);
+      var dy = ty - fy + (Math.random() * 30 - 15);
+      var anim = c.animate([
+        { transform: 'translate(0,0) scale(.6)', opacity: 0 },
+        { transform: 'translate(' + dx * .45 + 'px,' + (dy * .45 - 90) + 'px) scale(1.05)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.75)', opacity: 1 }
+      ], { duration: turbo ? 620 : 950, delay: i * 45, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+      (function (el, a) { a.onfinish = function () { el.remove(); }; })(c, anim);
+    }
+  }
+
+  function chipsFor(res) {
+    var agg = {};
+    res.wins.forEach(function (w) {
+      var k = w.symbol + 'x' + w.count;
+      agg[k] = agg[k] || { symbol: w.symbol, count: w.count, amount: 0 };
+      agg[k].amount += w.amount;
+    });
+    var chips = Object.keys(agg).map(function (k) { return agg[k]; })
+      .sort(function (a, b) { return b.amount - a.amount; }).slice(0, 3);
+    if (res.scatterWin > 0) chips.push({ symbol: 'scatter', count: res.scatterCount, amount: res.scatterWin });
+    return chips;
+  }
+  var winTimer = null;
+  function showWin(amount, chips, title) {
+    $('winTitle').textContent = title || 'WIN';
+    $('winAmount').textContent = fmt(amount);
+    $('winChips').innerHTML = chips.map(function (c) {
+      return '<div class="chip"><span class="chipIcon sym-' + c.symbol + '"></span>' +
+        '<span>' + NAMES[c.symbol] + ' ×' + c.count + '</span>' +
+        '<span class="coin chipCoin"></span><span>' + fmt(c.amount) + '</span></div>';
+    }).join('');
+    $('winOverlay').hidden = false;
+    flyCoins();
+    clearTimeout(winTimer);
+    winTimer = setTimeout(hideWin, turbo ? 1150 : 2350);
+  }
+  function hideWin() { $('winOverlay').hidden = true; clearTimeout(winTimer); }
+  $('winOverlay').addEventListener('click', hideWin);
+
+  function settle(res) {
+    showGrid(res.grid);
+    var winCells = {};
+    res.wins.forEach(function (w) { w.cells.forEach(function (c) { winCells[c[0] + ',' + c[1]] = 1; }); });
+    if (res.scatterCount >= 3) res.scatterCells.forEach(function (c) { winCells[c[0] + ',' + c[1]] = 1; });
+    if (res.totalWin > 0) cells.forEach(function (el) {
+      var k = el.dataset.reel + ',' + el.dataset.row;
+      el.classList.toggle('win', !!winCells[k]);
+      el.classList.toggle('dim', !winCells[k]);
+    });
+    render();
+    if (res.freeSpinsAwarded && !res.inFreeSpins) {
+      banner('💗 ' + res.freeSpinsAwarded + ' FREE SPINS — COLLECT HEARTS! 💗');
+      beep(880, .25, 'triangle', .09); setTimeout(function(){beep(1174,.3,'triangle',.09);},140);
+    } else if (res.freeSpinsAwarded) {
+      banner('💗 RETRIGGER +' + res.freeSpinsAwarded + ' — LOVE x' + game.multiplier + '! 💗');
+      beep(880, .25, 'triangle', .09);
+    } else if (res.inFreeSpins) {
+      banner(game.freeSpinsLeft > 0
+        ? 'LOVE x' + game.multiplier + ' ♥' + game.loveHearts + ' — ' + game.freeSpinsLeft + ' FREE LEFT, WON ' + fmt(game.fsTotalWin)
+        : 'LOVE BLOOMS — FREE SPINS WON ' + fmt(game.fsTotalWin) + '!');
+    } else if (res.totalWin > 0) banner('PEARL WIN — ' + fmt(res.totalWin) + '!');
+    else banner('THE MERMAID AWAITS — SPIN!');
+    if (res.totalWin > 0) {
+      showWin(res.totalWin, chipsFor(res),
+        res.freeSpinsAwarded ? 'FREE SPINS!' : (res.inFreeSpins && res.multiplier > 1 ? 'WIN x' + res.multiplier : 'WIN'));
+      beep(659, .18, 'triangle', .08); setTimeout(function(){beep(988,.22,'triangle',.08);},120);
+    }
+    spinning = false;
+    $('spinBtn').disabled = false;
+    var next = game.freeSpinsLeft > 0 || autoplayLeft > 0;
+    if (autoplayLeft > 0 && game.freeSpinsLeft === 0) autoplayLeft--;
+    render();
+    if (next) setTimeout(function () { if (game.freeSpinsLeft > 0 || autoplayLeft > 0) spinOnce(); }, turbo ? 700 : 1600);
+  }
+
+  function spinOnce() {
+    if (spinning) return;
+    hideWin();
+    cells.forEach(function (el) { el.classList.remove('win', 'dim'); });
+    var res = S.playSpin(game, Math.random, forcedGrid);
+    forcedGrid = null;
+    if (res.error) {
+      autoplayLeft = 0; render();
+      banner('OUT OF COINS — TAP BALANCE TO REFILL!');
+      beep(196, .3, 'sawtooth', .05);
+      return;
+    }
+    spinning = true;
+    $('spinBtn').disabled = true;
+    banner(res.inFreeSpins ? 'FREE SPIN — LOVE x' + res.multiplier + '…' : 'SPINNING…');
+    render();
+    beep(440, .12, 'triangle', .05);
+    // Staggered reel stops: cycle random symbols, land left to right.
+    var stopAt = [0,1,2,3,4].map(function (i) { return (turbo ? 200 : 520) + i * (turbo ? 80 : 190); });
+    var timers = [0,1,2,3,4].map(function (reel) {
+      return setInterval(function () {
+        for (var w = 0; w < 3; w++)
+          cellAt(reel, w).className = 'cell sym-' + S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)];
+      }, 70);
+    });
+    stopAt.forEach(function (t, reel) {
+      setTimeout(function () {
+        clearInterval(timers[reel]);
+        for (var w = 0; w < 3; w++) cellAt(reel, w).className = 'cell sym-' + res.grid[reel][w];
+        beep(520 + reel * 60, .08, 'sine', .04);
+        if (reel === 4) settle(res);
+      }, t);
+    });
+  }
+
+  $('spinBtn').addEventListener('click', function () { autoplayLeft = 0; spinOnce(); });
+  $('betMinus').addEventListener('click', function () {
+    if (!spinning && game.freeSpinsLeft === 0) { game.betIndex = Math.max(0, game.betIndex - 1); render(); beep(392,.07); }
+  });
+  $('betPlus').addEventListener('click', function () {
+    if (!spinning && game.freeSpinsLeft === 0) { game.betIndex = Math.min(S.BETS.length - 1, game.betIndex + 1); render(); beep(587,.07); }
+  });
+  $('balancePlaque').addEventListener('click', function () {
+    game.balance += 1000; render(); banner('REFILLED +1,000 COINS!'); beep(784,.15,'triangle',.07);
+  });
+  $('autoBtn').addEventListener('click', function () {
+    if (autoplayLeft > 0) { autoplayLeft = 0; render(); banner('AUTOPLAY STOPPED'); return; }
+    autoplayLeft = 25; render(); spinOnce();
+  });
+  function setTurbo(v) { turbo = v; render(); }
+  $('turboBtn').addEventListener('click', function () { setTurbo(!turbo); });
+  $('turboToggle').addEventListener('click', function () { setTurbo(!turbo); beep(587,.07); });
+  $('soundToggle').addEventListener('click', function () {
+    soundOn = !soundOn; render(); if (soundOn) beep(659,.1);
+  });
+  $('settingsBtn').addEventListener('click', function () { $('settingsOverlay').hidden = false; });
+  $('settingsClose').addEventListener('click', function () { $('settingsOverlay').hidden = true; });
+  $('settingsOverlay').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+  $('infoBtn').addEventListener('click', function () { $('helpOverlay').hidden = false; });
+  $('helpClose').addEventListener('click', function () { $('helpOverlay').hidden = true; });
+  $('helpOverlay').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
+  // Paytable (icon-led, two columns — values straight from state PAY)
+  var order = [['mermaid','prince'],['pearl','heart'],['seahorse','starfish'],
+               ['chest','dolphin'],['gem','wild'],['scatter','heart']];
+  $('paytable').innerHTML = order.map(function (pair) {
+    return pair.map(function (sym) {
+      var vals = sym === 'scatter' ? '3+ = 10 FREE SPINS'
+        : (pair[0] === 'scatter' && sym === 'heart') ? 'FS: 5 ♥ = +1x LOVE'
+        : '×3 ' + S.PAY[sym][0] + ' · ×4 ' + S.PAY[sym][1] + ' · ×5 ' + S.PAY[sym][2];
+      return '<div class="payRow"><span class="payIcon sym-' + sym + '"></span>' +
+        '<span class="payName carved">' + NAMES[sym].toUpperCase() + '</span>' +
+        '<span class="payVals carved gold">' + vals + '</span></div>';
+    }).join('');
+  }).join('');
+
+  render();
+  // Test/screenshot hooks (forced outcomes only; no effect on normal play)
+  window.__mermaidLove = {
+    forceNext: function (grid) { forcedGrid = grid; },
+    spin: spinOnce,
+    openHelp: function () { $('helpOverlay').hidden = false; },
+    openSettings: function () { $('settingsOverlay').hidden = false; },
+    showWin: function (amount, chips) { showWin(amount, chips || [], 'WIN'); },
+    state: function () { return game; }
+  };
+})();

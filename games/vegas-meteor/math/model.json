@@ -1,0 +1,19 @@
+{
+  "game": "vegas-meteor",
+  "authority": "local-demo",
+  "grid": "5x4",
+  "paylines": 40,
+  "simulatedRTP": "93.2% (two seeds 92.4% and 94.0%, 400,000 base spins each, mulberry32, incl. Hold & Win, Meteor Shower, Hot Zone, FireSpark)",
+  "hitFrequency": "28.9%",
+  "holdTriggerPer1000": 4.6,
+  "meteorShowerChance": "1% per base spin",
+  "hotZoneChance": "4% per base spin, multiplies line win x2/x3/x5 if a winning cell is in the 2x2 zone",
+  "fireSpark": "50 fireballs counted pay 3x bet; changing bet resets counter",
+  "jackpots": {
+    "MINI": "2x bet",
+    "MINOR": "5x bet",
+    "MAJOR": "100x bet",
+    "MEGA": "1000x bet (also full-board Hold & Win bonus)"
+  },
+  "notes": "Local demo coins only. Outcomes decided in src/state.js."
+}

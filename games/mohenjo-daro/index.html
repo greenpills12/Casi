@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mohenjo Daro</title>
+<link rel="stylesheet" href="ui/type.css">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/assets.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="dust" aria-hidden="true"></div>
+<div id="stage">
+  <a id="homeBtn" href="https://greenpills12.github.io/Casi/" aria-label="Home"><span class="srOnly">Home</span></a>
+  <div id="logo" role="img" aria-label="Mohenjo Daro"></div>
+  <button id="settingsBtn" class="roundBtn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe9b0" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-0.9 0)"/></svg>
+  </button>
+  <button id="infoBtn" class="roundBtn" aria-label="How to play"><span class="infoGlyph carved">i</span></button>
+
+  <div id="digMedallion" class="sideMedallion" aria-label="Excavation dig multiplier">
+    <span id="digVal" class="carved gold">x1</span>
+    <span class="medallionLabel carved">DIG BONUS</span>
+  </div>
+  <div id="fsMedallion" class="sideMedallion" aria-label="Free spins left">
+    <span id="fsVal" class="carved gold">0</span>
+    <span class="medallionLabel carved">FREE SPINS</span>
+  </div>
+  <div id="digTile" hidden aria-live="polite">
+    <span id="digTileIcon" class="sym-pot"></span>
+    <span id="digTileText" class="carved gold">+100</span>
+    <span id="digTileSub" class="carved">EXCAVATION!</span>
+  </div>
+
+  <div id="frame">
+    <div id="reels" aria-label="Reels"></div>
+  </div>
+  <div id="banner"><span id="bannerText" class="carved">DIG UP THE ANCIENT CITY — SPIN!</span></div>
+
+  <footer id="controls">
+    <button id="balancePlaque" class="plaque" aria-label="Balance, tap to refill 1000 coins">
+      <span class="plaqueLabel carved">BALANCE</span>
+      <span class="amountRow"><span class="coin"></span><span id="balanceVal" class="amount carved gold">1,000</span></span>
+      <span id="refillBadge" aria-hidden="true">+</span>
+    </button>
+    <div id="betPlaque" class="plaque">
+      <span id="betTopRow">
+        <span class="plaqueLabel carved">BET</span>
+        <span id="winRow"><span class="winLabel carved">WIN</span><span class="coin small"></span><span id="winVal" class="carved gold">0</span></span>
+      </span>
+      <div id="betRow">
+        <button id="betMinus" class="stepBtn" aria-label="Decrease bet"><span class="carved gold">−</span></button>
+        <span id="betVal" class="amount carved gold">100</span>
+        <button id="betPlus" class="stepBtn" aria-label="Increase bet"><span class="carved gold">+</span></button>
+      </div>
+    </div>
+    <div id="linesPlaque" class="plaque">
+      <span class="amount carved gold">20</span>
+      <span class="plaqueLabel carved">PAYLINES</span>
+    </div>
+    <button id="autoBtn" class="plaque actionPlaque"><span id="autoLabel" class="carved">AUTOPLAY</span><span class="plaqueSub carved gold">25 SPINS</span></button>
+    <button id="turboBtn" class="plaque actionPlaque" aria-pressed="false"><span class="carved">TURBO</span><span class="plaqueSub carved gold">FAST REELS</span></button>
+    <button id="spinBtn" aria-label="Spin"><span id="spinLabel" class="carved">SPIN</span></button>
+  </footer>
+
+  <div id="winOverlay" hidden>
+    <div id="winCard">
+      <div id="winTitle" class="carved">WIN</div>
+      <div id="winAmountRow"><span class="coin big"></span><span id="winAmount" class="carved gold">0</span></div>
+      <div id="winChips"></div>
+    </div>
+  </div>
+
+  <div id="settingsOverlay" hidden>
+    <div id="settingsCard" role="dialog" aria-label="Settings">
+      <h2 class="modalTitle carved">SETTINGS</h2>
+      <div class="settingRow">
+        <span class="settingLabel carved">SOUND</span>
+        <button id="soundToggle" class="toggle on" aria-pressed="true" aria-label="Toggle sound"><span class="toggleKnob"></span><span class="toggleText carved gold">ON</span></button>
+      </div>
+      <div class="settingRow">
+        <span class="settingLabel carved">TURBO</span>
+        <button id="turboToggle" class="toggle" aria-pressed="false" aria-label="Toggle turbo"><span class="toggleKnob"></span><span class="toggleText carved gold">OFF</span></button>
+      </div>
+      <button id="settingsClose" class="closeBtn"><span class="carved gold">CLOSE</span></button>
+    </div>
+  </div>
+
+  <div id="helpOverlay" hidden>
+    <div id="helpCard" role="dialog" aria-label="How to play">
+      <h2 id="helpTitle" class="carved">HOW TO PLAY</h2>
+      <div id="helpSteps">
+        <div class="step"><span class="stepIcon sym-dancing"></span><p>Match 3+ → win!</p></div>
+        <div class="step"><span class="stepIcon sym-wild"></span><p>Seal WILD = any!</p></div>
+        <div class="step"><span class="stepIcon sym-scatter"></span><p>Great Bath 3+ = 10 FREE!</p></div>
+        <div class="step"><span class="stepIcon sym-pot"></span><p>Free spin? DIG a tile!</p></div>
+      </div>
+      <div id="paytable"></div>
+      <p id="helpNote">20 paylines, left to right. Line pays × line bet (total bet ÷ 20). Great Bath SCATTER pays 3 = 2×, 4 = 10×, 5 = 50× total bet + 10 free spins (retrigger +10). EXCAVATION: after every free spin a clay tile digs up 0×/1×/2×/3×/5× total bet in coins, or +1× multiplier for later free-spin line wins. RTP ≈ 94.3% (simulated). Local demo coins, no real money.</p>
+      <button id="helpClose" class="closeBtn"><span class="carved gold">CLOSE</span></button>
+    </div>
+  </div>
+  <div id="flyLayer" aria-hidden="true"></div>
+</div>
+<script src="src/state.js"></script>
+<script src="integration/adapter.js"></script>
+<script src="integration/events.js"></script>
+<script src="ui/layout.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
