@@ -1,7 +1,14 @@
 'use strict';
 (function () {
   var S = window.DragonTigerState;
-  var balance = 1000, win = 0, chip = 25, busy = false, sound = true;
+  var CC=window.CasiControl||null, CID='dragon-tiger';
+  function ccSync(){ if(CC) CC.syncBalance(balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+  var balance = CC?CC.initialBalance(1000):1000, win = 0, chip = 25, busy = false, sound = true;
   var bets = { dragon: 0, tie: 0, tiger: 0 };
   var lastBets = { dragon: 0, tie: 0, tiger: 0 };
   var history = [];
@@ -20,7 +27,7 @@
     } catch (e) {}
   }
   function render() {
-    $('balance').textContent = fmt(balance);
+    $('balance').textContent = fmt(balance); ccSync();
     $('win').textContent = fmt(win);
     $('betDragon').textContent = fmt(bets.dragon);
     $('betTie').textContent = fmt(bets.tie);
@@ -101,7 +108,12 @@
     var dEl = $('dragonCard'), tEl = $('tigerCard');
     dEl.classList.remove('flipped'); tEl.classList.remove('flipped');
     message('Dealing…'); blip(440, 0.12); render();
-    var round = S.playRound(bets);
+    /* outcome bias: resample cards until profit/no-profit matches the controller */
+    var pWin=0; [['dragon',6/13],['tiger',6/13],['tie',1/13]].forEach(function(rp){
+      if(S.settle(bets,rp[0]).total>staked) pWin+=rp[1]; });
+    var force=ccForce(pWin), round;
+    for(var tries=0;;tries++){ round=S.playRound(bets);
+      if(force===null||tries>=300||(round.profit>0)===force) break; }
     setTimeout(function () {
       face(dEl, round.dragon, '--dragon'); dEl.classList.add('flipped'); blip(660, 0.12);
     }, 420);
@@ -110,7 +122,8 @@
     }, 900);
     setTimeout(function () {
       history.push(round.result);
-      balance += round.totalReturn; win = round.totalReturn;
+      var paid = round.totalReturn>0?ccAdjust(round.totalReturn,staked):0;
+      balance += paid; win = paid; ccRecord(staked,paid);
       var names = { dragon: 'DRAGON WINS!', tiger: 'TIGER WINS!', tie: 'TIE! 11 : 1' };
       if (round.result !== 'tie') {
         document.querySelector('.' + round.result + 'Side').classList.add('winner');
@@ -118,20 +131,20 @@
       document.querySelectorAll('.spot').forEach(function (el) {
         if (round.per[el.dataset.spot] > bets[el.dataset.spot]) el.classList.add('won');
       });
-      if (round.profit > 0) {
+      if (paid > staked) {
         $('wbTitle').textContent = names[round.result];
-        $('wbAmount').textContent = fmt(round.totalReturn);
+        $('wbAmount').textContent = fmt(paid);
         setTimeout(function () { $('winBanner').classList.remove('hidden'); coinShower(); }, 650);
         blip(880, 0.25); setTimeout(function () { blip(1174, 0.3); }, 160);
         setTimeout(function () { $('winBanner').classList.add('hidden'); }, 3300);
-      } else if (round.totalReturn > 0) {
+      } else if (paid > 0) {
         message('Tie — half your Dragon/Tiger bet back.');
         blip(520, 0.18);
       } else {
         message(names[round.result] + ' Better luck next deal!');
         blip(220, 0.25);
       }
-      if (round.profit > 0) message(names[round.result]);
+      if (paid > staked) message(names[round.result]);
       bets = { dragon: 0, tie: 0, tiger: 0 };
       busy = false; $('dealBtn').disabled = false; render();
     }, 1500);

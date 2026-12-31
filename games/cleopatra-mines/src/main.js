@@ -7,7 +7,10 @@
   var store = { bal: 'casi-cleopatra-mines-balance', sound: 'casi-cleopatra-mines-sound',
                 session: 'casi-cleopatra-mines-session' };
   var saved = parseInt(localStorage.getItem(store.bal), 10);
-  var game = M.createGame({ balance: isFinite(saved) ? saved : 1000, bet: 10, mines: 3 });
+  var CC = window.CasiControl || null;
+  if (CC) CC.markIntegrated('cleopatra-mines');
+  var game = M.createGame({ balance: CC ? CC.initialBalance(isFinite(saved) ? saved : 1000)
+                                         : (isFinite(saved) ? saved : 1000), bet: 10, mines: 3 });
   var soundOn = localStorage.getItem(store.sound) !== 'off';
   var coord = window.CleopatraCoordinator.createRoundCoordinator();
   var tiles = [];
@@ -35,6 +38,7 @@
 
   function fmt(n) { return n.toLocaleString('en-US'); }
   function saveBal() {
+    if (CC) CC.syncBalance(game.balance);
     localStorage.setItem(store.bal, String(game.balance));
     if (game.phase === 'playing') {
       localStorage.setItem(store.session, JSON.stringify({
@@ -48,7 +52,8 @@
       if (!raw) return false;
       var s = JSON.parse(raw);
       if (!s || !Array.isArray(s.board) || s.board.length !== M.TILES) return false;
-      game.balance = s.balance; game.bet = s.bet; game.mines = s.mines;
+      game.balance = (CC && CC.wallet() !== null) ? CC.wallet() : s.balance;
+      game.bet = s.bet; game.mines = s.mines;
       game.board = s.board; game.picked = s.picked || [];
       game.roundId = s.roundId || 1; game.phase = 'playing';
       buildBoard();
@@ -94,7 +99,7 @@
     $('nextVal').textContent = playing ? fmt(M.nextPrize(game)) : '—';
     $('infoBet').textContent = fmt(game.bet);
     $('infoBal').textContent = fmt(game.balance);
-    $('infoWin').textContent = fmt(playing ? M.currentPrize(game) : game.lastWin);
+    $('infoWin').textContent = fmt(playing ? (CC ? CC.adjustPayout(M.currentPrize(game), game.bet, 'cleopatra-mines') : M.currentPrize(game)) : game.lastWin);
     var play = $('playBtn');
     if (playing) {
       play.classList.add('cashout');
@@ -219,7 +224,12 @@
     if (e.target === $('modal')) $('modal').hidden = true;
   });
   $('balPill').addEventListener('click', function () {
-    if (game.balance < M.BET_STEPS[0] && game.phase !== 'playing') {
+    if (game.phase === 'playing') return;
+    if (CC) {
+      var v = parseFloat(prompt('Load wallet — enter amount to add:', '1000'));
+      if (v > 0) { CC.addWallet(v); game.balance = CC.wallet(); saveBal();
+        banner('Loaded ' + fmt(v) + ' coins', 'win'); render(); }
+    } else if (game.balance < M.BET_STEPS[0]) {
       game.balance = 1000; saveBal(); banner('Refilled to 1,000 coins', 'win'); render();
     }
   });

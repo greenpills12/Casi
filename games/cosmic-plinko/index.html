@@ -95,7 +95,7 @@ function rotatePrompt(){if(document.getElementById('casi-rotate'))return;
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',rotatePrompt);else rotatePrompt();
 window.__casiSafeFit=fit;})();
 </script>
-</head>
+<script src="../../shared/casi-control.js"></script></head>
 <body><div id="backdrop"></div><div id="wrap"></div>
 <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <script>
@@ -186,6 +186,18 @@ const SLOTS=[100,10,2,0,0,0,2,10,100];
 const SLOT_NAMES={0:'MISS',2:'DOUBLE',10:'COSMIC',100:'JACKPOT'};
 const BET_STEPS=[0.1,0.2,0.5,1,2,5,10,20,50,100];
 const state={balance:80.74,betIdx:1,started:false,sound:true};
+/* CasiControl: shared wallet + admin payout/win-frequency */
+const CC=window.CasiControl||null,CC_ID='cosmic-plinko';
+if(CC)CC.markIntegrated(CC_ID);
+const ccAdj=(amt,bet)=>CC?CC.adjustPayout(amt,bet,CC_ID):amt;
+const ccSync=()=>{if(CC)CC.syncBalance(state.balance);};
+const ccRecord=(bet,paid)=>{if(CC)CC.recordRound(CC_ID,bet,paid);};
+const ccForce=()=>CC?CC.shouldForceWin(CC_ID):null;
+const ccRefill=()=>{if(!CC)return false;
+  const v=parseFloat(prompt('Load wallet — enter amount to add:','1000'));
+  if(v>0){CC.addWallet(v);state.balance=CC.wallet();}return true;};
+if(CC)state.balance=CC.initialBalance(80.74);
+
 const bet=()=>BET_STEPS[state.betIdx];
 
 const DOME={cx:640+CX,baseY:548,rx:452,ry:462};
@@ -311,6 +323,8 @@ function build(){
   ui.addChild(sprite(TEX.flourishR,830+CX,55,54,54));
   balCoin=sprite(TEX.coin,640+CX,55,36,36);ui.addChild(balCoin);
   balText=txt(fmtDC(state.balance),30,CREAM_GRAD);balText.anchor.set(0.5);
+  balText.eventMode='static';balText.cursor='pointer';
+  balText.on('pointertap',()=>{if(ccRefill()){ccSync();refresh();}});
   balText.position.set(640+CX,56);ui.addChild(balText);
   ui.addChild(pill(856+CX,34,128,42,0x0d2a1a));
   const dotG=new PIXI.Graphics();
@@ -409,12 +423,13 @@ function dropBall(){
   if(infoOverlay.visible)return;
   const cost=bet();
   if(state.balance<cost){showPopup('NOT ENOUGH DC','LOWER YOUR BET',false);return;}
-  state.balance-=cost;refresh();sfx.drop();
+  state.balance-=cost;ccSync();refresh();sfx.drop();
   const sp=makeBallSprite();
   sp.position.set(DOME.cx+(Math.random()-0.5)*10,112);
   app.stage._fx.addChild(sp);
   balls.push({sp,x:sp.x,y:112,vx:(Math.random()-0.5)*36,vy:30,r:13,
-    bet:cost,trail:[],done:false,spin:0});
+    bet:cost,trail:[],done:false,spin:0,force:ccForce(),
+    forceSlot:Math.random()<0.5?2:6});
 }
 function updateBalls(dt){
   const sub=4,sdt=dt/sub;
@@ -423,6 +438,13 @@ function updateBalls(dt){
     for(let s=0;s<sub;s++){
       b.vy+=980*sdt;
       b.vx*=0.999;
+      /* CasiControl win-frequency: steer toward a paying slot (2x)
+       * on forced win, the centre MISS slot on forced lose */
+      if(b.force!==null&&b.force!==undefined){
+        const tx=slotX(b.force?b.forceSlot:4);
+        const want=Math.max(-300,Math.min(300,(tx-b.x)*2.4));
+        b.vx+=(want-b.vx)*Math.min(1,sdt*(b.y>300?7:2.5));
+      }
       b.x+=b.vx*sdt;b.y+=b.vy*sdt;
       // peg collisions
       for(const p of pegs){
@@ -480,8 +502,8 @@ function landBall(b){
   let idx=Math.round((b.x-DOME.cx)/100)+4;
   idx=Math.max(0,Math.min(8,idx));
   const mult=SLOTS[idx];
-  const payout=b.bet*mult;
-  state.balance+=payout;refresh();
+  const payout=ccAdj(b.bet*mult,b.bet);
+  state.balance+=payout;ccSync();ccRecord(b.bet,payout);refresh();
   const tile=tiles[idx];tile.flash=1.6;drawTile(tile,true);
   // ball settles into the tile, then fades
   b.sp.position.set(slotX(idx),SLOT_Y+26);

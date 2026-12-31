@@ -1,7 +1,14 @@
 'use strict';
 (function(){
 var S=window.DiceDuelState;
-var game=S.createGame({balance:1000,betIndex:1});
+var CC=window.CasiControl||null, CID='dice-duel';
+function ccSync(){ if(CC) CC.syncBalance(game.state.balance); }
+function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+if(CC) CC.markIntegrated(CID);
+var game=S.createGame({balance:CC?CC.initialBalance(1000):1000,betIndex:1});
 var sound=true,auto=false,turbo=false,rolling=false,autoTimer=null,audioCtx=null;
 function $(id){return document.getElementById(id);}
 function fmt(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});}
@@ -30,7 +37,7 @@ function renderStats(){
   $('overBtn').classList.toggle('on',dir==='over');
 }
 function renderMoney(){
-  $('balanceVal').textContent=fmt(game.state.balance);
+  $('balanceVal').textContent=fmt(game.state.balance); ccSync();
   $('betVal').textContent=fmt(game.bet());
 }
 function renderHistory(){
@@ -55,7 +62,18 @@ function doRoll(){
     stopAuto();beep(160,.25,'square');return;
   }
   rolling=true;$('rollBtn').disabled=true;$('winBanner').hidden=true;
-  var r=game.roll();
+  var betAmt=game.bet();
+  /* outcome bias: resample the roll until win/lose matches the controller */
+  var force=ccForce(S.winChancePercent(game.state.target,game.state.dir)/100), r;
+  if(force===null) r=game.roll();
+  else { var u=Math.random();
+    for(var tries=0;tries<500;tries++){ u=Math.random();
+      if(S.isWin(S.rollFromU(u),game.state.target,game.state.dir)===force) break; }
+    r=game.roll(u); }
+  if(r.payout>0){ var adj=ccAdjust(r.payout,betAmt);
+    game.state.balance=Math.round((game.state.balance+adj-r.payout)*100)/100;
+    r.payout=adj; game.state.lastWin=adj; }
+  ccRecord(betAmt,r.payout); ccSync();
   var dieA=$('dieA'),dieB=$('dieB'),val=$('resultVal');
   dieA.classList.add('rolling');dieB.classList.add('rolling');
   val.className='';$('message').textContent='Rolling…';

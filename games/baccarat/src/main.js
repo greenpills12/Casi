@@ -9,7 +9,10 @@
   var saved = parseFloat(localStorage.getItem(store.bal));
   var history = [];
   try { history = JSON.parse(localStorage.getItem(store.hist) || '[]'); } catch (e) { history = []; }
-  var game = B.createGame({ balance: isFinite(saved) ? saved : 1000, history: history });
+  var CC = window.CasiControl || null;
+  if (CC) CC.markIntegrated('baccarat');
+  var game = B.createGame({ balance: CC ? CC.initialBalance(isFinite(saved) ? saved : 1000)
+                                         : (isFinite(saved) ? saved : 1000), history: history });
   var soundOn = localStorage.getItem(store.sound) !== 'off';
   var coord = window.BaccaratCoordinator.createRoundCoordinator();
   var selectedChip = 25;
@@ -40,6 +43,7 @@
       { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   }
   function save() {
+    if (CC) CC.syncBalance(game.balance);
     localStorage.setItem(store.bal, String(game.balance));
     localStorage.setItem(store.hist, JSON.stringify(game.history.slice(-200)));
   }
@@ -255,7 +259,12 @@
     if (e.target === $('modal')) $('modal').hidden = true;
   });
   $('balPill').addEventListener('click', function () {
-    if (game.balance < B.CHIPS[0] && !coord.isBusy()) {
+    if (coord.isBusy()) return;
+    if (CC) {
+      var v = parseFloat(prompt('Load wallet — enter amount to add:', '1000'));
+      if (v > 0) { CC.addWallet(v); game.balance = CC.wallet(); save();
+        banner('Loaded ' + fmt(v) + ' coins', 'win'); render(); }
+    } else if (game.balance < B.CHIPS[0]) {
       game.balance = 1000; save(); banner('Refilled to 1,000 coins', 'win'); render();
     }
   });

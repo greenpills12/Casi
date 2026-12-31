@@ -3,7 +3,27 @@
  * src/state.js + src/game.js; this file only renders and animates. */
 (function () {
   var S = window.CrashRocketState;
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'crash-rocket';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
   var game = window.CrashRocketGame.createGame();
+  game.balance = ccInit(S.START_BALANCE);
+  var ccRoundDemo = false;
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     history: $('history'), multVal: $('multVal'), multSub: $('multSub'),
@@ -194,7 +214,16 @@
   }
 
   function launch(forcedCrashPoint) {
-    if (game.launch(forcedCrashPoint) == null) return false;
+    var ccDemo = forcedCrashPoint != null, ccPoint = forcedCrashPoint;
+    if (!ccDemo && game.canLaunch()) {
+      var ccF = ccForce();
+      if (ccF === true) ccPoint = Math.max(3, (game.autoCashoutAt() || 2) * 1.6) + Math.random() * 7;
+      else if (ccF === false) ccPoint = 1;
+      else if (ccBiasActive()) { var ccRtp = CC.biasProbability(0.485, CC_ID) * 2;
+        ccPoint = Math.max(1, Math.min(S.MAX_CRASH, ccRtp / (1 - Math.random()))); }
+    }
+    if (game.launch(ccPoint) == null) return false;
+    ccRoundDemo = ccDemo; ccSync(game.balance);
     frozen = false;
     hideBanner();
     els.winCard.hidden = true;
@@ -214,6 +243,12 @@
 
   function settle(result) {
     if (!result) return;
+    if (!ccRoundDemo) {
+      if (result.payout > 0) { var ccAdj = ccAdjust(result.payout, result.bet);
+        game.balance += ccAdj - result.payout; result.payout = ccAdj;
+        result.profit = ccAdj - result.bet; }
+      ccRecord(result.bet, result.payout); ccSync(game.balance);
+    }
     cancelAnimationFrame(raf);
     els.rocket.classList.remove('flying');
     var tEnd = S.timeToMultiplier(result.crashPoint);
@@ -294,8 +329,9 @@
   });
   els.balancePlaque.addEventListener('click', function () {
     if (game.phase === 'flying') return;
-    game.refill();
-    showBanner('+1,000 coins refilled!');
+    var nb = ccRefill(game.balance, 1000); if (nb === null) return;
+    var added = nb - game.balance; game.balance = nb;
+    showBanner('+' + fmt(added) + ' coins refilled!');
     renderControls(1);
   });
   $('infoBtn').addEventListener('click', function () { els.helpOverlay.hidden = false; });

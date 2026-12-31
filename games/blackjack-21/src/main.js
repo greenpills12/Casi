@@ -2,7 +2,14 @@
 (function(){
 var S=window.BlackjackState;
 var $=function(id){return document.getElementById(id)};
-var balance=1000, bet=0, shoe=S.createShoe(6), dealer=[], hands=[], active=0,
+var CC=window.CasiControl||null, CID='blackjack-21';
+function ccSync(){ if(CC) CC.syncBalance(balance); }
+function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+if(CC) CC.markIntegrated(CID);
+var balance=CC?CC.initialBalance(1000):1000, bet=0, roundForce=null, roundRecorded=true, shoe=S.createShoe(6), dealer=[], hands=[], active=0,
     phase='betting', insuranceBet=0, lastWin=0, sound=true, busy=false;
 function fmt(n){return Math.round(n).toLocaleString('en-US')}
 function beep(f,d){ if(!sound) return; try{ var ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
@@ -22,7 +29,7 @@ function cardEl(c,faceDown){
   return d;
 }
 function render(reveal){
-  $('balanceVal').textContent=fmt(balance);
+  $('balanceVal').textContent=fmt(balance); ccSync();
   $('betVal').textContent=fmt(phase==='betting'?bet:hands.reduce(function(a,h){return a+h.bet},0)+insuranceBet);
   $('winVal').textContent=fmt(lastWin);
   var dc=$('dealerCards'); dc.innerHTML='';
@@ -74,9 +81,18 @@ $('refillBtn').addEventListener('click',function(){ balance+=1000; beep(1200,.12
 $('dealBtn').addEventListener('click',deal);
 function deal(){
   if(bet<=0||bet>balance) return;
-  balance-=bet; lastWin=0; insuranceBet=0; active=0;
-  hands=[{cards:[draw(),draw()],bet:bet,fromSplit:false,splitAces:false,result:''}];
-  dealer=[draw(),draw()];
+  balance-=bet; lastWin=0; insuranceBet=0; active=0; roundRecorded=false; ccSync();
+  /* outcome bias: resample the initial deal toward/away from a strong player hand */
+  roundForce=ccForce(0.42);
+  for(var tries=0;;tries++){
+    hands=[{cards:[draw(),draw()],bet:bet,fromSplit:false,splitAces:false,result:''}];
+    dealer=[draw(),draw()];
+    if(roundForce===null||tries>=60) break;
+    var pt=S.handValue(hands[0].cards).total, up=S.cardValue(dealer[0].rank);
+    var fav=(S.isBlackjack(hands[0].cards)&&!S.isBlackjack(dealer))||(!S.isBlackjack(dealer)&&pt>=19&&up<=6);
+    var unfav=S.isBlackjack(dealer)||(pt<=16&&up>=10);
+    if(roundForce?fav:unfav) break;
+  }
   phase='playing'; beep(660,.09); render(false);
   var playerBJ=S.isBlackjack(hands[0].cards), dealerBJ=S.isBlackjack(dealer);
   if(dealer[0].rank==='A'&&!playerBJ&&balance>=Math.floor(bet/2)&&bet>=2){
@@ -125,11 +141,22 @@ $('splitBtn').addEventListener('click',function(){ var h=hands[active];
   else banner('Split! Play hand '+(active+1)); });
 $('surrenderBtn').addEventListener('click',function(){ var h=hands[active];
   h.surrendered=true; h.result='SURRENDER'; banner('Surrendered — half back.'); endHand(); });
+function drawDealer(){
+  /* bias dealer draws: bust card when forcing a win, made hand when forcing a loss */
+  if(roundForce!==null){
+    var total=S.handValue(dealer).total;
+    for(var i=0;i<shoe.length;i++){
+      var v=S.cardValue(shoe[i].rank), nt=total+v; if(shoe[i].rank==='A'&&nt>21) nt-=10;
+      if(roundForce?nt>21:(nt>=19&&nt<=21)) return shoe.splice(i,1)[0];
+    }
+  }
+  return draw();
+}
 function dealerTurn(){
   phase='dealer'; render(true);
   var anyLive=hands.some(function(h){ return !h.surrendered&&!S.handValue(h.cards).bust; });
   function step(){
-    if(anyLive&&S.dealerShouldHit(dealer)){ dealer.push(draw()); beep(600,.08); render(true); setTimeout(step,520); }
+    if(anyLive&&S.dealerShouldHit(dealer)){ dealer.push(drawDealer()); beep(600,.08); render(true); setTimeout(step,520); }
     else finishRound();
   }
   setTimeout(step,520);
@@ -145,8 +172,10 @@ function finishRound(){
     notes.push(h.result);
   });
   var ins=S.insuranceCredit(dealer,insuranceBet); credit+=ins;
-  balance+=credit; lastWin=credit;
   var staked=hands.reduce(function(a,h){return a+h.bet},0)+insuranceBet;
+  if(credit>staked) credit=ccAdjust(credit,staked);
+  balance+=credit; lastWin=credit;
+  if(!roundRecorded){ roundRecorded=true; ccRecord(staked,credit); }
   var profit=credit-staked;
   var msg;
   if(notes.indexOf('BLACKJACK!')>=0) msg='BLACKJACK! You win '+fmt(profit)+'!';

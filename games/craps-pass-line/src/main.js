@@ -8,7 +8,10 @@
 
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('casi-craps-pass-line') || 'null'); } catch (e) { /* private mode */ }
-  var state = L.createGame(saved && saved.balance > 0 ? { balance: saved.balance } : {});
+  var CC = window.CasiControl || null;
+  if (CC) CC.markIntegrated('craps-pass-line');
+  var state = L.createGame({ balance: CC ? CC.initialBalance(saved && saved.balance > 0 ? saved.balance : 1000)
+                                          : (saved && saved.balance > 0 ? saved.balance : 1000) });
   var sound = true;
   var forced = [];           // test hook queue of [d1,d2]
   var audioCtx = null;
@@ -130,6 +133,7 @@
     bendResult();
   }
   function persist() {
+    if (CC) CC.syncBalance(state.balance);
     try { localStorage.setItem('casi-craps-pass-line', JSON.stringify({ balance: state.balance })); } catch (e) { /* ignore */ }
   }
   function beep(freq, dur, type) {
@@ -241,7 +245,7 @@
 
   function doRoll() {
     try { coord.begin(); } catch (e) { return; }   // duplicate-roll guard
-    var faces = forced.length ? forced.shift() : L.rollDice();
+    var faces = forced.length ? forced.shift() : L.rollDice(null, state);
     $('rollBtn').disabled = true;
     beep(220, 0.08, 'triangle');
     animateDice(faces, function () { settleRoll(faces); });
@@ -262,7 +266,12 @@
     try { L.setBet(state, L.CHIPS[Math.min(L.CHIPS.length - 1, i + 1)]); render(); } catch (e) { /* locked */ }
   });
   $('balPill').addEventListener('click', function () {
-    if (state.balance === 0 && state.phase === 'comeout') {
+    if (state.phase !== 'comeout' || state.wager > 0) return;
+    if (CC) {
+      var v = parseFloat(prompt('Load wallet — enter amount to add:', '1000'));
+      if (v > 0) { CC.addWallet(v); state.balance = CC.wallet();
+        setResult('Loaded ' + fmt(v) + ' coins. Place your bet.', ''); render(); }
+    } else if (state.balance === 0) {
       state.balance = 1000;
       setResult('Refilled 1,000 coins. Place your bet.', '');
       render();

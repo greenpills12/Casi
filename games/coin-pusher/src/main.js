@@ -4,7 +4,25 @@
   var canvas = document.getElementById('field');
   var ctx = canvas.getContext('2d');
   var W = canvas.width, H = canvas.height;
-  var balance = 1000, winTotal = 0, valIdx = 1, aimX = 50;
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'coin-pusher';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var balance = ccInit(1000), winTotal = 0, valIdx = 1, aimX = 50, ccPendingBet = 0;
   var coins = S.seedShelf();
   var auto = false, autoTimer = 0, sound = true, last = performance.now(), t0 = last;
   var falling = []; // tray animation {x,y,vy,kind}
@@ -16,6 +34,7 @@
   function fmt(n) { return n.toLocaleString('en-US'); }
   function coinValue() { return S.VALUES[valIdx]; }
   function renderHud() {
+    ccSync(balance);
     $('balance').textContent = fmt(balance);
     $('win').textContent = fmt(winTotal);
     $('coinValue').textContent = coinValue();
@@ -45,7 +64,7 @@
   function drop() {
     var v = coinValue();
     if (balance < v) { toast('REFILL!'); return false; }
-    balance -= v;
+    balance -= v; ccPendingBet += v;
     var c = S.makeCoin(aimX + (Math.random() - 0.5) * 1.2, 12, 'coin');
     c.vy = 26;
     coins.push(c);
@@ -159,9 +178,11 @@
         falling.push({ x: c.x, y: toPx(0, 100)[1], vy: 1.5, kind: c.kind });
       });
       if (gained > 0) {
-        balance += gained; winTotal += gained;
-        toast('+' + fmt(gained));
-        beep(gained >= coinValue() * 5 ? 1320 : 990, 0.14);
+        var ccAdj = ccAdjust(gained, ccPendingBet || coinValue());
+        balance += ccAdj; winTotal += ccAdj;
+        ccRecord(ccPendingBet, ccAdj); ccPendingBet = 0;
+        toast('+' + fmt(ccAdj));
+        beep(ccAdj >= coinValue() * 5 ? 1320 : 990, 0.14);
       }
       renderHud();
     }
@@ -192,7 +213,9 @@
   });
   $('valUp').addEventListener('click', function () { valIdx = Math.min(S.VALUES.length - 1, valIdx + 1); renderHud(); });
   $('valDown').addEventListener('click', function () { valIdx = Math.max(0, valIdx - 1); renderHud(); });
-  $('refillBtn').addEventListener('click', function () { balance += 1000; toast('+1,000'); renderHud(); });
+  $('refillBtn').addEventListener('click', function () {
+    var nb = ccRefill(balance, 1000); if (nb === null) return;
+    var added = nb - balance; balance = nb; toast('+' + fmt(added)); renderHud(); });
   $('soundBtn').addEventListener('click', function () { sound = !sound; this.style.opacity = sound ? 1 : 0.55; });
   $('infoBtn').addEventListener('click', function () { $('help').hidden = false; });
   $('closeHelp').addEventListener('click', function () { $('help').hidden = true; });

@@ -1,6 +1,10 @@
 'use strict';
 /* Baccarat (Punto Banco) pure logic. Local/demo authority.
  * Exact third-card tableau, 5% banker commission, tie 8:1, pairs 11:1. */
+/* CasiControl (admin wallet/payout/win-frequency); guarded so node tests pass. */
+var CC_ID = 'baccarat';
+function cc() { return (typeof window !== 'undefined' && window.CasiControl) || null; }
+function ccSync(v) { var c = cc(); if (c) c.syncBalance(v); }
 var RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 var SUITS = ['S','H','D','C'];
 var SPOTS = ['player','banker','tie','playerPair','bankerPair'];
@@ -53,7 +57,7 @@ function totalBet(bets) { return SPOTS.reduce(function (s, k) { return s + (bets
 function createGame(opts) {
   opts = opts || {};
   return {
-    balance: opts.balance != null ? opts.balance : 1000,
+    balance: opts.balance != null ? opts.balance : (cc() ? cc().initialBalance(1000) : 1000),
     bets: emptyBets(), lastBets: emptyBets(),
     phase: 'betting', /* betting | dealing | done */
     player: [], banker: [], result: null, history: opts.history || [],
@@ -85,6 +89,30 @@ function rebet(game) {
  * P,B,P,B[,P3][,B3] for deterministic tests. Returns result object. */
 function deal(game, forcedCards) {
   if (game.phase === 'dealing') throw new Error('round in progress');
+  /* CasiControl win-frequency: resample the shoe (via silent sim deals)
+   * until returns beat the stake (forced win) or fall short (forced lose). */
+  if (!forcedCards && !game._ccSim && cc()) {
+    var force = cc().shouldForceWin(CC_ID);
+    if (force !== null && force !== undefined && totalBet(game.bets) > 0 &&
+        totalBet(game.bets) <= game.balance) {
+      var stake0 = totalBet(game.bets), chosen = null;
+      var shoeWork = game.shoe.slice();
+      for (var attempt = 0; attempt < 300; attempt++) {
+        var sim = Object.assign({}, game, { shoe: shoeWork, history: [],
+          bets: Object.assign({}, game.bets), _ccSim: true, phase: 'betting' });
+        var r = deal(sim);
+        shoeWork = sim.shoe;
+        chosen = { sim: sim, r: r };
+        if ((r.returns > stake0) === force) break;
+      }
+      game.shoe = chosen.sim.shoe;
+      var q = [chosen.r.player[0], chosen.r.banker[0],
+               chosen.r.player[1], chosen.r.banker[1]];
+      if (chosen.r.player[2]) q.push(chosen.r.player[2]);
+      if (chosen.r.banker[2]) q.push(chosen.r.banker[2]);
+      return deal(game, q);
+    }
+  }
   var stake = totalBet(game.bets);
   if (stake <= 0) throw new Error('place a bet first');
   if (stake > game.balance) throw new Error('insufficient balance');
@@ -127,7 +155,13 @@ function deal(game, forcedCards) {
     breakdown[spot] = ret; returns += ret;
   });
   returns = Math.floor(returns * 100) / 100;
+  if (!game._ccSim && returns > 0 && cc())
+    returns = cc().adjustPayout(returns, stake, CC_ID);
   game.balance = Math.floor((game.balance + returns) * 100) / 100;
+  if (!game._ccSim) {
+    ccSync(game.balance);
+    if (cc()) cc().recordRound(CC_ID, stake, returns);
+  }
   game.player = player; game.banker = banker;
   game.lastWin = returns;
   game.result = {

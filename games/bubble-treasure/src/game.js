@@ -10,7 +10,16 @@
   ['balance','score','target','level','shots','entry','banner','progress',
    'currentBubble','nextBubble','cannon','overlay','overlayTitle','overlayBody','overlayBtn']
    .forEach(function (id) { els[id] = document.getElementById(id); });
-  var balance = 1000, level = 1, score = 0, shotsLeft = 0, grid = null;
+  var CC=window.CasiControl||null, CID='bubble-treasure';
+  function ccSync(){ if(CC) CC.syncBalance(balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+  var balance = CC?CC.initialBalance(1000):1000, level = 1, score = 0, shotsLeft = 0, grid = null;
+  var roundBet=0, roundPaid=0, roundLive=false;
+  function ccEndRound(){ if(roundLive){ ccRecord(roundBet,roundPaid); roundLive=false; } }
   var current = 'red', next = 'blue', angle = -Math.PI / 2, busy = false, over = false;
   var sound = true;
   function fmt(n) { return n.toLocaleString('en-US'); }
@@ -30,7 +39,7 @@
   function banner(t) { els.banner.textContent = t; }
   function renderStats() {
     var cfg = S.levelConfig(level);
-    els.balance.textContent = fmt(balance);
+    els.balance.textContent = fmt(balance); ccSync();
     els.score.textContent = fmt(score);
     els.target.textContent = fmt(cfg.target);
     els.level.textContent = level;
@@ -72,8 +81,9 @@
   function startLevel(n, charge) {
     var cfg = S.levelConfig(n);
     if (charge) {
+      ccEndRound(); /* abandoned level still counts once */
       if (balance < cfg.entry) { balance += 1000; banner('Free refill +1,000 coins!'); }
-      balance -= cfg.entry;
+      balance -= cfg.entry; roundBet = cfg.entry; roundPaid = 0; roundLive = true; ccSync();
     }
     level = n; score = 0; shotsLeft = cfg.shots; over = false; busy = false;
     grid = S.makeGrid(level);
@@ -127,8 +137,8 @@
     var cfg = S.levelConfig(level);
     if (res.cleared || score >= cfg.target) {
       over = true;
-      var bonus = S.levelBonus(level) + shotsLeft * 10;
-      balance += bonus;
+      var bonus = ccAdjust(S.levelBonus(level) + shotsLeft * 10, roundBet);
+      balance += bonus; roundPaid += bonus; ccEndRound();
       els.overlayTitle.textContent = res.cleared ? 'BOARD CLEAR!' : 'TARGET REACHED!';
       els.overlayBody.innerHTML = 'Score ' + fmt(score) + ' · Bonus <b>+' + fmt(bonus) +
         '</b> coins<br>Balance ' + fmt(balance);
@@ -139,7 +149,7 @@
       return true;
     }
     if (shotsLeft <= 0) {
-      over = true;
+      over = true; ccEndRound();
       els.overlayTitle.textContent = 'OUT OF SHOTS!';
       els.overlayBody.innerHTML = 'Score ' + fmt(score) + ' / ' + fmt(cfg.target) +
         '<br>Retry entry ' + cfg.entry + ' coins';
@@ -184,7 +194,8 @@
       var res = S.resolveShot(grid, cell[0], cell[1], shot);
       grid = res.grid;
       if (res.score > 0) {
-        score += res.score; balance += Math.floor(res.score / 10);
+        score += res.score; var drip = ccAdjust(Math.floor(res.score / 10), roundBet);
+        balance += drip; roundPaid += drip;
         var cp = pos(cell[0], cell[1]);
         scorePop('+' + res.score, cp.x - 18, cp.y - 30);
         flyCoins(res.popped.length + res.dropped.length);

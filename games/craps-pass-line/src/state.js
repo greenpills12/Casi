@@ -11,13 +11,17 @@
  *            (seven-out), anything else rolls again.
  * Exact win probability 244/495 = 49.29...%, house edge 7/495 = 1.41...%.
  */
+/* CasiControl (admin wallet/payout/win-frequency); guarded so node tests pass. */
+var CC_ID = 'craps-pass-line';
+function cc() { return (typeof window !== 'undefined' && window.CasiControl) || null; }
+function ccSync(v) { var c = cc(); if (c) c.syncBalance(v); }
 var POINTS = [4, 5, 6, 8, 9, 10];
 var CHIPS = [5, 10, 25, 50, 100];
 
 function createGame(opts) {
   opts = opts || {};
   return {
-    balance: opts.balance != null ? opts.balance : 1000,
+    balance: opts.balance != null ? opts.balance : (cc() ? cc().initialBalance(1000) : 1000),
     bet: opts.bet != null ? opts.bet : 25,
     phase: 'comeout',          // 'comeout' | 'point'
     point: null,
@@ -46,8 +50,11 @@ function settle(state, outcome) {
   var win = 0;
   if (outcome === 'natural' || outcome === 'point-win') {
     win = state.wager * 2;               // stake back + 1:1 profit
+    if (cc()) win = cc().adjustPayout(win, state.wager, CC_ID);
     state.balance += win;
   }
+  ccSync(state.balance);
+  if (cc()) cc().recordRound(CC_ID, state.wager, win);
   state.lastWin = win;
   var net = win - state.wager;
   state.wager = 0;
@@ -75,6 +82,7 @@ function roll(state, d1, d2) {
       state.roundId += 1;
       state.wager = state.bet;
       state.balance -= state.wager;
+      ccSync(state.balance);
       state.lastWin = 0;
     }
     if (total === 7 || total === 11) outcome = 'natural';
@@ -104,9 +112,26 @@ function roll(state, d1, d2) {
   };
 }
 
-function rollDice(rng) {
+/* rng faces; when state is passed, CasiControl win-frequency biases the
+ * total: forced win = natural on come-out / point made; forced lose =
+ * craps on come-out / seven-out. Decision taken once per round. */
+function rollDice(rng, state) {
   rng = rng || Math.random;
-  return [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)];
+  var faces = function () { return [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)]; };
+  if (!state || !cc()) return faces();
+  if (state.phase === 'comeout' && state.wager === 0)
+    state._ccForce = cc().shouldForceWin(CC_ID);
+  var force = state._ccForce;
+  if (force === null || force === undefined) return faces();
+  var want;
+  if (state.phase === 'point') want = force ? [state.point] : [7];
+  else want = force ? [7, 11] : [2, 3, 12];
+  for (var i = 0; i < 200; i++) {
+    var f = faces();
+    if (want.indexOf(f[0] + f[1]) !== -1) return f;
+  }
+  var t = want[0], d1 = Math.max(1, Math.min(6, t - 1));
+  return [d1, t - d1];
 }
 
 var api = {

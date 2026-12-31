@@ -27,6 +27,10 @@ var PAYTABLE = {
   10: [1.57,2.70,4.76,8.75,16.70,33.30,70.50,158.00],
   15: [2.35,6.28,18.10,57.00,200.00],
 };
+/* CasiControl (admin wallet/payout/win-frequency); guarded so node tests pass. */
+var CC_ID = 'cleopatra-mines';
+function cc() { return (typeof window !== 'undefined' && window.CasiControl) || null; }
+function ccSync(v) { var c = cc(); if (c) c.syncBalance(v); }
 function maxPicksFor(mines) { return PAYTABLE[mines].length; }
 function multiplierFor(mines, picks) {
   if (picks <= 0) return 1;
@@ -40,7 +44,7 @@ function prizeFor(bet, mines, picks) {
 function createGame(opts) {
   opts = opts || {};
   return {
-    balance: opts.balance != null ? opts.balance : 1000,
+    balance: opts.balance != null ? opts.balance : (cc() ? cc().initialBalance(1000) : 1000),
     bet: opts.bet != null ? opts.bet : 10,
     mines: opts.mines != null ? opts.mines : 3,
     phase: 'idle',            // 'idle' | 'playing' | 'busted' | 'cashed'
@@ -90,6 +94,8 @@ function start(state, minePositions, rng) {
     }
   }
   state.balance -= state.bet;
+  ccSync(state.balance);
+  state._ccForce = (!minePositions && cc()) ? cc().shouldForceWin(CC_ID) : null;
   state.board = board;
   state.picked = [];
   state.roundId += 1;
@@ -113,7 +119,10 @@ function settle(state, outcome) {
   }
   state.settledRounds.push(state.roundId);
   var win = outcome === 'cashout' ? currentPrize(state) : 0;
+  if (win > 0 && cc()) win = cc().adjustPayout(win, state.bet, CC_ID);
   state.balance += win;
+  ccSync(state.balance);
+  if (cc()) cc().recordRound(CC_ID, state.bet, win);
   state.lastWin = win;
   state.phase = outcome === 'cashout' ? 'cashed' : 'busted';
   return { win: win, net: win - state.bet };
@@ -123,6 +132,19 @@ function pick(state, index) {
   if (state.phase !== 'playing') throw new Error('no live round');
   if (!Number.isInteger(index) || index < 0 || index >= TILES) throw new Error('bad tile index');
   if (state.picked.indexOf(index) !== -1) throw new Error('duplicate pick');
+  /* CasiControl win-frequency: forced win = first picks can't bust (mine
+   * swapped away); forced lose = a mine moves under the first pick. */
+  if (state._ccForce === true && state.picked.length === 0 && state.board[index]) {
+    for (var j = 0; j < TILES; j++) {
+      if (!state.board[j] && state.picked.indexOf(j) === -1) {
+        state.board[j] = true; state.board[index] = false; break;
+      }
+    }
+  } else if (state._ccForce === false && state.picked.length === 0 && !state.board[index]) {
+    for (var k = 0; k < TILES; k++) {
+      if (state.board[k]) { state.board[k] = false; state.board[index] = true; break; }
+    }
+  }
   if (state.board[index]) {
     var s = settle(state, 'bust');
     return { mine: true, index: index, picks: state.picked.length,

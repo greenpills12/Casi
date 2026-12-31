@@ -3,7 +3,14 @@
 (function () {
   var S = window.FruitSliceState, CFG = S.CONFIG;
   var $ = function (id) { return document.getElementById(id); };
-  var balance = CFG.startBalance, best = 0, soundOn = true, run = null, bannerT = 0;
+  var CC=window.CasiControl||null, CID='fruit-slice';
+  function ccSync(){ if(CC) CC.syncBalance(balance); }
+  function ccAdjust(amt,bet){ return CC?CC.adjustPayout(amt,bet,CID):amt; }
+  function ccRecord(bet,paid){ if(CC) CC.recordRound(CID,bet,paid); }
+  function ccForce(p){ if(!CC) return null; var f=CC.shouldForceWin(CID); if(f!==null) return f;
+    var b=CC.biasProbability(p,CID); return b!==p ? Math.random()<b : null; }
+  if(CC) CC.markIntegrated(CID);
+  var balance = CC?CC.initialBalance(CFG.startBalance):CFG.startBalance, best = 0, soundOn = true, run = null, bannerT = 0, roundLive = false;
   try { best = parseInt(localStorage.getItem('fruit-slice-best') || '0', 10) || 0; } catch (e) {}
 
   var AC = null;
@@ -20,7 +27,7 @@
   }
   function fmt(n) { return n.toLocaleString('en-US'); }
   function renderHud() {
-    $('balanceVal').textContent = fmt(balance);
+    $('balanceVal').textContent = fmt(balance); ccSync();
     $('bestVal').textContent = fmt(best);
     $('scoreVal').textContent = fmt(run ? run.score : 0);
     var t = run ? Math.ceil(run.timeLeft) : CFG.runSeconds;
@@ -75,8 +82,9 @@
     onTick: function () { if (run && !run.over) renderHud(); },
     onGameOver: function (finished) {
       document.body.classList.remove('playing');
-      var prize = S.prizeCoins(finished);
+      var prize = ccAdjust(S.prizeCoins(finished), CFG.entry);
       balance += prize;
+      if(roundLive){ roundLive=false; ccRecord(CFG.entry,prize); }
       if (finished.score > best) {
         best = finished.score;
         try { localStorage.setItem('fruit-slice-best', String(best)); } catch (e) {}
@@ -99,7 +107,7 @@
 
   function startRun() {
     if (balance < CFG.entry) { balance += CFG.refill; renderHud(); return; }
-    balance -= CFG.entry;
+    balance -= CFG.entry; roundLive = true; ccSync();
     run = S.createRun();
     $('startOverlay').hidden = true;
     $('overOverlay').hidden = true;

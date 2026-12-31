@@ -3,7 +3,26 @@
   var S = window.ChickenRoadState;
   var LANE_W = 72, ROAD_X = 84;
   var BETS = [10, 20, 50, 100, 200, 500, 1000];
-  var balance = 1000, betIdx = 3, difficulty = 'easy';
+  /* CasiControl: shared wallet + admin control (guarded if absent). */
+  var CC = (typeof window !== 'undefined' && window.CasiControl) || null;
+  var CC_ID = 'chicken-road';
+  if (CC) CC.markIntegrated(CC_ID);
+  function ccInit(def) { return CC ? CC.initialBalance(def) : def; }
+  function ccSync(v) { if (CC) CC.syncBalance(v); }
+  function ccAdjust(amount, bet) { return CC ? CC.adjustPayout(amount, bet, CC_ID) : amount; }
+  function ccRecord(bet, paid) { if (CC) CC.recordRound(CC_ID, bet, paid); }
+  function ccForce() { return CC ? CC.shouldForceWin(CC_ID) : null; }
+  function ccBiasActive() { if (!CC) return false; var s = CC.settings(CC_ID);
+    return !!(s.enabled && +s.targetRtp !== 97 && (s.winFrequency === null || s.winFrequency === undefined || s.winFrequency === '')); }
+  function ccDecision(p) { var f = ccForce(); if (f !== null) return f;
+    if (ccBiasActive()) { var bp = CC.biasProbability(p, CC_ID); if (bp !== p) return Math.random() < bp; } return null; }
+  function ccRefill(current, defAmt) { var amt = defAmt;
+    if (typeof prompt !== 'undefined') { var v = prompt('Load wallet \u2014 enter coins to add:', String(defAmt));
+      if (v === null) return null; amt = parseFloat(v); if (!(amt > 0)) return null; }
+    amt = Math.round(amt * 100) / 100;
+    if (CC) { CC.syncBalance(current); return CC.addWallet(amt); } return current + amt; }
+  var balance = ccInit(1000), betIdx = 3, difficulty = 'easy';
+  var ccF = null, ccRecorded = false;
   var round = null, busy = false, soundOn = true;
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
@@ -48,6 +67,7 @@
     }
   }
   function refresh() {
+    ccSync(balance);
     $('balance').textContent = fmt(balance);
     $('betVal').textContent = fmt(BETS[betIdx]);
     var step = round && !round.finished ? round.step : 0;
@@ -134,6 +154,7 @@
     if (balance < bet) { banner('Not enough coins — tap + to refill!'); return false; }
     balance -= bet;
     round = S.createRound(bet, difficulty);
+    ccF = ccForce(); ccRecorded = false;
     resetChicken();
     banner('Cross the road, chicken!');
     return true;
@@ -144,9 +165,15 @@
     if (busy) return;
     if (!round || round.finished) { if (!startRound()) { refresh(); return; } }
     busy = true; refresh();
-    var result = S.stepRound(round, Math.random);
+    var ccRng = Math.random;
+    if (ccF === true) ccRng = function () { return 0; };
+    else if (ccF === false) ccRng = function () { return 0.999; };
+    else if (ccBiasActive()) { var ccBp = CC.biasProbability(S.DIFFICULTIES[round.difficulty].survive, CC_ID);
+      ccRng = function () { return Math.random() < ccBp ? 0 : 0.999; }; }
+    var result = S.stepRound(round, ccRng);
     var ch = $('chicken');
     if (result.crashed) {
+      if (!ccRecorded) { ccRecorded = true; ccRecord(round.bet, 0); }
       var target = round.step + 1;
       ch.classList.remove('idle'); ch.classList.add('hop');
       placeChicken(target); cluck();
@@ -170,9 +197,11 @@
         ch.classList.remove('hop'); ch.classList.add('idle');
         toast('×' + result.multiplier.toFixed(2));
         if (result.autoCashout) {
-          balance += result.payout; coinSound(); flyCoins();
+          var ccAdj = ccAdjust(result.payout, round.bet); balance += ccAdj;
+          if (!ccRecorded) { ccRecorded = true; ccRecord(round.bet, ccAdj); }
+          coinSound(); flyCoins();
           banner('ALL 20 LANES! Chicken legend!');
-          showWin(result.payout, 'ALL 20 LANES!');
+          showWin(ccAdj, 'ALL 20 LANES!');
           endRound();
         } else {
           banner('Lane ' + result.step + ' safe! ×' + result.multiplier.toFixed(2) + ' — step or cash out?');
@@ -190,9 +219,11 @@
   function onCash() {
     if (busy || !round || round.finished || round.step <= 0) return;
     var res = S.cashOut(round);
-    balance += res.payout; coinSound(); flyCoins();
+    var ccAdj = ccAdjust(res.payout, round.bet); balance += ccAdj;
+    if (!ccRecorded) { ccRecorded = true; ccRecord(round.bet, ccAdj); }
+    coinSound(); flyCoins();
     banner('Cashed out at lane ' + res.step + ' — ×' + res.multiplier.toFixed(2) + '!');
-    showWin(res.payout, 'CASHED OUT ×' + res.multiplier.toFixed(2));
+    showWin(ccAdj, 'CASHED OUT ×' + res.multiplier.toFixed(2));
     endRound();
   }
 
@@ -218,7 +249,9 @@
         Math.round(S.DIFFICULTIES[difficulty].survive * 100) + '% safe per lane!');
     });
   });
-  $('refillBtn').addEventListener('click', function () { balance += 1000; coinSound(); refresh(); });
+  $('refillBtn').addEventListener('click', function () {
+    var nb = ccRefill(balance, 1000); if (nb === null) return;
+    balance = nb; coinSound(); refresh(); });
   $('soundBtn').addEventListener('click', function () {
     soundOn = !soundOn; $('soundBtn').classList.toggle('off', !soundOn);
   });
