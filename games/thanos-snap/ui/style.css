@@ -193,3 +193,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .closeBtn span{letter-spacing:.12em;margin-left:.12em}
 #winTitle{letter-spacing:.14em;margin-left:.14em}
 #snapTitle{letter-spacing:.12em;margin-left:.12em}
+
+
+/* live rolling reels */
+.rollCol{position:absolute;overflow:hidden;z-index:3;pointer-events:none;border-radius:12px}
+.rollStrip{position:absolute;left:0;top:0;width:100%;will-change:transform,filter}
+.rollItem{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
+.rollItem .sym{width:94%;height:94%;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65))}
+.cell.landed{animation:landBounce .3s ease}
+@keyframes landBounce{0%{transform:translateY(3px)}55%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.cell.landed{animation:none}}

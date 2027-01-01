@@ -117,3 +117,8 @@ html.short .setRow{padding:9px 20px;margin:10px 0}
 .step .sym{width:46px;height:40px}
 .payRow .sym{width:30px;height:28px}
 .fine{font-size:12px}
+
+/* Rolling reels: column strip streams downward, blur while fast, bounce settle */
+.rollCol{position:absolute;overflow:hidden;z-index:5;pointer-events:none;border-radius:12px}
+.rollStrip{display:flex;flex-direction:column;will-change:transform,filter}
+.rollStrip .cell{flex:none}

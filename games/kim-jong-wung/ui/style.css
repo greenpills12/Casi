@@ -131,3 +131,10 @@ body.inFS .sidePlaque{animation:pulse 1.1s ease-in-out infinite alternate}
 .flyCoin{position:absolute;width:26px;height:26px;background:var(--coin) center/contain no-repeat}
 .rocketFly{position:absolute;width:74px;height:74px;background:var(--rocket) center/contain no-repeat;z-index:31;pointer-events:none;filter:drop-shadow(0 0 16px rgba(255,170,0,.9))}
 @media (prefers-reduced-motion:reduce){#confetti i{animation:none}body.inFS .sidePlaque{animation:none}}
+
+/* Rolling reel strips (live spin, motion blur, bounce settle) */
+.reelWindow{position:absolute;overflow:hidden;border-radius:14px;z-index:3;pointer-events:none}
+.reelStrip{position:absolute;left:0;top:0;width:100%;will-change:transform,filter}
+#reels .reelStrip .cell{position:absolute;left:0;width:100%}
+#reels .cell.landed{animation:reelLand .28s ease-out}
+@keyframes reelLand{0%{transform:translateY(4px) scale(1.03)}55%{transform:translateY(-2px)}100%{transform:none}}

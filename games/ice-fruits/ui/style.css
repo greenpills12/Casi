@@ -162,3 +162,8 @@ button:disabled{cursor:default}
   background:var(--panel-gfx) center/100% 100% no-repeat;
   filter:drop-shadow(0 5px 12px rgba(0,8,30,.6))}
 #helpClose .carved{font-size:20px;padding-top:2px}
+
+/* Rolling reels: column strip streams downward, blur while fast, bounce settle */
+.rollCol{position:absolute;overflow:hidden;z-index:5;pointer-events:none;border-radius:12px}
+.rollStrip{display:flex;flex-direction:column;will-change:transform,filter}
+.rollStrip .cell{flex:none}

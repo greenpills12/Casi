@@ -113,6 +113,42 @@
     if (next) setTimeout(function () { if (game.freeSpinsLeft > 0 || autoplayLeft > 0) spinOnce(); }, turbo ? 650 : 1500);
   }
 
+
+  function rollReels(finalGrid, done) {
+    var rr = reelsEl.getBoundingClientRect();
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    var landed = 0;
+    [0,1,2,3,4].forEach(function (reel) {
+      var top = cellAt(reel,0).getBoundingClientRect(), bot = cellAt(reel,2).getBoundingClientRect();
+      var cellH = top.height, gap = (bot.top - top.top) / 2 - cellH;
+      var col = document.createElement('div'); col.className = 'rollCol';
+      col.style.left = (top.left - rr.left) + 'px'; col.style.top = (top.top - rr.top) + 'px';
+      col.style.width = top.width + 'px'; col.style.height = (bot.bottom - top.top) + 'px';
+      var strip = document.createElement('div'); strip.className = 'rollStrip'; strip.style.gap = gap + 'px';
+      var syms = finalGrid[reel].slice();
+      for (var i = 0; i < 14 + reel * 3; i++) syms.push(S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)]);
+      syms.forEach(function (sym) {
+        var t = document.createElement('div'); t.className = 'cell sym-' + sym;
+        t.style.width = top.width + 'px'; t.style.height = cellH + 'px'; strip.appendChild(t);
+      });
+      col.appendChild(strip); reelsEl.appendChild(col);
+      var dist = (syms.length - 3) * (cellH + gap);
+      var dur = (turbo ? 380 : 900) + reel * (turbo ? 90 : 230);
+      var anim = strip.animate([
+        { transform: 'translateY(' + (-dist) + 'px)', filter: 'blur(5px) brightness(1.15)', offset: 0 },
+        { transform: 'translateY(' + (-dist * .16) + 'px)', filter: 'blur(4px) brightness(1.12)', offset: .55 },
+        { transform: 'translateY(0px)', filter: 'blur(0px)', offset: .88 },
+        { transform: 'translateY(' + (cellH * .10) + 'px)', filter: 'blur(0px)', offset: .93 },
+        { transform: 'translateY(0px)', filter: 'blur(0px)', offset: 1 }],
+        { duration: dur, easing: 'cubic-bezier(.12,.72,.18,1)', fill: 'forwards' });
+      anim.onfinish = function () {
+        beep(520 + reel * 60, .08, 'sine', .04); col.remove();
+        for (var w = 0; w < 3; w++) cellAt(reel, w).className = 'cell sym-' + finalGrid[reel][w];
+        if (++landed === 5) done();
+      };
+    });
+  }
+
   function spinOnce() {
     if (spinning) return;
     hideWin();
@@ -130,22 +166,8 @@
     banner(game.freeSpinsLeft > 0 || res.inFreeSpins ? 'FREE SPIN…' : 'SPINNING…');
     render();
     beep(440, .12, 'triangle', .05);
-    // Staggered reel stops: cycle random symbols, land left to right.
-    var stopAt = [0,1,2,3,4].map(function (i) { return (turbo ? 200 : 520) + i * (turbo ? 80 : 190); });
-    var timers = [0,1,2,3,4].map(function (reel) {
-      return setInterval(function () {
-        for (var w = 0; w < 3; w++)
-          cellAt(reel, w).className = 'cell sym-' + S.SYMBOLS[Math.floor(Math.random() * 10)];
-      }, 70);
-    });
-    stopAt.forEach(function (t, reel) {
-      setTimeout(function () {
-        clearInterval(timers[reel]);
-        for (var w = 0; w < 3; w++) cellAt(reel, w).className = 'cell sym-' + res.grid[reel][w];
-        beep(520 + reel * 60, .08, 'sine', .04);
-        if (reel === 4) settle(res);
-      }, t);
-    });
+    // Real rolling reels: strips stream down, staggered stops, then settle.
+    rollReels(res.grid, function () { settle(res); });
   }
 
   $('spinBtn').addEventListener('click', function () { autoplayLeft = 0; spinOnce(); });

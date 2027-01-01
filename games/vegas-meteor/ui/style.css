@@ -225,3 +225,12 @@ button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}
   background:var(--coin) center/contain no-repeat;animation:coinFall linear forwards}
 @keyframes coinFall{to{transform:translateY(480px) rotate(560deg);opacity:.15}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+
+/* live rolling reels */
+.rollCol{position:absolute;overflow:hidden;z-index:3;pointer-events:none;border-radius:12px}
+.rollStrip{position:absolute;left:0;top:0;width:100%;will-change:transform,filter}
+.rollItem{position:relative;width:100%}
+.cell.landed{animation:landBounce .3s ease}
+@keyframes landBounce{0%{transform:translateY(3px)}55%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.cell.landed{animation:none}}

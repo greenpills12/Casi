@@ -58,6 +58,61 @@
   }
   function banner(t){$('bannerText').textContent=t;}
   function showGrid(grid){for(var c=0;c<5;c++)for(var r=0;r<3;r++)setSym(c,r,grid[c][r]);}
+  /* --- live rolling reels: symbols stream downward, blur, stagger, bounce --- */
+  var ROLL_REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rollStrip(left,top,width,height,pitch,finalSyms,duration,delayMs){
+    return new Promise(function(resolve){
+      var col=document.createElement('div');col.className='rollCol';
+      col.style.left=left+'px';col.style.top=top+'px';
+      col.style.width=width+'px';col.style.height=height+'px';
+      var strip=document.createElement('div');strip.className='rollStrip';
+      var seq=[S.SYMBOLS[Math.floor(Math.random()*S.SYMBOLS.length)]].concat(finalSyms);
+      var extra=14+Math.floor(Math.random()*5);
+      for(var i=0;i<extra;i++)seq.push(S.SYMBOLS[Math.floor(Math.random()*S.SYMBOLS.length)]);
+      seq.forEach(function(symbol){
+        var item=document.createElement('div');item.className='rollItem';
+        item.style.height=pitch+'px';
+        var d=document.createElement('div');d.className='sym sym-'+symbol;
+        item.appendChild(d);strip.appendChild(item);
+      });
+      col.appendChild(strip);reels.appendChild(col);
+      var rowsVisible=Math.max(1,Math.round(height/pitch));
+      var finalY=-pitch,startY=-(seq.length-rowsVisible)*pitch,finished=false;
+      function done(){if(finished)return;finished=true;col.remove();resolve();}
+      if(ROLL_REDUCED||!strip.animate){done();return;}
+      var anim=strip.animate([
+        {transform:'translateY('+startY+'px)',filter:'blur(2.6px) saturate(1.25)',offset:0},
+        {transform:'translateY('+(finalY+(startY-finalY)*0.12)+'px)',filter:'blur(2px) saturate(1.2)',offset:0.62},
+        {transform:'translateY('+(finalY+9)+'px)',filter:'blur(.4px)',offset:0.86},
+        {transform:'translateY('+(finalY-4)+'px)',filter:'blur(0)',offset:0.94},
+        {transform:'translateY('+finalY+'px)',filter:'blur(0)',offset:1}
+      ],{duration:duration,delay:delayMs,easing:'cubic-bezier(.15,.72,.22,1)',fill:'backwards'});
+      anim.onfinish=done;setTimeout(done,duration+delayMs+400);
+    });
+  }
+  function rollGrid(grid,isTurbo,onLand){
+    var jobs=[];
+    for(var c=0;c<5;c++)(function(reel){
+      var top=cellAt(reel,0),bottom=cellAt(reel,2);
+      var pitch=cellAt(reel,1).offsetTop-top.offsetTop;
+      for(var r=0;r<3;r++)cellAt(reel,r).firstChild.style.visibility='hidden';
+      var finals=[grid[reel][0],grid[reel][1],grid[reel][2]];
+      var dur=(780+reel*180)*(isTurbo?0.45:1);
+      jobs.push(rollStrip(top.offsetLeft,top.offsetTop,top.offsetWidth,
+        bottom.offsetTop+bottom.offsetHeight-top.offsetTop,pitch,finals,dur,reel*45)
+        .then(function(){
+          for(var r2=0;r2<3;r2++){
+            var el=cellAt(reel,r2);
+            el.firstChild.style.visibility='';
+            el.classList.remove('landed');void el.offsetWidth;el.classList.add('landed');
+            (function(e){setTimeout(function(){e.classList.remove('landed');},320);})(el);
+          }
+          if(onLand)onLand(reel);
+        }));
+    })(c);
+    return Promise.all(jobs);
+  }
+
   var startGrid=[['gem-purple','planet','star'],['crown','gem-blue','gauntlet'],['star','wild','gem-red'],
     ['gem-green','planet','crown'],['scatter','gem-yellow','star']];
   showGrid(startGrid);render(0);
@@ -181,15 +236,10 @@
     if(result.totalWin>0){var ccAdj=ccAdjust(result.totalWin,ccBet);
       game.balance+=ccAdj-result.totalWin;result.totalWin=ccAdj;result.balance=game.balance;}
     ccRecord(ccWasFree?0:ccBet,result.totalWin);ccSync(game.balance);
-    var ticks=turbo?7:16,tick=0;
-    var iv=setInterval(function(){
-      tick++;
-      for(var c=0;c<5;c++){
-        if(tick> ticks-5+c) {for(var r=0;r<3;r++)setSym(c,r,result.grid[c][r]);}
-        else for(var r2=0;r2<3;r2++)setSym(c,r2,S.SYMBOLS[Math.floor(Math.random()*S.SYMBOLS.length)]);
-      }
-      if(tick>=ticks){clearInterval(iv);settle(result);}
-    },turbo?42:68);
+    rollGrid(result.grid,turbo,function(reel){
+      for(var r=0;r<3;r++)setSym(reel,r,result.grid[reel][r]);
+      beep(300+reel*60,0,.08);
+    }).then(function(){settle(result);});
   }
   function updateAuto(){
     $('autoLabel').textContent=autoLeft>0?'STOP '+autoLeft:'AUTOPLAY';

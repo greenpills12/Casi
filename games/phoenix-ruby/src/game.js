@@ -157,6 +157,68 @@
     if (next) setTimeout(function () { if (game.freeSpinsLeft > 0 || autoplayLeft > 0) spinOnce(); }, turbo ? 700 : 1600);
   }
 
+
+  // REAL rolling reels: per-column symbol strip streams downward with
+  // motion blur, staggered stops left-to-right, bounce/settle on land.
+  // Final three symbols in each strip are exactly res.grid[reel].
+  function rollReels(res, done) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { showGrid(res.grid); done(); return; }
+    var c0 = cellAt(0, 0), c1 = cellAt(0, 1);
+    var step = c1.offsetTop - c0.offsetTop, ch = c0.offsetHeight;
+    var finished = 0;
+    cells.forEach(function (el) { el.style.visibility = 'hidden'; });
+    for (var reel = 0; reel < 5; reel++) (function (reel) {
+      var top = cellAt(reel, 0);
+      var win = document.createElement('div');
+      win.className = 'reelWindow';
+      win.style.left = top.offsetLeft + 'px';
+      win.style.top = top.offsetTop + 'px';
+      win.style.width = top.offsetWidth + 'px';
+      win.style.height = (step * 2 + ch) + 'px';
+      var strip = document.createElement('div');
+      strip.className = 'reelStrip';
+      var current = [0, 1, 2].map(function (w) {
+        var m = /sym-([a-z]+)/.exec(cellAt(reel, w).className);
+        return m ? m[1] : S.SYMBOLS[0];
+      });
+      var randoms = [];
+      var nRand = (turbo ? 9 : 15) + reel * (turbo ? 3 : 5);
+      for (var i = 0; i < nRand; i++)
+        randoms.push(S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)]);
+      // Final on top, current at bottom: strip moves DOWN into place.
+      var seq = res.grid[reel].concat(randoms, current);
+      seq.forEach(function (sym, i) {
+        var d = document.createElement('div');
+        d.className = 'cell sym-' + sym;
+        d.style.top = (i * step) + 'px';
+        d.style.height = ch + 'px';
+        strip.appendChild(d);
+      });
+      win.appendChild(strip);
+      reelsEl.appendChild(win);
+      var startY = -(seq.length - 3) * step;
+      var dur = (turbo ? 480 : 1150) + reel * (turbo ? 120 : 260);
+      var anim = strip.animate([
+        { transform: 'translateY(' + startY + 'px)', filter: 'blur(0px) brightness(1)' },
+        { transform: 'translateY(' + (startY * 0.38) + 'px)', filter: 'blur(3px) brightness(1.12)', offset: 0.55 },
+        { transform: 'translateY(16px)', filter: 'blur(1.2px) brightness(1.05)', offset: 0.86 },
+        { transform: 'translateY(-6px)', filter: 'blur(0px) brightness(1)', offset: 0.92 },
+        { transform: 'translateY(0px)', filter: 'blur(0px) brightness(1)', offset: 1 }
+      ], { duration: dur, easing: 'cubic-bezier(.42,.06,.32,1)', fill: 'forwards' });
+      anim.onfinish = function () {
+        win.remove();
+        for (var w = 0; w < 3; w++) {
+          var el = cellAt(reel, w);
+          el.className = 'cell sym-' + res.grid[reel][w] + ' landed';
+          el.style.visibility = '';
+        }
+        beep(520 + reel * 60, .08, 'sine', .04);
+        if (++finished === 5) done();
+      };
+    })(reel);
+  }
+
   function spinOnce() {
     if (spinning) return;
     hideWin();
@@ -174,22 +236,7 @@
     banner(res.inFreeSpins ? 'FREE SPIN — REBIRTH x' + res.multiplier + '…' : 'SPINNING…');
     render();
     beep(440, .12, 'triangle', .05);
-    // Staggered reel stops: cycle random symbols, land left to right.
-    var stopAt = [0,1,2,3,4].map(function (i) { return (turbo ? 200 : 520) + i * (turbo ? 80 : 190); });
-    var timers = [0,1,2,3,4].map(function (reel) {
-      return setInterval(function () {
-        for (var w = 0; w < 3; w++)
-          cellAt(reel, w).className = 'cell sym-' + S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)];
-      }, 70);
-    });
-    stopAt.forEach(function (t, reel) {
-      setTimeout(function () {
-        clearInterval(timers[reel]);
-        for (var w = 0; w < 3; w++) cellAt(reel, w).className = 'cell sym-' + res.grid[reel][w];
-        beep(520 + reel * 60, .08, 'sine', .04);
-        if (reel === 4) settle(res);
-      }, t);
-    });
+    rollReels(res, function () { settle(res); });
   }
 
   $('spinBtn').addEventListener('click', function () { autoplayLeft = 0; spinOnce(); });

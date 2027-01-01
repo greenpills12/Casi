@@ -246,3 +246,10 @@ body.inFS .flame i{animation-duration:.3s}
 #helpTitle,.modalTitle{font-size:26px}
 #helpTitle{top:14px}
 .actionPlaque .carved:first-child{font-size:13px}
+
+/* Rolling reel strips (live spin, motion blur, bounce settle) */
+.reelWindow{position:absolute;overflow:hidden;border-radius:14px;z-index:3;pointer-events:none}
+.reelStrip{position:absolute;left:0;top:0;width:100%;will-change:transform,filter}
+#reels .reelStrip .cell{position:absolute;left:0;width:100%}
+#reels .cell.landed{animation:reelLand .28s ease-out}
+@keyframes reelLand{0%{transform:translateY(4px) scale(1.03)}55%{transform:translateY(-2px)}100%{transform:none}}

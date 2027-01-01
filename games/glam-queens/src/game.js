@@ -64,6 +64,37 @@ function showWin(res){
  if(res.inFreeSpins&&res.multiplier>1)html+='<span class="chip">Queen ×'+res.multiplier+'</span>';
  $('wbChips').innerHTML=html;$('winBanner').hidden=false;flyCoins();
 }
+
+function rollReels(finalGrid,done){
+ var reelsEl=$('reels'),rr=reelsEl.getBoundingClientRect();
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){done();return}
+ var landed=0;
+ for(var reel=0;reel<5;reel++)(function(reel){
+  var top=cells[reel][0].getBoundingClientRect(),bot=cells[reel][2].getBoundingClientRect();
+  var cellH=top.height,gap=(bot.top-top.top)/2-cellH;
+  var col=document.createElement('div');col.className='rollCol';
+  col.style.left=(top.left-rr.left)+'px';col.style.top=(top.top-rr.top)+'px';
+  col.style.width=top.width+'px';col.style.height=(bot.bottom-top.top)+'px';
+  var strip=document.createElement('div');strip.className='rollStrip';strip.style.gap=gap+'px';
+  var syms=finalGrid[reel].slice();
+  for(var i=0;i<14+reel*3;i++)syms.push(S.SYMBOLS[Math.floor(Math.random()*S.SYMBOLS.length)]);
+  syms.forEach(function(sym){var t=document.createElement('div');t.className='cell';
+   t.style.width=top.width+'px';t.style.height=cellH+'px';
+   var ic=document.createElement('i');ic.className='sym '+sym;t.appendChild(ic);strip.appendChild(t);});
+  col.appendChild(strip);reelsEl.appendChild(col);
+  var dist=(syms.length-3)*(cellH+gap),dur=(turbo?380:900)+reel*(turbo?90:230);
+  var anim=strip.animate([
+   {transform:'translateY('+(-dist)+'px)',filter:'blur(5px) brightness(1.12)',offset:0},
+   {transform:'translateY('+(-dist*.16)+'px)',filter:'blur(4px) brightness(1.1)',offset:.55},
+   {transform:'translateY(0px)',filter:'blur(0px)',offset:.88},
+   {transform:'translateY('+(cellH*.10)+'px)',filter:'blur(0px)',offset:.93},
+   {transform:'translateY(0px)',filter:'blur(0px)',offset:1}],
+   {duration:dur,easing:'cubic-bezier(.12,.72,.18,1)',fill:'forwards'});
+  anim.onfinish=function(){beep(520+reel*60,.08,'sine',.04);col.remove();
+   if(++landed===5)done();};
+ })(reel);
+}
 function spinOnce(done){
  if(spinning)return;
  var res=S.playSpin(game,Math.random);
@@ -72,13 +103,8 @@ function spinOnce(done){
  $('spinBtn').disabled=true;$('spinBtn').classList.add('spinning');
  setMsg(res.inFreeSpins?'Free spin,<br>darling!':'Spinning,<br>Queen…');
  beep(660,.12,'triangle');render();
- var dur=turbo?380:950,step=turbo?45:80;
- var iv=setInterval(function(){
-  var g=[];for(var r=0;r<5;r++){var col=[];for(var j=0;j<3;j++)col.push(S.SYMBOLS[Math.floor(Math.random()*10)+2]);g.push(col)}
-  drawGrid(g);
- },step);
- setTimeout(function(){
-  clearInterval(iv);drawGrid(res.grid);highlight(res);showWin(res);
+ rollReels(res.grid,function(){
+  drawGrid(res.grid);highlight(res);showWin(res);
   spinning=false;game._inFS=false;$('spinBtn').disabled=false;$('spinBtn').classList.remove('spinning');
   if(res.freeSpinsAwarded){beep(880,.3,'triangle');setTimeout(function(){beep(1320,.35,'triangle')},160);
    setMsg(res.inFreeSpins?'Retrigger!<br>+10 free spins!':'10 FREE SPINS,<br>Queen!');}
@@ -88,7 +114,7 @@ function spinOnce(done){
   render();
   if(game.freeSpinsLeft>0){setTimeout(function(){spinOnce(done)},turbo?420:1150);}
   else if(done)done(true);
- },dur);
+ });
 }
 function autoStep(){
  if(autoLeft<=0){render();return}

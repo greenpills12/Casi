@@ -125,6 +125,100 @@
     setTimeout(function () { $('winOverlay').hidden = true; }, turbo ? 900 : 1700);
   }
 
+
+  /* --- live rolling reels: symbols stream downward, blur, stagger, bounce --- */
+  var ROLL_REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rollSymEl(symbol) {
+    var d = document.createElement('div');
+    
+    d.className = 'sym sym-' + symbol;
+    return d;
+  }
+  function rollStrip(left, top, width, height, pitch, finalSyms, duration, delayMs) {
+    return new Promise(function (resolve) {
+      var col = document.createElement('div');
+      col.className = 'rollCol';
+      col.style.left = left + 'px'; col.style.top = top + 'px';
+      col.style.width = width + 'px'; col.style.height = height + 'px';
+      var strip = document.createElement('div');
+      strip.className = 'rollStrip';
+      var seq = [S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)]]
+        .concat(finalSyms);
+      var extra = 14 + Math.floor(Math.random() * 5);
+      for (var i = 0; i < extra; i++) {
+        seq.push(S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)]);
+      }
+      seq.forEach(function (symbol) {
+        var item = document.createElement('div');
+        item.className = 'rollItem';
+        item.style.height = pitch + 'px';
+        item.appendChild(rollSymEl(symbol));
+        strip.appendChild(item);
+      });
+      col.appendChild(strip);
+      reelsEl.appendChild(col);
+      var rowsVisible = Math.max(1, Math.round(height / pitch));
+      var finalY = -pitch;
+      var startY = -(seq.length - rowsVisible) * pitch;
+      var finished = false;
+      function done() { if (finished) return; finished = true; col.remove(); resolve(); }
+      if (ROLL_REDUCED || !strip.animate) { done(); return; }
+      var anim = strip.animate([
+        { transform: 'translateY(' + startY + 'px)', filter: 'blur(2.6px) saturate(1.25)', offset: 0 },
+        { transform: 'translateY(' + (finalY + (startY - finalY) * 0.12) + 'px)', filter: 'blur(2px) saturate(1.2)', offset: 0.62 },
+        { transform: 'translateY(' + (finalY + 9) + 'px)', filter: 'blur(.4px)', offset: 0.86 },
+        { transform: 'translateY(' + (finalY - 4) + 'px)', filter: 'blur(0)', offset: 0.94 },
+        { transform: 'translateY(' + finalY + 'px)', filter: 'blur(0)', offset: 1 }
+      ], { duration: duration, delay: delayMs, easing: 'cubic-bezier(.15,.72,.22,1)', fill: 'backwards' });
+      anim.onfinish = done;
+      setTimeout(done, duration + delayMs + 400);
+    });
+  }
+  function landBounce(cellEl) {
+    cellEl.classList.remove('landed'); void cellEl.offsetWidth;
+    cellEl.classList.add('landed');
+    setTimeout(function () { cellEl.classList.remove('landed'); }, 320);
+  }
+
+  function rollGrid(grid, isTurbo, onLand) {
+    var jobs = [];
+    for (var r = 0; r < 5; r++) {
+      (function (reel) {
+        var top = cells[reel][0].cell, bottom = cells[reel][3].cell;
+        var pitch = cells[reel][1].cell.offsetTop - top.offsetTop;
+        for (var w = 0; w < 4; w++) {
+          cells[reel][w].sym.style.visibility = 'hidden';
+          cells[reel][w].badge.hidden = true;
+        }
+        var finals = [grid[reel][0], grid[reel][1], grid[reel][2], grid[reel][3]];
+        var dur = (820 + reel * 190) * (isTurbo ? 0.45 : 1);
+        jobs.push(rollStrip(top.offsetLeft, top.offsetTop, top.offsetWidth,
+          bottom.offsetTop + bottom.offsetHeight - top.offsetTop, pitch,
+          finals, dur, reel * 45).then(function () {
+            for (var w2 = 0; w2 < 4; w2++) {
+              cells[reel][w2].sym.style.visibility = '';
+              landBounce(cells[reel][w2].cell);
+            }
+            if (onLand) onLand(reel);
+          }));
+      })(r);
+    }
+    return Promise.all(jobs);
+  }
+  function rollEmptyCells(empties, finalFor, isTurbo) {
+    var jobs = empties.map(function (p, idx) {
+      var c = cells[p[0]][p[1]];
+      var pitch = cells[p[0]][1].cell.offsetTop - cells[p[0]][0].cell.offsetTop;
+      c.sym.style.visibility = 'hidden'; c.badge.hidden = true;
+      var dur = (640 + (idx % 5) * 70) * (isTurbo ? 0.45 : 1);
+      return rollStrip(c.cell.offsetLeft, c.cell.offsetTop, c.cell.offsetWidth,
+        c.cell.offsetHeight, pitch, [finalFor(p)], dur, (p[0] * 40)).then(function () {
+          c.sym.style.visibility = ''; landBounce(c.cell);
+        });
+    });
+    return Promise.all(jobs);
+  }
+
   function delay(ms) { return new Promise(function (res) { setTimeout(res, turbo ? ms * 0.45 : ms); }); }
 
   async function animateFeature(res) {
@@ -155,13 +249,10 @@
       for (var r = 0; r < 5; r++) for (var w = 0; w < 4; w++) {
         if (!locked[r + ',' + w]) empties.push([r, w]);
       }
-      var iv = setInterval(function () {
-        empties.forEach(function (p) {
-          setCell(p[0], p[1], S.SYMBOLS[Math.floor(Math.random() * 9)], null);
-        });
-      }, 70);
-      await delay(620);
-      clearInterval(iv);
+      await rollEmptyCells(empties, function (p) {
+        return step.landed[p[0] + ',' + p[1]] ? 'banana'
+          : S.SYMBOLS[Math.floor(Math.random() * 9)];
+      }, turbo);
       Object.keys(step.landed).forEach(function (k) { locked[k] = step.landed[k]; });
       paint(step.landed);
       setBananaMeter(step.lockedCount);
@@ -194,22 +285,11 @@
     updateHud(0);
     setBanner('Spinning…');
     blip(440, 0.12);
-    // reel spin: cycle symbols, stop column by column
-    var stopped = [false, false, false, false, false];
-    var iv = setInterval(function () {
-      for (var r = 0; r < 5; r++) if (!stopped[r]) {
-        for (var w = 0; w < 4; w++) {
-          setCell(r, w, S.SYMBOLS[Math.floor(Math.random() * S.SYMBOLS.length)], null);
-        }
-      }
-    }, 65);
-    for (var r = 0; r < 5; r++) {
-      await delay(260 + r * 60);
-      stopped[r] = true;
-      for (var w = 0; w < 4; w++) setCell(r, w, res.grid[r][w], res.bananas[r + ',' + w]);
-      blip(300 + r * 60, 0.08);
-    }
-    clearInterval(iv);
+    // live rolling reels, staggered stops left-to-right
+    await rollGrid(res.grid, turbo, function (reel) {
+      for (var w = 0; w < 4; w++) setCell(reel, w, res.grid[reel][w], res.bananas[reel + ',' + w]);
+      blip(300 + reel * 60, 0.08);
+    });
     renderGrid(res.grid, res.bananas);
     setBananaMeter(res.bananaCount);
     if (res.wins.length) {
