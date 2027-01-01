@@ -513,6 +513,7 @@ function build(){
     strip.x=REEL_X+c*CELL_W+CELL_W/2;strip.y=REEL_Y;
     reelLayer.addChild(strip);
     const reel={strip,syms:[],offset:0,speed:0,stopping:false,target:null,stopAt:0,done:true};
+    reel.blur=new PIXI.filters.BlurFilter(0,2);reel.blur.blurX=0;reel.blur.blurY=0;strip.filters=[reel.blur];
     for(let i=0;i<ROWS+2;i++){
       const sp=makeSymbol(randomSymbol());
       sp.y=(i-1)*CELL_H+CELL_H/2;strip.addChild(sp);reel.syms.push(sp);
@@ -705,6 +706,7 @@ function updateReels(dt){
     // fluent velocity: fast ramp-up, smooth cruise, ease into the stop
     const target=reel.landing?0:reel.topSpeed;
     reel.speed+=(target-reel.speed)*Math.min(1,dt*(reel.landing?10:7));
+    if(reel.blur)reel.blur.blurY=reel.landing?0:Math.min(6,reel.speed/420);
     reel.offset+=reel.speed*dt;
     while(reel.offset>=CELL_H){
       reel.offset-=CELL_H;
