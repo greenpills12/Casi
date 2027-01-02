@@ -1,5 +1,5 @@
 /* Zoya7 lobby service worker — cache-first shell for offline / home-screen use. */
-var CACHE = "zoya7-lobby-v1";
+var CACHE = "zoya7-lobby-v2";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -13,7 +13,7 @@ self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   event.respondWith(caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
     var network = fetch(event.request).then(function (res) {
-      if (res && res.ok && new URL(event.request.url).origin === self.location.origin) {
+      if (res && res.ok && (new URL(event.request.url).origin === self.location.origin || event.request.url.indexOf("cdnjs.cloudflare.com") !== -1)) {
         var copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
       }
