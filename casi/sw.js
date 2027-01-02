@@ -1,5 +1,5 @@
 /* Zoya7 lobby service worker — cache-first shell for offline / home-screen use. */
-var CACHE = "zoya7-lobby-v2";
+var CACHE = "zoya7-lobby-v3";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
